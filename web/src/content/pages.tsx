@@ -8,7 +8,15 @@ import { SisyphusTools } from '@/components/sections/game/SisyphusTools';
 import { LiveText } from '@/components/ui/LiveText';
 import { OpenButton } from '@/components/ui/OpenButton';
 import { SLLAPP_GALLERY_WINDOW, SLLAPP_MEDIA, SLLAPP_WALKTHROUGH_WINDOW } from './club';
-import { CERT_TEXT, SISYPHUS_CHIPS, SISYPHUS_DEMO, SISYPHUS_FEATURES, SISYPHUS_INTRO } from './game';
+import {
+  CERT_TEXT,
+  SISYPHUS_CHIPS,
+  SISYPHUS_DEMO,
+  SISYPHUS_FEATURES,
+  SISYPHUS_INTRO,
+  TOOL_IMAGE_WINDOW,
+  TOOLS,
+} from './game';
 import { CONTACT, README_INTRO, README_SECTIONS, README_TITLE } from './readme';
 import {
   PROJECT_IMAGE_WINDOW_PREFIX,
@@ -34,10 +42,10 @@ const IMAGE_RATIOS: Partial<Record<string, number>> = {
   '/shots/train-phone.webp': 670 / 1450,
 };
 
-function imageWindow(src: string, title: string, pixelated = false): WindowPage {
+function imageWindow(src: string, title: string, pixelated = false, ratio?: number): WindowPage {
   return {
     title,
-    imageRatio: IMAGE_RATIOS[src] ?? 16 / 10,
+    imageRatio: ratio ?? IMAGE_RATIOS[src] ?? 16 / 10,
     body: (
       // eslint-disable-next-line @next/next/no-img-element -- show the full local image
       <img
@@ -243,6 +251,12 @@ export function resolveWindow(key: string, item?: string): WindowPage | null {
       imageRatio: width / height,
       imageControls: true,
     };
+  }
+  if (key === TOOL_IMAGE_WINDOW) {
+    const tool = TOOLS.find((t) => t.src === item);
+    return tool
+      ? imageWindow(tool.src, `Sisyphus the Mushroom · ${tool.name}`, tool.pixel, tool.width / tool.height)
+      : null;
   }
   if (key.startsWith(PROJECT_IMAGE_WINDOW_PREFIX)) {
     const project = PROJECTS_BY_ID[key.slice(PROJECT_IMAGE_WINDOW_PREFIX.length)];

@@ -61,11 +61,13 @@ const ALL: Project[] = [
       {
         title: 'Engineering and delivery',
         items: [
-          'Java 21 and Spring Boot 4 (Spring Security, JPA, Flyway) with PostgreSQL 18; React 19, TypeScript and Vite.',
+          'A modular monolith in Java 21 and Spring Boot 4 (Spring Security, JPA, Flyway) with PostgreSQL 18: each area keeps its controller, services and entities in one package. React 19, TypeScript and Vite on the front.',
+          'Permissions live in the backend: one place answers who may do what in a team, and the web app only hides buttons.',
           '{{hf.backendTests}} backend tests, including {{hf.integrationTests}} integration tests against a real PostgreSQL (Testcontainers), plus {{hf.vitestTests}} Vitest and {{hf.playwrightTests}} Playwright tests.',
           'GitHub Actions: tests, SBOM, secret scanning and Trivy scans of dependencies and images, Docker images to GHCR.',
           'Production on a VPS: Docker Compose, Caddy with automatic HTTPS and strict security headers, separate DB account for migrations, encrypted backups, Prometheus with e-mail alerts.',
-          'Transactional e-mail with a queue and retries; SPF, DKIM and DMARC.',
+          'E-mail through a database outbox: the message commits with the change that sends it, and a job retries delivery up to eight times. SPF, DKIM and DMARC on the domain.',
+          'Written runbooks for deploying, rolling back, restoring backups, rotating keys and handling a data breach.',
         ],
       },
     ],

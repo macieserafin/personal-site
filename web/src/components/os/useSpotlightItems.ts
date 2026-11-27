@@ -5,6 +5,7 @@ import { FEATURED, PROJECTS, windowKeyFor, type Project } from '@/content/projec
 import { copyText } from '@/lib/island';
 import { pingHourForge } from '@/lib/live-data';
 import { useLive } from './LiveDataProvider';
+import { LANGUAGE_PANEL, SIGN_IN_PANEL } from './Menubar';
 import { useOs } from './OsProvider';
 
 export type SpotlightItem = {
@@ -92,8 +93,17 @@ export function useSpotlightItems(): SpotlightItem[] {
       PING,
       { title: 'Open terminal', kind: 'action', run: () => toggleTerminal(true) },
       { title: 'Copy email address', kind: 'action', run: () => copyText(EMAIL, 'email copied') },
-      { title: 'Sign in to panel', kind: 'action', run: () => {} },
-      { title: 'Polski', kind: 'language', run: () => {} },
+      {
+        title: 'Sign in to panel',
+        kind: 'action',
+        // after Spotlight closes, so its own close doesn't dismiss the panel
+        run: () => setTimeout(() => document.getElementById(SIGN_IN_PANEL)?.showPopover()),
+      },
+      {
+        title: 'Language',
+        kind: 'language',
+        run: () => setTimeout(() => document.getElementById(LANGUAGE_PANEL)?.showPopover()),
+      },
     ];
   }, [openWindow, toggleTerminal, ci]);
 }

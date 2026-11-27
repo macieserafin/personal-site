@@ -25,6 +25,10 @@
   max-width: 440px;
 }
 
+.more {
+  margin-top: 12px;
+}
+
 .numbers {
   display: flex;
   gap: 34px;

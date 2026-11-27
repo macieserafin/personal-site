@@ -89,89 +89,92 @@ export function Finder() {
     </button>
   );
 
-  if (minimised) return <SectionPlaceholder name="finder" title={TITLE} />;
-
+  // the window stays mounted while minimised: a remount would lose the scroll reveal and stay invisible
   return (
-    <div
-      ref={windowRef}
-      className={`win ${styles.finder} rv`}
-      data-testid="finder"
-      data-full={full}
-      data-section-full={full || undefined}
-      data-resized={size.resized || undefined}
-      style={size.style}
-    >
-      <div className={`tb ${styles.titlebar}`}>
-        <button className="compact-close" type="button" onClick={() => setFull(!full)}>
-          {full ? '‹ Back' : 'Expand'}
-        </button>
-        <WindowLights onClose={minimise} onMinimise={minimise} onFull={() => setFull(!full)} />
-        <span>{TITLE}</span>
-      </div>
-      <nav className={styles.side} aria-label="Project filters">
-        {(['Favourites', 'Tags'] as const).map((group) => (
-          <div key={group} className={styles.sideGroup}>
-            <div className={styles.sideHeading}>{group}</div>
-            {FILTERS.filter((f) => f.group === group).map((f) => (
-              <button
-                key={f.id}
-                type="button"
-                className={styles.filter}
-                data-filter={f.id}
-                aria-pressed={filter === f.id}
-                onClick={() => chooseFilter(f.id)}
-              >
-                {f.dot ? (
-                  <span>
-                    <span className={styles.dot} style={{ background: f.dot }} />
-                    {f.label}
-                  </span>
-                ) : (
-                  f.label
-                )}
-                <small>{PROJECTS.filter((p) => matches(p, f.id)).length}</small>
-              </button>
-            ))}
-          </div>
-        ))}
-      </nav>
-      <div className={styles.list}>
-        <div className={styles.header} aria-hidden="true">
-          <span>Name</span>
-          <span>Kind</span>
-          <span>Stack</span>
-          <span style={{ textAlign: 'right' }}>Status</span>
-        </div>
-        {main.map((p) => row(p, MAIN_PROJECTS.indexOf(p)))}
-        {learning.length > 0 && (
-          <button
-            type="button"
-            className={`${styles.row} ${styles.folder}`}
-            data-testid="finder-fold"
-            aria-expanded={folderOpen}
-            onClick={toggleFolder}
-          >
-            <span className={styles.name}>
-              <b className={styles.twisty}>▸</b>
-              <i />
-              learning/
-            </span>
-            <span className={styles.kind}>folder</span>
-            <span className={styles.stack}>{LEARNING_PROJECTS.length} smaller projects I learned on</span>
-            <span className={styles.status} style={{ color: 'var(--faint)' }}>
-              {learning.length} items
-            </span>
+    <>
+      {minimised && <SectionPlaceholder name="finder" title={TITLE} />}
+      <div
+        ref={windowRef}
+        hidden={minimised}
+        className={`win ${styles.finder} rv`}
+        data-testid="finder"
+        data-full={full}
+        data-section-full={full || undefined}
+        data-resized={size.resized || undefined}
+        style={size.style}
+      >
+        <div className={`tb ${styles.titlebar}`}>
+          <button className="compact-close" type="button" onClick={() => setFull(!full)}>
+            {full ? '‹ Back' : 'Expand'}
           </button>
-        )}
-        {folderOpen && learning.map((p, i) => row(p, i, true))}
+          <WindowLights onClose={minimise} onMinimise={minimise} onFull={() => setFull(!full)} />
+          <span>{TITLE}</span>
+        </div>
+        <nav className={styles.side} aria-label="Project filters">
+          {(['Favourites', 'Tags'] as const).map((group) => (
+            <div key={group} className={styles.sideGroup}>
+              <div className={styles.sideHeading}>{group}</div>
+              {FILTERS.filter((f) => f.group === group).map((f) => (
+                <button
+                  key={f.id}
+                  type="button"
+                  className={styles.filter}
+                  data-filter={f.id}
+                  aria-pressed={filter === f.id}
+                  onClick={() => chooseFilter(f.id)}
+                >
+                  {f.dot ? (
+                    <span>
+                      <span className={styles.dot} style={{ background: f.dot }} />
+                      {f.label}
+                    </span>
+                  ) : (
+                    f.label
+                  )}
+                  <small>{PROJECTS.filter((p) => matches(p, f.id)).length}</small>
+                </button>
+              ))}
+            </div>
+          ))}
+        </nav>
+        <div className={styles.list}>
+          <div className={styles.header} aria-hidden="true">
+            <span>Name</span>
+            <span>Kind</span>
+            <span>Stack</span>
+            <span style={{ textAlign: 'right' }}>Status</span>
+          </div>
+          {main.map((p) => row(p, MAIN_PROJECTS.indexOf(p)))}
+          {learning.length > 0 && (
+            <button
+              type="button"
+              className={`${styles.row} ${styles.folder}`}
+              data-testid="finder-fold"
+              aria-expanded={folderOpen}
+              onClick={toggleFolder}
+            >
+              <span className={styles.name}>
+                <b className={styles.twisty}>▸</b>
+                <i />
+                learning/
+              </span>
+              <span className={styles.kind}>folder</span>
+              <span className={styles.stack}>{LEARNING_PROJECTS.length} smaller projects I learned on</span>
+              <span className={styles.status} style={{ color: 'var(--faint)' }}>
+                {learning.length} items
+              </span>
+            </button>
+          )}
+          {folderOpen && learning.map((p, i) => row(p, i, true))}
+        </div>
+        <div className={styles.pathbar}>
+          <span>Macintosh HD › Users › maciej › projects</span>
+          <span data-testid="finder-count">
+            {main.length} projects · {learning.length} in learning/
+          </span>
+        </div>
+        {!full && !minimised && <WindowResize windowRef={windowRef} onResize={size.setSize} embedded />}
       </div>
-      <div className={styles.pathbar}>
-        <span>Macintosh HD › Users › maciej › projects</span>
-        <span data-testid="finder-count">
-          {main.length} projects · {learning.length} in learning/
-        </span>
-      </div>
-      {!full && <WindowResize windowRef={windowRef} onResize={size.setSize} embedded />}
-    </div>
+    </>
   );
 }

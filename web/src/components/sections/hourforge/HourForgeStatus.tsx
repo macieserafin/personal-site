@@ -86,7 +86,9 @@ export function HourForgeStatus() {
         )}
       </div>
       <div className={styles.statusRow} data-testid="hf-ping">
-        <span className={styles.statusKey}>hourforge.pl</span>
+        <a className={`${styles.statusKey} ext`} href="https://hourforge.pl" target="_blank" rel="noopener">
+          hourforge.pl
+        </a>
         <span className={styles.statusValue}>
           <b className={ping.up === null ? styles.dim : ping.up ? styles.ok : styles.bad}>
             {ping.up === null ? 'checking...' : ping.up ? `● up · ${ping.ms} ms` : '○ not answering'}

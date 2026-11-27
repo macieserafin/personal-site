@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { StatusDot } from '@/components/ui/StatusDot';
 import { useCompactLayout } from '@/hooks/useCompactLayout';
 import { resolveWindow } from '@/content/pages';
+import { monthWeeks } from '@/lib/calendar';
 import { useOs } from './OsProvider';
 import styles from './Menubar.module.css';
 
@@ -35,10 +36,10 @@ export function Menubar() {
           ))}
         </nav>
         <div className={styles.right}>
-          <span className={styles.status}>
+          <a className={`${styles.status} ext`} href="https://hourforge.pl" target="_blank" rel="noopener">
             <StatusDot />
             <span className={styles.statusLabel}>hourforge.pl</span>
-          </span>
+          </a>
           <button type="button" className={styles.key} onClick={() => toggleTerminal()}>
             &gt;_ terminal
           </button>
@@ -49,11 +50,20 @@ export function Menubar() {
           >
             ⌘K
           </button>
-          <span className={`${styles.key} ${styles.optional}`}>EN</span>
+          <button
+            type="button"
+            className={`${styles.key} ${styles.optional}`}
+            popoverTarget={LANGUAGE_PANEL}
+            aria-label="Language: English"
+          >
+            EN
+          </button>
+          <LanguagePanel />
           <Clock />
-          <a className={styles.signin} href="#">
+          <button type="button" className={styles.signin} popoverTarget={SIGN_IN_PANEL}>
             Sign in
-          </a>
+          </button>
+          <SignInPanel />
         </div>
       </header>
       <MobileNav />
@@ -127,6 +137,49 @@ function MobileNav() {
   );
 }
 
+/** Id of the language panel; Spotlight opens it too. */
+export const LANGUAGE_PANEL = 'menubar-language';
+
+/** The language picker: English is the only language for now. */
+function LanguagePanel() {
+  return (
+    <div className={`${styles.panel} ${styles.languagePanel}`} id={LANGUAGE_PANEL} popover="auto">
+      <span className={styles.panelLabel}>Language</span>
+      <button
+        type="button"
+        aria-pressed="true"
+        onClick={(e) => e.currentTarget.closest<HTMLElement>('[popover]')?.hidePopover()}
+      >
+        English <span aria-hidden="true">✓</span>
+      </button>
+    </div>
+  );
+}
+
+/** Id of the Sign in panel; Spotlight opens it too. */
+export const SIGN_IN_PANEL = 'menubar-signin';
+
+/** What Sign in opens for now: the panel is still being built. */
+function SignInPanel() {
+  return (
+    <div className={`${styles.panel} ${styles.signinPanel}`} id={SIGN_IN_PANEL} popover="auto">
+      <div className={styles.building} aria-hidden="true" />
+      <b>Coming soon</b>
+      <p>
+        I&apos;m still building the sign-in panel. Until it&apos;s ready, everything on this site is open
+        without an account.
+      </p>
+      <span className={styles.soon}>
+        <i />
+        under construction
+      </span>
+    </div>
+  );
+}
+
+const WEEKDAYS = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
+
+/** The clock; clicking it opens a month calendar, as on a Mac. */
 function Clock() {
   const [now, setNow] = useState('');
   useEffect(() => {
@@ -137,8 +190,89 @@ function Clock() {
     return () => clearInterval(timer);
   }, []);
   return (
-    <span className={`${styles.status} ${styles.clock}`} id="clock">
-      {now}
-    </span>
+    <>
+      <button
+        type="button"
+        className={`${styles.status} ${styles.clock}`}
+        id="clock"
+        popoverTarget="menubar-calendar"
+        aria-label={`${now}, open calendar`}
+      >
+        {now}
+      </button>
+      <Calendar />
+    </>
+  );
+}
+
+function Calendar() {
+  const panel = useRef<HTMLDivElement>(null);
+  const [today, setToday] = useState<Date | null>(null);
+  // months away from the current one; resets each time the calendar opens
+  const [shift, setShift] = useState(0);
+
+  const onToggle = (e: React.ToggleEvent<HTMLDivElement>) => {
+    if (e.newState !== 'open') return;
+    setToday(new Date());
+    setShift(0);
+  };
+
+  const shown = today ? new Date(today.getFullYear(), today.getMonth() + shift, 1) : null;
+  const isToday = (day: number | null) => !!day && !!today && shift === 0 && day === today.getDate();
+
+  return (
+    <div
+      className={`${styles.panel} ${styles.calendar}`}
+      id="menubar-calendar"
+      popover="auto"
+      ref={panel}
+      onToggle={onToggle}
+    >
+      {shown && (
+        <>
+          <div className={styles.calHead}>
+            <b>{shown.toLocaleString('en-GB', { month: 'long', year: 'numeric' })}</b>
+            <span>
+              <button type="button" aria-label="Previous month" onClick={() => setShift(shift - 1)}>
+                ‹
+              </button>
+              <button
+                type="button"
+                aria-label="This month"
+                onClick={() => setShift(0)}
+                disabled={shift === 0}
+              >
+                •
+              </button>
+              <button type="button" aria-label="Next month" onClick={() => setShift(shift + 1)}>
+                ›
+              </button>
+            </span>
+          </div>
+          <table className={styles.calGrid}>
+            <thead>
+              <tr>
+                {WEEKDAYS.map((day) => (
+                  <th key={day} scope="col">
+                    {day}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {monthWeeks(shown.getFullYear(), shown.getMonth()).map((week, i) => (
+                <tr key={i}>
+                  {week.map((day, j) => (
+                    <td key={j} data-today={isToday(day) || undefined} data-weekend={j > 4 || undefined}>
+                      {day ?? ''}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </>
+      )}
+    </div>
   );
 }

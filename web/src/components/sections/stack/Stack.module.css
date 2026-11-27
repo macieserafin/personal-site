@@ -19,17 +19,15 @@
   border-radius: 6px;
   padding: 18px;
   background: rgba(10, 10, 11, 0.8);
-  transition:
-    border-color 0.2s,
-    background 0.3s;
+  transition: border-color 0.3s;
   display: flex;
   flex-direction: column;
   overflow: hidden;
 }
 
+/* hover only reveals the rest of the chips; no button-like highlight, since the tiles do not click */
 .tile:hover {
-  border-color: #fff;
-  background: rgba(20, 20, 22, 0.95);
+  border-color: var(--line2);
 }
 
 .index {
@@ -37,11 +35,6 @@
   color: var(--faint);
   display: flex;
   justify-content: space-between;
-  transition: color 0.2s;
-}
-
-.tile:hover .index {
-  color: var(--fg);
 }
 
 .tile h3 {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { semester, yearFraction } from '@/lib/calendar';
+import { monthWeeks, semester, yearFraction } from '@/lib/calendar';
 
 const day = (iso: string) => new Date(`${iso}T12:00:00`);
 
@@ -26,5 +26,14 @@ describe('yearFraction', () => {
   it('has month precision', () => {
     expect(yearFraction(day('2026-11-25'))).toBeCloseTo(2026 + 10 / 12);
     expect(yearFraction(day('2027-01-02'))).toBe(2027);
+  });
+});
+
+describe('monthWeeks', () => {
+  it('starts weeks on Monday and pads both ends', () => {
+    // November 2026 starts on a Sunday and has 30 days
+    const weeks = monthWeeks(2026, 10);
+    expect(weeks[0]).toEqual([null, null, null, null, null, null, 1]);
+    expect(weeks.at(-1)).toEqual([30, null, null, null, null, null, null]);
   });
 });

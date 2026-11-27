@@ -66,7 +66,7 @@ export function BrowserFrame() {
           <i />
           <i />
         </div>
-        <div className={styles.url}>
+        <a className={`${styles.url} ext`} href="https://hourforge.pl" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <rect x="5" y="11" width="14" height="9" rx="2" />
             <path d="M8 11V8a4 4 0 0 1 8 0v3" />
@@ -74,7 +74,7 @@ export function BrowserFrame() {
           <span>
             hourforge.pl<span className={styles.path}>{SCREENS[shown]!.path}</span>
           </span>
-        </div>
+        </a>
         <div
           className={styles.dots}
           role="group"

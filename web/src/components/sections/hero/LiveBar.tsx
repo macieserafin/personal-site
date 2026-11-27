@@ -3,6 +3,7 @@
 import { useLiveData } from '@/components/os/LiveDataProvider';
 import { ActivityChip } from '@/components/sections/activity/ActivityChip';
 import { StatusDot } from '@/components/ui/StatusDot';
+import { CONTACT } from '@/content/readme';
 import { formatAgo, formatTime } from '@/lib/format';
 import styles from './Hero.module.css';
 
@@ -19,20 +20,31 @@ export function LiveBar() {
         <span className={styles.item}>
           <StatusDot />
           {/* the green dot says it is up; words only when it is not */}
-          hourforge.pl {loaded && !up && <b>unreachable</b>}
+          <a className="ext" href="https://hourforge.pl" target="_blank" rel="noopener">
+            hourforge.pl
+          </a>{' '}
+          {loaded && !up && <b>unreachable</b>}
         </span>
         <span className={styles.item}>
           ping <b>{value(ms !== null ? `${ms} ms` : '-')}</b>
         </span>
         <em id="livets">{checkedAt ? formatTime(checkedAt) : ''}</em>
       </div>
-      <div className={styles.liverow}>
+      <div className={`${styles.liverow} ${styles.github}`}>
+        <a className={`${styles.ghName} ext`} href={CONTACT.github} target="_blank" rel="noopener">
+          GitHub ↗
+        </a>
         <span className={styles.item}>
           last push <b>{value(pushedAt ? formatAgo(pushedAt) : 'unavailable')}</b>
         </span>
-        <span className={styles.item}>
+        <a
+          className={`${styles.item} ext`}
+          href={`${CONTACT.github}?tab=repositories`}
+          target="_blank"
+          rel="noopener"
+        >
           repos <b>{value(repos !== null ? String(repos) : 'unavailable')}</b>
-        </span>
+        </a>
         <ActivityChip />
       </div>
     </div>

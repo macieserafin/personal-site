@@ -36,6 +36,9 @@ export const TOOLS_INTRO =
 export const TOOLS_NOTE =
   'The tools stay private, so the public repository has the game code and the demo but not the editors.';
 
+/** The window that shows one tool screenshot large; the screenshot's src is the window item. */
+export const TOOL_IMAGE_WINDOW = 'sisyphus-tool-image';
+
 export const TOOLS = [
   {
     name: 'World Editor',

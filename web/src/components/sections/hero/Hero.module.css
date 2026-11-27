@@ -78,6 +78,63 @@
   align-items: center;
 }
 
+/* the GitHub line: a step larger and brighter than the server line above it */
+.github {
+  align-self: flex-start;
+  margin-top: 8px;
+  padding: 7px 16px;
+  border: 1px solid var(--line2);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 13.5px;
+  color: #cfcfcf;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
+.ghName {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+/* the commit chip: a light highlight so the activity reads first */
+.github [data-testid='activity-chip'] {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(48, 209, 88, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(48, 209, 88, 0);
+  color: #e6e6e6;
+  transition:
+    background 0.2s,
+    box-shadow 0.2s,
+    color 0.2s;
+}
+
+.github [data-testid='activity-chip'] i {
+  background: var(--ok);
+  opacity: 0.6;
+  transform-origin: bottom;
+  transition:
+    opacity 0.2s,
+    transform 0.25s;
+}
+
+/* hover: the chip lights up and the bars grow a little, one after another */
+.github [data-testid='activity-chip']:is(:hover, :focus-visible) {
+  background: rgba(48, 209, 88, 0.2);
+  box-shadow: inset 0 0 0 1px rgba(48, 209, 88, 0.45);
+  color: #fff;
+}
+
+.github [data-testid='activity-chip']:is(:hover, :focus-visible) i {
+  opacity: 1;
+  transform: scaleY(1.15);
+}
+
+.github [data-testid='activity-chip'] i:nth-child(odd) {
+  transition-delay: 0.04s;
+}
+
 .item {
   display: inline-flex;
   align-items: center;
@@ -468,5 +525,15 @@
     position: static;
     display: block;
     padding: 5px 9px;
+  }
+}
+
+/* on narrow screens the GitHub line wraps, so the pill becomes a rounded box */
+@media (max-width: 700px) {
+  .github {
+    border-radius: 14px;
+    padding: 8px 12px;
+    flex-wrap: wrap;
+    white-space: normal;
   }
 }

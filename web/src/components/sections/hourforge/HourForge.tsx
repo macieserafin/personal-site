@@ -17,8 +17,16 @@ export function HourForge() {
         </div>
         <h2 className="rv">HourForge</h2>
         <p className={`p ${styles.text} rv`}>
-          A time-tracking app for small teams: timers, reports and exports, with sign-in through Google or
-          Jira.
+          A time-tracking app for small teams: start a timer or add hours by hand, then see where the week
+          went. Free at{' '}
+          <a href="https://hourforge.pl" target="_blank" rel="noopener">
+            hourforge.pl
+          </a>
+          , or on your own server.
+        </p>
+        <p className={`p ${styles.text} ${styles.more} rv`}>
+          The API is a modular monolith with one package per area. Only the backend checks permissions, and
+          the app&apos;s database account can&apos;t change the schema that Flyway owns.
         </p>
         <HourForgeNumbers />
         <HourForgeStatus />

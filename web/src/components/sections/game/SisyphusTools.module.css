@@ -19,6 +19,14 @@
   margin: 0;
 }
 
+.imageButton {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
 .tool img {
   display: block;
   width: 100%;

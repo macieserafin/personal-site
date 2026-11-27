@@ -62,6 +62,11 @@
 }
 
 .menubar .signin {
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  padding: 3px 8px;
+  border-radius: 5px;
   background: #f2f2f2;
   color: #000;
   font-weight: 600;
@@ -70,6 +75,7 @@
 
 .menubar .signin:hover {
   background: #fff;
+  color: #000;
 }
 
 @media (max-width: 1000px) {
@@ -191,4 +197,182 @@
   .morePanel::backdrop {
     background: #0004;
   }
+}
+
+/* the clock is a button that opens the calendar */
+button.clock {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+button.clock:hover,
+button.clock:focus-visible {
+  background: #ffffff14;
+}
+
+/* panels that drop from the bar: the calendar and Sign in */
+.panel:popover-open {
+  position: fixed;
+  inset: calc(var(--bar-height, 30px) + 6px) 10px auto auto;
+  margin: 0;
+  width: 252px;
+  padding: 12px 12px 10px;
+  border-radius: 12px;
+  background: #19191cf2;
+  border: 1px solid var(--line2);
+  box-shadow: 0 10px 32px #000a;
+  backdrop-filter: blur(20px);
+  color: var(--fg);
+  font: 400 12px var(--sans);
+}
+
+.calHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+.calHead button {
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: var(--dim);
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.calHead button:hover:not(:disabled) {
+  background: #ffffff14;
+  color: var(--fg);
+}
+
+.calHead button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.calGrid {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+}
+
+.calGrid th {
+  padding-bottom: 4px;
+  font-weight: 500;
+  color: var(--faint);
+}
+
+.calGrid td {
+  height: 28px;
+  font-variant-numeric: tabular-nums;
+}
+
+.calGrid td[data-weekend] {
+  color: var(--dim);
+}
+
+.calGrid td[data-today] {
+  color: #fff;
+  font-weight: 600;
+  background: radial-gradient(circle closest-side, var(--red) 92%, transparent 100%);
+}
+
+.signinPanel:popover-open {
+  width: 260px;
+  padding: 0 14px 14px;
+  overflow: hidden;
+}
+
+.signinPanel b {
+  display: block;
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.signinPanel p {
+  margin-top: 6px;
+  color: var(--dim);
+  line-height: 1.5;
+}
+
+/* a strip of moving hazard stripes along the top */
+.building {
+  height: 6px;
+  margin: 0 -14px;
+  background: repeating-linear-gradient(-45deg, var(--yellow) 0 8px, #19191c 8px 16px);
+  background-size: 22.6px 100%;
+  animation: building 1.2s linear infinite;
+}
+
+@keyframes building {
+  to {
+    background-position: 22.6px 0;
+  }
+}
+
+.soon {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 12px;
+  font: 400 11px var(--mono);
+  color: var(--faint);
+}
+
+.soon i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--yellow);
+  animation: building-blink 1.6s ease-in-out infinite;
+}
+
+@keyframes building-blink {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .building,
+  .soon i {
+    animation: none;
+  }
+}
+
+.languagePanel:popover-open {
+  width: 180px;
+  padding: 8px 6px 6px;
+}
+
+.panelLabel {
+  display: block;
+  padding: 0 8px 6px;
+  font: 400 11px var(--mono);
+  color: var(--faint);
+}
+
+.languagePanel button {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--fg);
+  font: inherit;
+  cursor: pointer;
+}
+
+.languagePanel button:hover {
+  background: #ffffff14;
 }

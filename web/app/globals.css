@@ -70,6 +70,16 @@ a {
   color: inherit;
 }
 
+/* a plain-looking link (hourforge.pl, GitHub) that shows its underline on hover */
+.ext {
+  text-decoration: none;
+}
+
+.ext:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* Buttons are styled by their components; drop the native look (mobile adds its own sizing). */
 button {
   appearance: none;

@@ -5,6 +5,10 @@
   min-height: 540px;
 }
 
+.finder[hidden] {
+  display: none;
+}
+
 .finder[data-resized='true'][data-full='false'] {
   width: var(--window-width);
   height: var(--window-height);
