@@ -1,0 +1,104 @@
+{
+  "takenAt": {
+    "sll.commits": "2026-11-27T19:11:41.285Z",
+    "gh.user": "2026-11-27T19:11:41.239Z",
+    "serwio.erd": "2026-11-27T19:11:41.063Z",
+    "hf.tests": "2026-11-27T19:11:41.054Z",
+    "hf.repo": "2026-11-27T19:11:41.322Z",
+    "hf.ci": "2026-11-27T19:11:41.076Z",
+    "serwio.commits": "2026-11-27T19:11:41.275Z",
+    "sll.mergedMine": "2026-11-27T19:11:41.565Z",
+    "sll.issues": "2026-11-27T19:11:41.417Z",
+    "sll.merged": "2026-11-27T19:11:41.405Z",
+    "sll.closed": "2026-11-27T19:11:41.353Z"
+  },
+  "values": {
+    "sll.commits": {
+      "mine": 108,
+      "total": 149,
+      "people": 5
+    },
+    "gh.user": {
+      "publicRepos": 15
+    },
+    "serwio.erd": "erDiagram\n    USER_ACCOUNT {\n        uuid id PK\n        varchar email UK\n        varchar password_hash\n        varchar role\n        varchar status\n        timestamptz created_at\n        boolean password_change_required\n    }\n    ASSET_OWNER {\n        uuid id PK\n        uuid user_id FK,UK\n        varchar name\n        timestamptz created_at\n    }\n    SERVICE_COMPANY {\n        uuid id PK\n        uuid user_id FK,UK\n        varchar name\n        timestamptz created_at\n    }\n    SERVICE_BRANCH {\n        uuid id PK\n        uuid service_company_id FK\n        varchar name\n        boolean active\n        timestamptz created_at\n    }\n    TECHNICIAN {\n        uuid id PK\n        uuid user_id FK,UK\n        uuid branch_id FK\n        varchar display_name\n        boolean active\n        timestamptz created_at\n    }\n    TECHNICIAN_BRANCH_HISTORY {\n        uuid id PK\n        uuid technician_id FK\n        uuid branch_id FK\n        uuid changed_by_user_id FK\n        timestamptz valid_from\n        timestamptz valid_to\n    }\n    LOCATION {\n        uuid id PK\n        uuid asset_owner_id FK\n        varchar name\n        varchar address_line\n        varchar city\n        varchar postal_code\n        varchar country\n        varchar timezone\n        timestamptz created_at\n    }\n    LOCATION_AVAILABILITY {\n        uuid id PK\n        uuid location_id FK\n        smallint day_of_week\n        time available_from\n        time available_to\n    }\n    SERVICE_OBJECT {\n        uuid id PK\n        uuid location_id FK\n        uuid public_id UK\n        varchar name\n        text description\n        varchar type\n        varchar manufacturer\n        varchar model\n        varchar serial_number\n        jsonb attributes\n        timestamptz qr_generated_at\n        boolean active\n        timestamptz created_at\n    }\n    COMPANY_OBJECT_SERVICE {\n        uuid id PK\n        uuid service_company_id FK\n        uuid service_object_id FK\n        uuid authorized_by_user_id FK\n        timestamptz valid_from\n        timestamptz valid_to\n    }\n    SERVICE_ORDER {\n        uuid id PK\n        uuid service_object_id FK\n        uuid service_company_id FK\n        uuid created_by_user_id FK\n        uuid coordinator_technician_id FK\n        varchar order_type\n        text description\n        varchar current_status\n        timestamptz created_at\n        timestamptz closed_at\n    }\n    ORDER_BRANCH_ASSIGNMENT {\n        uuid id PK\n        uuid service_order_id FK\n        uuid branch_id FK\n        uuid assigned_by_user_id FK\n        timestamptz assigned_at\n        timestamptz unassigned_at\n    }\n    ORDER_TECHNICIAN_ASSIGNMENT {\n        uuid id PK\n        uuid service_order_id FK\n        uuid technician_id FK\n        uuid assigned_by_user_id FK\n        timestamptz assigned_at\n        timestamptz unassigned_at\n    }\n    SERVICE_VISIT {\n        uuid id PK\n        uuid service_order_id FK\n        uuid coordinator_technician_id FK\n        uuid accepted_proposal_id FK,UK\n        timestamptz starts_at\n        timestamptz ends_at\n        varchar status\n        timestamptz created_at\n    }\n    VISIT_TECHNICIAN {\n        uuid visit_id PK,FK\n        uuid technician_id PK,FK\n    }\n    VISIT_PROPOSAL {\n        uuid id PK\n        uuid visit_id FK\n        uuid proposed_by_user_id FK\n        uuid responded_by_user_id FK\n        timestamptz proposed_starts_at\n        timestamptz proposed_ends_at\n        varchar status\n        timestamptz created_at\n        timestamptz responded_at\n    }\n    ORDER_STATUS_HISTORY {\n        uuid id PK\n        uuid service_order_id FK\n        uuid changed_by_user_id FK\n        varchar status\n        timestamptz changed_at\n    }\n    SERVICE_REPORT {\n        uuid id PK\n        uuid service_order_id FK,UK\n        uuid author_technician_id FK\n        text actions_done\n        text diagnosis\n        text resolution\n        text used_materials\n        text recommendations\n        timestamptz created_at\n        timestamptz updated_at\n        timestamptz finalized_at\n    }\n    STORED_FILE {\n        uuid id PK\n        uuid uploaded_by_user_id FK\n        varchar storage_key UK\n        varchar original_name\n        varchar mime_type\n        bigint size_bytes\n        timestamptz created_at\n    }\n    SERVICE_OBJECT_FILE {\n        uuid id PK\n        uuid service_object_id FK\n        uuid file_id FK\n        varchar type\n    }\n    SERVICE_REPORT_FILE {\n        uuid id PK\n        uuid service_report_id FK\n        uuid file_id FK\n        varchar type\n    }\n\n    USER_ACCOUNT ||--o| ASSET_OWNER : owner_profile\n    USER_ACCOUNT ||--o| SERVICE_COMPANY : company_profile\n    USER_ACCOUNT ||--o| TECHNICIAN : technician_profile\n    SERVICE_COMPANY ||--|{ SERVICE_BRANCH : has\n    SERVICE_BRANCH ||--o{ TECHNICIAN : current_branch\n    TECHNICIAN ||--|{ TECHNICIAN_BRANCH_HISTORY : memberships\n    SERVICE_BRANCH ||--o{ TECHNICIAN_BRANCH_HISTORY : membership_branch\n    USER_ACCOUNT ||--o{ TECHNICIAN_BRANCH_HISTORY : changes_membership\n    ASSET_OWNER ||--o{ LOCATION : owns\n    LOCATION ||--o{ LOCATION_AVAILABILITY : opening_hours\n    LOCATION ||--o{ SERVICE_OBJECT : contains\n    SERVICE_COMPANY ||--o{ COMPANY_OBJECT_SERVICE : services\n    SERVICE_OBJECT ||--o{ COMPANY_OBJECT_SERVICE : covered_by\n    USER_ACCOUNT ||--o{ COMPANY_OBJECT_SERVICE : authorizes\n    SERVICE_OBJECT ||--o{ SERVICE_ORDER : has_orders\n    SERVICE_COMPANY ||--o{ SERVICE_ORDER : handles\n    USER_ACCOUNT ||--o{ SERVICE_ORDER : creates\n    TECHNICIAN |o--o{ SERVICE_ORDER : coordinates_order\n    SERVICE_ORDER ||--o{ ORDER_BRANCH_ASSIGNMENT : branch_assignments\n    SERVICE_BRANCH ||--o{ ORDER_BRANCH_ASSIGNMENT : assigned_branch\n    USER_ACCOUNT ||--o{ ORDER_BRANCH_ASSIGNMENT : assigns_branch\n    SERVICE_ORDER ||--o{ ORDER_TECHNICIAN_ASSIGNMENT : person_assignments\n    TECHNICIAN ||--o{ ORDER_TECHNICIAN_ASSIGNMENT : assigned_person\n    USER_ACCOUNT ||--o{ ORDER_TECHNICIAN_ASSIGNMENT : assigns_person\n    SERVICE_ORDER ||--o{ SERVICE_VISIT : visits\n    TECHNICIAN ||--o{ SERVICE_VISIT : coordinates_visit\n    SERVICE_VISIT ||--|{ VISIT_TECHNICIAN : performers\n    TECHNICIAN ||--o{ VISIT_TECHNICIAN : performs\n    SERVICE_VISIT ||--o{ VISIT_PROPOSAL : proposals\n    VISIT_PROPOSAL |o--o| SERVICE_VISIT : accepted_proposal\n    USER_ACCOUNT ||--o{ VISIT_PROPOSAL : proposes\n    USER_ACCOUNT |o--o{ VISIT_PROPOSAL : responds\n    SERVICE_ORDER ||--|{ ORDER_STATUS_HISTORY : status_history\n    USER_ACCOUNT ||--o{ ORDER_STATUS_HISTORY : changes_status\n    SERVICE_ORDER ||--o| SERVICE_REPORT : report\n    TECHNICIAN ||--o{ SERVICE_REPORT : authors\n    USER_ACCOUNT ||--o{ STORED_FILE : uploads\n    SERVICE_OBJECT ||--o{ SERVICE_OBJECT_FILE : documentation\n    STORED_FILE ||--o{ SERVICE_OBJECT_FILE : object_file\n    SERVICE_REPORT ||--o{ SERVICE_REPORT_FILE : attachments\n    STORED_FILE ||--o{ SERVICE_REPORT_FILE : report_file\n",
+    "hf.tests": {
+      "backend": 1070,
+      "integration": 827,
+      "vitest": 207,
+      "playwright": 6,
+      "all": 1283,
+      "commit": "5b4b01f"
+    },
+    "hf.repo": {
+      "pushedAt": "2026-11-26T18:11:40Z"
+    },
+    "hf.ci": {
+      "status": "completed",
+      "conclusion": "success",
+      "sha": "5b4b01f",
+      "message": "feat: publish the test counts of each green main run as a public test-stats.json on GitHub Pages",
+      "startedAt": "2026-11-26T18:11:41Z",
+      "updatedAt": "2026-11-26T18:20:04Z",
+      "url": "https://github.com/macieserafin/hour-forge/actions/runs/45873942193"
+    },
+    "serwio.commits": {
+      "mine": 74,
+      "total": 94,
+      "people": 4
+    },
+    "sll.mergedMine": 31,
+    "sll.issues": {
+      "total": 37,
+      "recent": [
+        {
+          "number": 75,
+          "title": "Require camera readiness, add a countdown, and clarify leaving a round",
+          "mine": true
+        },
+        {
+          "number": 73,
+          "title": "Support offline play with Docker Compose",
+          "mine": true
+        },
+        {
+          "number": 71,
+          "title": "Confirm nickname reuse and keep the best score per nickname",
+          "mine": true
+        },
+        {
+          "number": 69,
+          "title": "Configure round duration, scoring, and gesture recognition in application.yml",
+          "mine": true
+        },
+        {
+          "number": 67,
+          "title": "Camera image cropping",
+          "mine": false
+        },
+        {
+          "number": 65,
+          "title": "conducting tests",
+          "mine": false
+        },
+        {
+          "number": 62,
+          "title": "Containerize the local game stack with Docker Compose",
+          "mine": true
+        },
+        {
+          "number": 56,
+          "title": "Add model files to repository",
+          "mine": false
+        },
+        {
+          "number": 55,
+          "title": "Add a local camera recognition diagnostics panel",
+          "mine": true
+        }
+      ]
+    },
+    "sll.merged": 44,
+    "sll.closed": 35
+  }
+}

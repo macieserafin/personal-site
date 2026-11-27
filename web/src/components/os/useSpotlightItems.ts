@@ -1,0 +1,99 @@
+'use client';
+
+import { useMemo } from 'react';
+import { FEATURED, PROJECTS, windowKeyFor, type Project } from '@/content/projects';
+import { copyText } from '@/lib/island';
+import { pingHourForge } from '@/lib/live-data';
+import { useLive } from './LiveDataProvider';
+import { useOs } from './OsProvider';
+
+export type SpotlightItem = {
+  title: string;
+  kind: string;
+  featured?: boolean;
+  /** Enter; closes Spotlight */
+  run?: () => void;
+  /** Enter; Spotlight stays open and shows the answer in the row */
+  ask?: { waiting: string; answer: () => Promise<string> };
+  /** shown in the row from the start */
+  detail?: string;
+  /** the item's own page of actions (→) */
+  actions?: SpotlightItem[];
+};
+
+const EMAIL = 'macieserafin@gmail.com';
+
+const openUrl = (url: string) => () => window.open(url, '_blank', 'noopener');
+const scrollTo = (selector: string) => () =>
+  document.querySelector(selector)?.scrollIntoView({ behavior: 'smooth' });
+
+const PING: SpotlightItem = {
+  title: 'Ping hourforge.pl',
+  kind: 'action',
+  ask: {
+    waiting: 'pinging...',
+    answer: async () => {
+      const ms = await pingHourForge();
+      return ms === null ? 'not answering' : `up · ${ms} ms`;
+    },
+  },
+};
+
+/** Everything Spotlight can find; each project has its own page of actions. */
+export function useSpotlightItems(): SpotlightItem[] {
+  const { openWindow, toggleTerminal } = useOs();
+  const ci = useLive('hf.ci').value;
+
+  return useMemo(() => {
+    const project = (p: Project): SpotlightItem => {
+      const open = () => openWindow(windowKeyFor(p));
+      const actions: SpotlightItem[] = [{ title: 'Open window', kind: 'action', run: open }];
+      if (p.href) actions.push({ title: 'Open app', kind: 'link', run: openUrl(p.href) });
+      actions.push(
+        { title: 'Open on GitHub', kind: 'link', run: openUrl(p.github) },
+        { title: 'Copy GitHub link', kind: 'action', run: () => copyText(p.github, 'link copied') },
+        ...(p.links ?? []).map((l) => ({
+          title: l.label.replace(/\s*↗$/, ''),
+          kind: 'link',
+          run: openUrl(l.href),
+        })),
+      );
+      if (p.id === 'hourforge') {
+        if (ci) {
+          actions.push({
+            title: 'Last CI run',
+            kind: 'link',
+            detail: `${ci.status === 'completed' ? ci.conclusion : ci.status} · ${ci.sha}`,
+            run: openUrl(ci.url),
+          });
+        }
+        actions.push(PING);
+      }
+      return {
+        title: p.name,
+        kind: (FEATURED.has(p.id) ? 'featured · ' : 'project · ') + p.kind,
+        featured: FEATURED.has(p.id),
+        run: open,
+        actions,
+      };
+    };
+
+    return [
+      ...PROJECTS.map(project),
+      { title: 'Game', kind: 'section', run: scrollTo('#game') },
+      { title: 'Tech stack', kind: 'section', run: scrollTo('#stack') },
+      { title: 'About', kind: 'section', run: scrollTo('#about') },
+      { title: 'PJATK{AI}', kind: 'section', run: scrollTo('#club') },
+      { title: 'History', kind: 'section', run: scrollTo('#history') },
+      { title: 'Contact', kind: 'section', run: scrollTo('#contact') },
+      { title: 'README.md', kind: 'file', run: () => openWindow('readme') },
+      { title: 'CCNA ITN certificate', kind: 'file', run: () => openWindow('cert') },
+      { title: 'GitHub activity', kind: 'file', run: () => openWindow('activity') },
+      PING,
+      { title: 'Open terminal', kind: 'action', run: () => toggleTerminal(true) },
+      { title: 'Copy email address', kind: 'action', run: () => copyText(EMAIL, 'email copied') },
+      { title: 'Sign in to panel', kind: 'action', run: () => {} },
+      { title: 'Polski', kind: 'language', run: () => {} },
+    ];
+  }, [openWindow, toggleTerminal, ci]);
+}

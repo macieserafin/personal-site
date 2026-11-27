@@ -1,0 +1,149 @@
+/* the hero's live bar: one bar per week, opens the window */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: var(--dim);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.chip b {
+  color: var(--fg);
+  font-weight: 500;
+}
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 1px;
+  height: 14px;
+}
+
+.bars i {
+  width: 3px;
+  background: var(--dim);
+  transition: background 0.2s;
+}
+
+.chip:hover,
+.chip:focus-visible {
+  color: var(--fg);
+}
+
+.chip:hover .bars i,
+.chip:focus-visible .bars i {
+  background: var(--ok);
+}
+
+/* inside the activity window */
+.panel {
+  /* columns from empty day to busiest; the day under the pointer is green */
+  --terrain-0: #161618;
+  --terrain-1: #3a3a3e;
+  --terrain-2: #66666c;
+  --terrain-3: #a6a6ad;
+  --terrain-4: #f2f2f2;
+  --terrain-accent: #30d158;
+  --terrain-text: #6a6a70;
+  min-width: 0;
+}
+
+.head,
+.status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 0 14px;
+  font: 400 12px var(--mono);
+  color: var(--dim);
+}
+
+.head {
+  height: 36px;
+  border-bottom: 1px solid var(--line);
+}
+
+.head b {
+  margin-right: 8px;
+  font-weight: 500;
+  color: var(--fg);
+}
+
+.switch {
+  display: flex;
+  flex: none;
+  gap: 2px;
+}
+
+.switch button {
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: none;
+  padding: 3px 8px;
+  font: inherit;
+  color: var(--faint);
+  cursor: pointer;
+}
+
+.switch button:hover {
+  color: var(--fg);
+}
+
+.switch button[aria-pressed='true'] {
+  border-color: var(--line2);
+  color: var(--fg);
+}
+
+.canvas {
+  display: block;
+  width: 100%;
+  height: clamp(240px, 48vh, 440px);
+  font-family: var(--mono);
+  /* vertical swipes keep scrolling the page */
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.canvas:active {
+  cursor: grabbing;
+}
+
+.status {
+  min-height: 36px;
+  padding-block: 6px;
+  border-top: 1px solid var(--line);
+  color: var(--dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.status a {
+  flex: none;
+  color: var(--faint);
+  text-decoration: none;
+}
+
+.status a:hover {
+  color: var(--fg);
+}
+
+@container window-content (max-width: 440px) {
+  .head,
+  .status {
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    height: auto;
+    padding: 6px 8px;
+  }
+}
+
+@container window-content (min-height: 0px) {
+  .canvas {
+    height: clamp(110px, calc(100cqh - 96px), 440px);
+  }
+}

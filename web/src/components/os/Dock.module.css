@@ -1,0 +1,191 @@
+.dock {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%) translateY(120px);
+  z-index: 110;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  padding: 7px;
+  border-radius: 22px;
+  background: rgba(40, 40, 44, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  backdrop-filter: blur(30px) saturate(180%);
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: transform 0.9s cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+/* slides up once the system has booted, on every part of the page */
+:global(.ready) .dock {
+  transform: translateX(-50%) translateY(0);
+}
+
+.icon {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: #e8e8e8;
+  text-decoration: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.03));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.icon svg {
+  width: 46%;
+  height: 46%;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tip {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  font: 500 12px var(--sans);
+  background: rgba(40, 40, 44, 0.85);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--line2);
+  padding: 4px 10px;
+  border-radius: 7px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+
+.icon:hover .tip {
+  opacity: 1;
+}
+
+.indicator {
+  position: absolute;
+  bottom: -5px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #ddd;
+  opacity: 0;
+}
+
+.running {
+  opacity: 1;
+}
+
+.separator {
+  width: 1px;
+  height: 38px;
+  background: rgba(255, 255, 255, 0.14);
+  margin: 0 4px 4px;
+}
+
+@media (max-width: 1000px) {
+  /* nine icons must fit a 375px phone */
+  .dock {
+    gap: 4px;
+    padding: 5px;
+    border-radius: 18px;
+  }
+
+  .icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+  }
+
+  .separator {
+    height: 26px;
+    margin: 0 2px 3px;
+  }
+
+  /* windows are full screen on phones and close themselves; no window icons here */
+  .windowIcon,
+  .windowSeparator {
+    display: none;
+  }
+}
+
+/* launching: one short hop, no overshoot */
+.icon[data-bounce] {
+  animation: launch 1s cubic-bezier(0.3, 0, 0.3, 1);
+}
+
+@keyframes launch {
+  25%,
+  65% {
+    transform: translateY(-14px);
+  }
+
+  45%,
+  85% {
+    transform: none;
+  }
+}
+
+/* live badge (Work, while hourforge.pl answers) */
+.badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ok);
+  border: 2px solid rgba(30, 30, 32, 0.9);
+}
+
+/* window icons after the separator */
+.windowIcon {
+  overflow: visible;
+}
+
+.thumb,
+.glyph {
+  width: 78%;
+  height: 78%;
+  border-radius: 7px;
+}
+
+.thumb {
+  background: center / cover no-repeat;
+  outline: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glyph {
+  display: grid;
+  place-items: center;
+  font: 600 15px var(--mono);
+  color: var(--fg);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.windowIcon[data-minimised='true'] .thumb,
+.windowIcon[data-minimised='true'] .glyph {
+  opacity: 0.55;
+}
+
+/* context menu: only its place above the icon; the look comes from <Menu> */
+.menu {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+@media (max-width: 1000px) {
+  .dock {
+    display: none;
+  }
+}

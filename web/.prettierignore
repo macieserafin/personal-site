@@ -1,0 +1,10 @@
+.next
+out
+node_modules
+test-results
+playwright-report
+package-lock.json
+public
+next-env.d.ts
+src/content/live-snapshot.json
+src/content/activity.json

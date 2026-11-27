@@ -1,0 +1,82 @@
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  margin-block: 16px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: rgb(0 0 0 / 24%);
+}
+
+.steps button {
+  min-height: 40px;
+  padding: 4px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--dim);
+  font: 500 12px var(--mono);
+  cursor: pointer;
+}
+
+.steps button[aria-pressed='true'] {
+  border-color: var(--line2);
+  background: #2b2b30;
+  color: var(--fg);
+}
+
+.steps button:hover {
+  color: var(--fg);
+}
+
+.step {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+}
+
+.image {
+  aspect-ratio: 16 / 10;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--line2);
+  border-radius: 8px;
+  background: #0b0b0d;
+}
+
+.image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.copy h4 {
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.copy p {
+  margin-top: 6px;
+  font-size: 14px;
+}
+
+.contribution {
+  margin-top: 14px;
+  padding-inline-start: 11px;
+  border-inline-start: 2px solid var(--ok);
+}
+
+.contribution strong {
+  color: var(--ok);
+  font: 500 12px var(--mono);
+}
+
+@container window-content (max-width: 560px) {
+  .step {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+}

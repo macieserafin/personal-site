@@ -1,0 +1,14 @@
+import type { MetadataRoute } from 'next';
+import { SITE_URL } from '@/content/digest';
+
+export const dynamic = 'force-static';
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const lastModified = new Date(process.env.BUILD_TIME ?? Date.now());
+  return [
+    { url: `${SITE_URL}/`, lastModified, priority: 1 },
+    { url: `${SITE_URL}/llms.txt`, lastModified, priority: 0.5 },
+    { url: `${SITE_URL}/llms-full.txt`, lastModified, priority: 0.5 },
+    { url: `${SITE_URL}/ccna.pdf`, lastModified, priority: 0.3 },
+  ];
+}

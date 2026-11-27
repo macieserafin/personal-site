@@ -1,0 +1,524 @@
+.head {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 28px;
+  align-items: center;
+}
+
+.head img {
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+  background: #fff;
+  object-fit: contain;
+  padding: 6px;
+}
+
+/* Event photos */
+.strip {
+  display: flex;
+  gap: 12px;
+  margin-top: 50px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 10px;
+  scrollbar-width: thin;
+  scrollbar-color: #333 transparent;
+}
+
+.strip a {
+  flex: 0 0 340px;
+  scroll-snap-align: start;
+  text-decoration: none;
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: center / cover no-repeat;
+}
+
+.strip a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.85), transparent 55%);
+}
+
+.strip a span {
+  position: absolute;
+  left: 16px;
+  bottom: 14px;
+  right: 16px;
+  z-index: 2;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.strip a small {
+  display: block;
+  font: 400 12px var(--mono);
+  color: #aaa;
+  margin-bottom: 4px;
+}
+
+/* SLLAPP showcase */
+.sll {
+  margin-top: 56px;
+  border: 1px solid var(--line2);
+  border-radius: 20px;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), rgba(255, 255, 255, 0.01));
+}
+
+.top {
+  display: grid;
+  /* the board has four columns: it gets the wider half */
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+  gap: 40px;
+  padding: 40px 40px 30px;
+  align-items: start;
+}
+
+.kicker {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  font: 500 12px var(--mono);
+  color: var(--dim);
+}
+
+.kicker :global(.star) {
+  width: 14px;
+  height: 14px;
+}
+
+.pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line2);
+  color: #ddd;
+}
+
+.kicker .due {
+  color: #000;
+  background: var(--ok);
+  border-color: var(--ok);
+  font-weight: 600;
+}
+
+.sll h3 {
+  font-size: clamp(44px, 2.7vw, 52px);
+  font-weight: 600;
+  letter-spacing: -0.055em;
+  line-height: 0.95;
+  margin-top: 18px;
+}
+
+.sll h3 span {
+  color: #5c5c5c;
+}
+
+.lead {
+  color: #bdbdbd;
+  font-size: 17px;
+  line-height: 1.6;
+  margin-top: 16px;
+  max-width: 520px;
+}
+
+.me {
+  margin-top: 18px;
+  font-size: 14.5px;
+  color: var(--dim);
+  line-height: 1.6;
+  max-width: 520px;
+}
+
+.me b {
+  color: var(--fg);
+  font-weight: 500;
+}
+
+.sll :global(.row) {
+  margin-top: 24px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.stats div {
+  padding: 18px 24px;
+  border-right: 1px solid var(--line);
+  font: 400 12px var(--mono);
+  color: var(--dim);
+}
+
+.stats div:last-child {
+  border: 0;
+}
+
+.stats b {
+  display: block;
+  font: 600 28px var(--sans);
+  letter-spacing: -0.04em;
+  color: var(--fg);
+}
+
+.stats small {
+  display: block;
+  margin-top: 2px;
+  color: var(--faint);
+  font-size: 12px;
+}
+
+/* where the numbers come from, and how fresh they are */
+.stamp {
+  padding: 10px 24px;
+  border-bottom: 1px solid var(--line);
+  font: 400 12px var(--mono);
+  color: var(--faint);
+}
+
+/* Kanban */
+.board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  font-size: 12px;
+}
+
+.column {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px;
+  /* fixed: three two-line cards fit, so the board never changes size while it replays */
+  height: 262px;
+  overflow: hidden;
+  position: relative;
+}
+
+.columnHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  font: 500 12px var(--mono);
+  color: var(--dim);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 2px 4px 10px;
+}
+
+.columnHead i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 7px;
+}
+
+.columnHead b {
+  font-weight: 500;
+  color: var(--fg);
+}
+
+.card {
+  background: #141416;
+  border: 1px solid var(--line2);
+  border-radius: 8px;
+  padding: 7px 9px;
+  margin-bottom: 6px;
+  transition:
+    opacity 0.35s,
+    transform 0.35s;
+  line-height: 1.35;
+  animation: card-in 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.96);
+  }
+}
+
+.cardMeta {
+  font: 500 11px var(--mono);
+  color: var(--faint);
+  display: flex;
+  justify-content: space-between;
+}
+
+.cardMeta em {
+  font-style: normal;
+  color: var(--dim);
+}
+
+.mine .cardMeta em {
+  color: var(--ok);
+}
+
+/* long issue titles stop at two lines, so every card has the same rhythm */
+.cardTitle {
+  color: #e0e0e0;
+  margin-top: 3px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  height: 2.7em;
+}
+
+.boardFoot {
+  font: 400 12px var(--mono);
+  color: var(--faint);
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.walkthrough {
+  padding: 12px 40px;
+}
+
+.walkthroughButton {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--line2);
+  border-radius: 8px;
+  background: rgb(255 255 255 / 4%);
+  color: var(--fg);
+  text-align: start;
+  cursor: pointer;
+}
+
+.walkthroughButton:hover {
+  background: rgb(255 255 255 / 8%);
+}
+
+.walkthroughButton strong {
+  display: block;
+  font: 600 15px var(--sans);
+}
+
+.walkthroughButton small {
+  display: block;
+  margin-top: 3px;
+  color: var(--dim);
+  font: 400 11px var(--mono);
+}
+
+.walkthroughArrow {
+  font: 500 17px var(--mono);
+}
+
+/* Pipeline */
+.technicalFlow {
+  container: sllapp-flow / inline-size;
+  margin-block: 20px 14px;
+}
+
+.flowHeading {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+  color: var(--dim);
+}
+
+.flowHeading h4,
+.flowHeading span {
+  font: 500 12px var(--mono);
+}
+
+.flowHeading span::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-inline-end: 6px;
+  border-radius: 2px;
+  background: var(--ok);
+}
+
+.pipeline {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  align-items: stretch;
+}
+
+.wire {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.node {
+  position: relative;
+  z-index: 1;
+  border: 1px solid var(--line2);
+  border-radius: 12px;
+  padding: 14px;
+  background: #0d0d0f;
+}
+
+.nodeMine {
+  border-color: rgba(48, 209, 88, 0.45);
+  box-shadow:
+    inset 0 0 0 1px rgba(48, 209, 88, 0.12),
+    0 0 30px -12px rgba(48, 209, 88, 0.5);
+}
+
+.layer {
+  font: 500 12px var(--mono);
+  color: var(--faint);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.nodeMine .layer {
+  color: var(--ok);
+}
+
+.node b {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  margin-top: 6px;
+}
+
+.node p {
+  font-size: 12.5px;
+  color: var(--dim);
+  margin-top: 4px;
+  line-height: 1.45;
+}
+
+.packet {
+  fill: #fff;
+  filter: drop-shadow(0 0 4px #fff);
+}
+
+@container sllapp-flow (max-width: 680px) {
+  .pipeline {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wire {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .packet {
+    display: none;
+  }
+}
+
+/* Team rules */
+.rules {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 0 40px 34px;
+}
+
+.rules span {
+  font: 400 12px var(--mono);
+  color: #cfcfcf;
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 1px dashed var(--line2);
+}
+
+.rules span b {
+  color: var(--fg);
+  font-weight: 500;
+}
+
+@media (max-width: 1000px) {
+  .head {
+    grid-template-columns: 1fr;
+  }
+
+  .top {
+    /* minmax(0, ...): the sideways board must not stretch the column to its full width */
+    grid-template-columns: minmax(0, 1fr);
+    padding: 26px;
+  }
+
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .walkthrough,
+  .rules {
+    padding-left: 26px;
+    padding-right: 26px;
+  }
+
+  /* four columns do not fit a phone: the board scrolls sideways, like a real one */
+  .board {
+    min-width: 0;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 62%;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+  }
+
+  .column {
+    scroll-snap-align: start;
+    min-height: 0;
+  }
+}
+
+@media (max-width: 1000px) {
+  .top {
+    padding: clamp(16px, 3.8vw, 26px);
+    gap: 24px;
+  }
+  .walkthrough,
+  .rules {
+    padding-inline: clamp(16px, 3.8vw, 26px);
+  }
+  .strip {
+    margin-top: 24px;
+  }
+  .strip a {
+    flex-basis: min(78%, 340px);
+  }
+  .board {
+    grid-auto-columns: clamp(170px, 65%, 240px);
+  }
+  .boardFoot {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .stats div {
+    padding: 12px 16px;
+  }
+  .stats div:nth-child(2n) {
+    border-right: 0;
+  }
+  .stats div:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--line);
+  }
+}

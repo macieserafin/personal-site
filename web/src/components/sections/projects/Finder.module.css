@@ -1,0 +1,375 @@
+.finder {
+  margin-top: 60px;
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  min-height: 540px;
+}
+
+.finder[data-resized='true'][data-full='false'] {
+  width: var(--window-width);
+  height: var(--window-height);
+  max-width: 100%;
+  max-height: 100dvh;
+  min-height: 0;
+  grid-template-columns: min(27%, 200px) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  container-type: inline-size;
+}
+
+.finder[data-resized='true'][data-full='false'] :is(.side, .list) {
+  overflow: auto;
+}
+
+@container (max-width: 700px) {
+  .header,
+  .row {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  }
+
+  .stack,
+  .status,
+  .header span:nth-child(n + 3),
+  .pathbar > span:first-child {
+    display: none;
+  }
+}
+
+.titlebar {
+  grid-column: 1 / -1;
+}
+
+/* Sidebar */
+.side {
+  border-right: 1px solid var(--line);
+  padding: 14px 8px;
+  font-size: 13px;
+}
+
+.sideGroup {
+  display: contents;
+}
+
+.sideHeading {
+  font: 600 12px var(--sans);
+  color: var(--faint);
+  padding: 8px 10px 4px;
+}
+
+.filter {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: #cfcfcf;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.filter:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.filter[aria-pressed='true'] {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.filter small {
+  color: var(--faint);
+  font: 400 12px var(--mono);
+}
+
+.starLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+
+/* List */
+.list {
+  font-size: 13.5px;
+}
+
+.header,
+.row {
+  display: grid;
+  grid-template-columns: 2.2fr 1.3fr 2fr 120px;
+  gap: 14px;
+  padding: 0 18px;
+  align-items: center;
+}
+
+.header {
+  height: 32px;
+  border-bottom: 1px solid var(--line);
+  font: 500 12px var(--sans);
+  color: var(--faint);
+}
+
+.row {
+  width: 100%;
+  height: 44px;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  color: #d8d8d8;
+  transition: background 0.12s;
+}
+
+.row:nth-child(even) {
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.row:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.name {
+  min-width: 0;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-weight: 500;
+  color: #fff;
+}
+
+.filename {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* folder icon */
+.name i {
+  width: 18px;
+  height: 14px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #5aa6ff, #2f7de1);
+  flex: none;
+  position: relative;
+}
+
+.name i::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -3px;
+  width: 8px;
+  height: 4px;
+  border-radius: 2px 2px 0 0;
+  background: #5aa6ff;
+}
+
+.kind,
+.stack {
+  color: var(--dim);
+  font: 400 12px var(--mono);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.status {
+  font: 500 12px var(--mono);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.row:hover :global(.star) {
+  transform: rotate(72deg) scale(1.25);
+  filter: drop-shadow(0 0 9px rgba(255, 214, 10, 0.9));
+}
+
+.folder .name i {
+  background: linear-gradient(180deg, #8e8e93, #636366);
+}
+
+.folder .name i::before {
+  background: #8e8e93;
+}
+
+.twisty {
+  font: 400 12px var(--mono);
+  color: var(--dim);
+  width: 10px;
+  transition: transform 0.2s;
+  display: inline-block;
+}
+
+.folder[aria-expanded='true'] .twisty {
+  transform: rotate(90deg);
+}
+
+.inFolder .name {
+  padding-left: 22px;
+  font-weight: 400;
+  color: #cfcfcf;
+}
+
+.pathbar {
+  grid-column: 2;
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 18px;
+  border-top: 1px solid var(--line);
+  font: 400 12px var(--mono);
+  color: var(--faint);
+  align-self: end;
+}
+
+/* full screen from the green light */
+.finder[data-full='true'] {
+  position: fixed;
+  inset: 30px 0 0;
+  z-index: 170;
+  margin: 0;
+  border-radius: 0;
+  min-height: 0;
+  grid-template-rows: 34px 1fr auto;
+  overflow: auto;
+  background: rgba(14, 14, 16, 0.96);
+}
+
+@media (max-width: 1000px) {
+  .finder {
+    grid-template-columns: 1fr;
+  }
+
+  .finder[data-resized='true'][data-full='false'] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+  }
+
+  .side {
+    display: flex;
+    overflow-x: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .sideHeading {
+    display: none;
+  }
+
+  .filter {
+    width: auto;
+    white-space: nowrap;
+  }
+
+  .pathbar {
+    grid-column: 1;
+  }
+
+  .header,
+  .row {
+    grid-template-columns: 1.5fr 1fr;
+  }
+
+  .stack,
+  .status,
+  .header span:nth-child(n + 3) {
+    display: none;
+  }
+}
+
+.section {
+  padding-top: 0;
+}
+.section h2 {
+  margin-top: 8.125rem;
+}
+@media (max-width: 1000px) {
+  .section {
+    padding-top: var(--section-space);
+  }
+  .section h2 {
+    margin-top: 0;
+  }
+  .finder {
+    margin-top: 24px;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .finder[data-full='true'] {
+    inset: 0;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+      env(safe-area-inset-left);
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+  }
+  .finder[data-full='true'] .list {
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .finder .titlebar {
+    height: 44px;
+  }
+  .titlebar > div,
+  .header,
+  .pathbar > span:first-child {
+    display: none;
+  }
+  .side {
+    flex-wrap: wrap;
+    padding: 4px 8px;
+    gap: 0 4px;
+  }
+  .filter {
+    min-height: 44px;
+    align-items: center;
+    gap: 5px;
+  }
+  .row {
+    position: relative;
+    height: auto;
+    min-height: 64px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 8px;
+    padding: 10px 30px 10px 12px;
+  }
+  .row::after {
+    content: '›';
+    position: absolute;
+    right: 12px;
+    color: var(--dim);
+    font-size: 18px;
+  }
+  .folder::after {
+    content: none;
+  }
+  .name {
+    grid-column: 1/-1;
+    gap: 8px;
+  }
+  .filename {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .kind {
+    padding-inline-start: 26px;
+    white-space: normal;
+  }
+  .status {
+    display: inline;
+  }
+  .inFolder .name {
+    padding-inline-start: 12px;
+  }
+  .inFolder .kind {
+    padding-inline-start: 38px;
+  }
+}

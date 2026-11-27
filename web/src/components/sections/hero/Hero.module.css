@@ -1,0 +1,472 @@
+.wrap {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  /* the dock is always on screen: keep the peeking cards above it */
+  padding-bottom: var(--dock-clearance);
+}
+
+.hero {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 5vw;
+  align-items: center;
+  /* shorter screens give up some top space first */
+  padding: clamp(60px, 11vh - 20px, 100px) 7vw 30px;
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.eyebrow {
+  font: 400 13px var(--mono);
+  color: var(--dim);
+  margin-bottom: 28px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.title {
+  font-weight: 600;
+  font-size: clamp(50px, 4.2vw, 80px);
+  line-height: 0.92;
+  letter-spacing: -0.06em;
+}
+
+.lead {
+  max-width: 560px;
+  margin-top: 30px;
+  font-size: clamp(16px, 1.2vw, 17px);
+  line-height: 1.55;
+  color: var(--dim);
+}
+
+.lead a {
+  color: var(--fg);
+  font-weight: 500;
+  text-decoration: underline dotted var(--faint);
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color 0.2s;
+}
+
+.lead a:hover {
+  text-decoration-color: var(--fg);
+}
+.actions {
+  margin-top: 36px;
+}
+
+/* Live facts line */
+.livebar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 26px;
+  font: 400 12px var(--mono);
+  color: var(--dim);
+}
+
+.liverow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  align-items: center;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.livebar b {
+  color: var(--fg);
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.livebar em {
+  font-style: normal;
+  color: var(--faint);
+}
+
+/* Dot portrait */
+.portrait {
+  position: relative;
+  justify-self: end;
+  /* fits the first screen together with the facts, the cards and the dock */
+  width: min(100%, 430px, calc((100vh - 360px - var(--dock-clearance)) * 0.778));
+  aspect-ratio: 350 / 450;
+  margin: 0;
+}
+
+.portrait canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  filter: blur(0.5px);
+}
+
+.portrait figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -26px;
+  display: flex;
+  justify-content: space-between;
+  font: 400 12px var(--mono);
+  color: var(--faint);
+}
+
+/* "Jump to" facts */
+.facts {
+  position: relative;
+  z-index: 3;
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 7vw 22px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.scroll {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 500 12px var(--mono);
+  color: var(--dim);
+  margin-right: 12px;
+}
+
+.scroll i {
+  position: relative;
+  width: 1px;
+  height: 26px;
+  background: rgba(255, 255, 255, 0.15);
+  overflow: hidden;
+}
+
+.scroll i::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -10px;
+  width: 1px;
+  height: 10px;
+  background: #fff;
+  animation: drip 1.8s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+}
+
+@keyframes drip {
+  to {
+    top: 28px;
+  }
+}
+
+.facts a {
+  font: 500 13px var(--mono);
+  color: #d8d8d8;
+  text-decoration: none;
+  padding: 8px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--line2);
+  background: rgba(255, 255, 255, 0.025);
+  transition: 0.2s;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.facts a em {
+  font-style: normal;
+}
+
+.facts a b {
+  color: #fff;
+  font-weight: 600;
+}
+
+.facts a:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+}
+
+.facts a > span {
+  color: var(--faint);
+  transition: transform 0.2s;
+}
+
+.facts a:hover > span {
+  transform: translateY(2px);
+  color: #fff;
+}
+
+/* Featured project windows peeking from the bottom edge */
+.peek {
+  position: relative;
+  z-index: 2;
+  height: min(170px, 17vh);
+  /* cut only at the bottom (shadows above stay) and fade out, as if the cards rise from a shelf */
+  clip-path: inset(-120px -60px 0 -60px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 7vw;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.peekWindow {
+  position: relative;
+  display: block;
+  text-decoration: none;
+  color: var(--fg);
+  border-radius: 12px 12px 0 0;
+  border: 1px solid var(--line2);
+  border-bottom: 0;
+  overflow: hidden;
+  background: #0f0f11;
+  transform: translateY(38px);
+  transition:
+    transform 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.15),
+    border-color 0.3s,
+    box-shadow 0.5s;
+  box-shadow: 0 -20px 60px -30px rgba(0, 0, 0, 0.9);
+  height: 240px;
+}
+
+.peekWindow:hover {
+  transform: translateY(0);
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 -30px 80px -30px rgba(255, 255, 255, 0.12);
+}
+
+:global(.ready) .peekWindow {
+  animation: peek-in 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.1) backwards;
+}
+
+:global(.ready) .peekWindow:nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+:global(.ready) .peekWindow:nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+:global(.ready) .peekWindow:nth-child(4) {
+  animation-delay: 0.24s;
+}
+
+@keyframes peek-in {
+  from {
+    transform: translateY(240px);
+  }
+}
+
+.peekBar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 11px;
+  border-bottom: 1px solid var(--line);
+  font: 500 12px var(--mono);
+  color: var(--dim);
+  background: #161618;
+}
+
+.peekBar i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.peekBar i:nth-child(1) {
+  background: #ff5f57;
+}
+
+.peekBar i:nth-child(2) {
+  background: #febc2e;
+}
+
+.peekBar i:nth-child(3) {
+  background: #28c840;
+}
+
+.peekBar span {
+  margin-left: 6px;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.peekBar :global(.star) {
+  width: 11px;
+  height: 11px;
+}
+
+.peekImage {
+  height: 96px;
+  background: #0b0b0d center top / cover no-repeat;
+  transition: transform 1s var(--ease-out);
+  position: relative;
+}
+
+.peekWindow:hover .peekImage {
+  transform: scale(1.04);
+}
+
+.peekImage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(15, 15, 17, 0.9));
+}
+
+.peekCaption {
+  position: absolute;
+  right: 12px;
+  top: 84px;
+  z-index: 2;
+  font: 400 12px var(--mono);
+  color: var(--dim);
+  white-space: nowrap;
+}
+
+.projectLabel {
+  display: none;
+}
+@media (max-width: 1000px) {
+  .wrap {
+    min-height: auto;
+    padding-bottom: 0;
+  }
+  .hero {
+    grid-template-columns: minmax(0, 1fr) clamp(76px, 23vw, 180px);
+    gap: 14px 8px;
+    padding: calc(var(--bar-height) + clamp(22px, 5vw, 48px)) var(--inset-right) 22px var(--inset-left);
+  }
+  .hero > div:first-child {
+    display: contents;
+  }
+  .eyebrow {
+    grid-column: 1/-1;
+    gap: 4px 8px;
+    margin: 0;
+  }
+  .title {
+    grid-column: 1;
+    grid-row: 2;
+    font-size: clamp(42px, 10.5vw, 84px);
+  }
+  .portrait {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 0;
+    width: 100%;
+  }
+  .portrait figcaption {
+    display: none;
+  }
+  .lead,
+  .actions,
+  .livebar {
+    grid-column: 1/-1;
+    margin: 0;
+  }
+  .lead {
+    grid-row: 3;
+  }
+  .actions {
+    grid-row: 4;
+  }
+  .actions kbd {
+    display: none;
+  }
+  .livebar {
+    grid-row: 5;
+    margin-top: 4px;
+  }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    padding: 0 var(--inset-right) 18px var(--inset-left);
+  }
+  .scroll {
+    display: none;
+  }
+  .facts a {
+    justify-content: space-between;
+    min-height: 44px;
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+  .peek {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    height: auto;
+    clip-path: none;
+    mask-image: none;
+    -webkit-mask-image: none;
+    gap: 8px;
+    padding-inline: var(--inset-left) var(--inset-right);
+  }
+  .peekWindow {
+    display: block;
+    height: auto;
+    border: 1px solid var(--line2);
+    border-radius: 9px;
+    transform: none;
+  }
+  :global(.ready) .peekWindow {
+    animation: none;
+  }
+  .peekBar {
+    height: auto;
+    min-height: 34px;
+    padding: 6px 9px;
+    gap: 4px;
+  }
+  .peekBar i {
+    width: 5px;
+    height: 5px;
+    flex: none;
+  }
+  .peekBar .fileLabel,
+  .peekBar :global(.star) {
+    display: none;
+  }
+  .peekBar .projectLabel {
+    display: block;
+    margin-left: 2px;
+    white-space: normal;
+    font: 500 12px var(--sans);
+    color: #dedede;
+  }
+  .peekImage {
+    height: auto;
+    aspect-ratio: 2.1;
+  }
+  .peekCaption {
+    position: static;
+    display: block;
+    padding: 5px 9px;
+  }
+}

@@ -1,0 +1,69 @@
+import type { Metadata, Viewport } from 'next';
+import type { ReactNode } from 'react';
+import { BOOT_GATE_SCRIPT, BootScreen } from '@/components/os/BootScreen';
+import { Desktop } from '@/components/os/Desktop';
+import { DesktopMenu } from '@/components/os/DesktopMenu';
+import { Dock } from '@/components/os/Dock';
+import { DotGrid } from '@/components/os/DotGrid';
+import { Island } from '@/components/os/Island';
+import { LiveDataProvider } from '@/components/os/LiveDataProvider';
+import { Menubar } from '@/components/os/Menubar';
+import { OsProvider } from '@/components/os/OsProvider';
+import { Spotlight } from '@/components/os/Spotlight';
+import { Terminal } from '@/components/os/Terminal';
+import { StarGradient } from '@/components/ui/StarIcon';
+import './fonts.css';
+import './globals.css';
+
+const DESCRIPTION =
+  'Maciej Serafin, software developer from Gdańsk. Java & Spring backend, plus React, Docker and CI/CD.';
+
+export const metadata: Metadata = {
+  metadataBase: new URL('https://macieserafin.pl'),
+  title: 'Maciej Serafin · Software Developer',
+  description: DESCRIPTION,
+  alternates: {
+    canonical: '/',
+    // the whole site as text, for AI assistants and crawlers
+    types: { 'text/markdown': '/llms-full.txt' },
+  },
+  // the card links show on LinkedIn, in messengers and in search results
+  openGraph: {
+    type: 'website',
+    url: '/',
+    siteName: 'Maciej Serafin',
+    title: 'Maciej Serafin · Software Developer',
+    description: DESCRIPTION,
+    images: [{ url: '/og.png', width: 1200, height: 630, alt: 'Maciej Serafin, Software Developer' }],
+  },
+  twitter: { card: 'summary_large_image', images: ['/og.png'] },
+};
+
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover' };
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: BOOT_GATE_SCRIPT }} />
+      </head>
+      <body>
+        <OsProvider>
+          <LiveDataProvider>
+            <BootScreen />
+            <StarGradient />
+            <DotGrid />
+            <Menubar />
+            <Island />
+            {children}
+            <Dock />
+            <Desktop />
+            <DesktopMenu />
+            <Terminal />
+            <Spotlight />
+          </LiveDataProvider>
+        </OsProvider>
+      </body>
+    </html>
+  );
+}

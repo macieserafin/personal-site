@@ -1,0 +1,361 @@
+/* Layer above the page and below the dock (110), terminal (120) and Spotlight (200). */
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+}
+
+/* A floating desktop window. Position and stacking come from inline styles (see <Desktop>). */
+.window {
+  --window-top: 30px;
+  position: fixed;
+  left: var(--window-x);
+  top: var(--window-y);
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  container-type: inline-size;
+  width: var(--window-width, min(980px, 92vw));
+  height: var(--window-height, auto);
+  max-width: 100vw;
+  max-height: 86vh;
+  overflow: hidden;
+  border-radius: 16px;
+  background: rgba(24, 24, 26, 0.84);
+  border: 1px solid var(--line2);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  backdrop-filter: blur(40px) saturate(180%);
+  box-shadow: 0 60px 160px rgba(0, 0, 0, 0.9);
+  outline: none;
+  animation: window-in 0.5s cubic-bezier(0.2, 1.1, 0.3, 1);
+}
+
+@keyframes window-in {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+}
+
+.window[data-resized='true'][data-full='false'] {
+  left: clamp(0px, var(--window-x), calc(100vw - var(--window-width)));
+  top: clamp(var(--window-top), var(--window-y), calc(100dvh - var(--window-height)));
+  max-height: calc(100dvh - var(--window-top));
+}
+
+.window[data-state='closing'] {
+  pointer-events: none;
+  animation: window-out 0.3s ease forwards;
+}
+
+@keyframes window-out {
+  to {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+}
+
+/* minimise: shrink towards the dock and disappear */
+.window[data-state='minimised'] {
+  pointer-events: none;
+  transform-origin: 50% 0 !important;
+  animation: to-dock 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes to-dock {
+  to {
+    transform: translate(var(--dock-x), var(--dock-y)) scale(0.08);
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.window[data-state='restored'] {
+  transform-origin: 50% 0 !important;
+  animation: from-dock 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes from-dock {
+  from {
+    transform: translate(var(--dock-x), var(--dock-y)) scale(0.08);
+    opacity: 0;
+  }
+}
+
+.window[data-full='true'] {
+  left: 0 !important;
+  top: 30px !important;
+  width: 100vw;
+  height: calc(100vh - 30px);
+  max-height: none;
+  border-radius: 0;
+}
+
+.titlebar {
+  flex: none;
+  position: sticky;
+  top: 0;
+  background: rgba(24, 24, 26, 0.92);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  z-index: 2;
+  cursor: default;
+  user-select: none;
+  touch-action: none;
+}
+
+.titlebar > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 1000px) {
+  .window {
+    --window-top: 0px;
+  }
+
+  .window:not([data-resized='true'], [data-image='true']),
+  .window[data-full='true'] {
+    left: 0 !important;
+    top: 0 !important;
+    width: 100vw;
+    height: 100dvh;
+    max-height: none;
+    border-radius: 0;
+  }
+}
+
+.window[data-image='true'][data-full='false'] {
+  --image-chrome: calc(34px + var(--image-footer, 0px) + 1px + 1px);
+  --image-default-width: min(740px, 90vw, calc((78dvh - var(--image-chrome)) * var(--image-ratio)));
+  --image-width: min(
+    var(--window-width, var(--image-default-width)),
+    100vw,
+    calc((100dvh - var(--window-top) - var(--image-chrome)) * var(--image-ratio))
+  );
+  --image-height: calc(var(--image-width) / var(--image-ratio) + var(--image-chrome));
+  --window-left: clamp(
+    0px,
+    var(--window-x, calc((100vw - var(--image-width)) / 2)),
+    calc(100vw - var(--image-width))
+  );
+  --window-top-position: clamp(
+    var(--window-top),
+    var(--window-y, calc((100dvh + var(--window-top) - var(--image-height)) / 2)),
+    calc(100dvh - var(--image-height))
+  );
+  left: var(--window-left);
+  top: var(--window-top-position);
+  width: var(--image-width);
+  height: var(--image-height);
+  max-height: none;
+}
+
+.window[data-image-controls='true'] {
+  --image-footer: 76px;
+}
+
+/* Window content (project and page bodies) */
+.body {
+  container: window-content / inline-size;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  padding: clamp(16px, 3.8cqw, 32px);
+  scrollbar-width: thin;
+  scrollbar-color: #525257 #19191b;
+}
+
+.window:is([data-resized='true'], [data-full='true']) .body {
+  container-type: size;
+}
+
+.window[data-image='true'] .body {
+  overflow: hidden;
+  padding: 0;
+}
+
+.body h3 {
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  margin-top: 6px;
+}
+
+.body h5 {
+  font: 500 12px var(--mono);
+  color: var(--fg);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 24px 0 10px;
+}
+
+.body p {
+  color: #bdbdbd;
+  line-height: 1.65;
+  margin-top: 14px;
+  max-width: 760px;
+}
+
+.body ul {
+  list-style: none;
+  margin-top: 10px;
+}
+
+.body li {
+  position: relative;
+  padding-left: 16px;
+  color: #bdbdbd;
+  line-height: 1.55;
+  margin-bottom: 8px;
+}
+
+.body li::before {
+  content: '-';
+  position: absolute;
+  left: 0;
+  color: var(--faint);
+}
+
+.body :global(.chips) {
+  margin-top: 20px;
+}
+
+.body :global(.row) {
+  margin-top: 24px;
+}
+
+.category {
+  font: 500 12px var(--mono);
+  color: var(--dim);
+}
+
+.projectOverview {
+  container-type: inline-size;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.projectScreenshot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.projectIntro {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(14px, 3cqi, 26px);
+  align-items: start;
+}
+
+.projectCopy {
+  overflow-wrap: anywhere;
+}
+
+.projectIntro[data-layout='hidden'],
+.projectIntro[data-layout='wide'] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.projectIntro[data-layout='compact'] {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  align-items: center;
+}
+
+@container (max-width: 560px) {
+  .projectIntro:not([data-layout='wide']) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 34px;
+}
+
+.fullImage {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  margin-top: 18px;
+  display: block;
+}
+
+.body .flush {
+  margin-top: 0;
+}
+
+@container window-content (max-width: 560px) {
+  .body h3 {
+    font-size: 26px;
+  }
+
+  .cols {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .layer {
+    z-index: 180;
+  }
+  .layer[data-os-layer] {
+    background: rgb(0 0 0 / 84%);
+    pointer-events: auto;
+  }
+  .window:not([data-top]) {
+    visibility: hidden;
+  }
+  .window:not([data-image]) {
+    inset: 0 !important;
+    width: 100%;
+    height: 100dvh;
+    max-height: none !important;
+    border: 0;
+    border-radius: 0;
+    background: #151517;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+      env(safe-area-inset-left);
+  }
+  .window[data-image='true'][data-full='false'] {
+    --image-chrome: calc(44px + var(--image-footer, 0px) + 2px);
+    --image-height: calc((var(--image-width) - 2px) / var(--image-ratio) + var(--image-chrome));
+    --window-top: env(safe-area-inset-top);
+    --image-width: min(
+      var(--window-width, var(--image-default-width)),
+      calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right)),
+      calc(
+        (100dvh - var(--window-top) - env(safe-area-inset-bottom) - var(--image-chrome)) * var(--image-ratio)
+      )
+    );
+    --window-left: clamp(
+      env(safe-area-inset-left),
+      var(--window-x, calc((100vw - var(--image-width)) / 2)),
+      calc(100vw - env(safe-area-inset-right) - var(--image-width))
+    );
+    --window-top-position: clamp(
+      var(--window-top),
+      var(--window-y, calc((100dvh + var(--window-top) - var(--image-height)) / 2)),
+      calc(100dvh - env(safe-area-inset-bottom) - var(--image-height))
+    );
+  }
+  .window .titlebar {
+    height: 44px;
+    padding-inline: 12px;
+  }
+  .titlebar > span {
+    margin-inline-end: 44px;
+  }
+  .body {
+    padding: clamp(16px, 4vw, 28px);
+    overscroll-behavior: contain;
+  }
+}

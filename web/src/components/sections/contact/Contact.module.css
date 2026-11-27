@@ -1,0 +1,62 @@
+.contact {
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.contact h2 {
+  font-size: clamp(56px, 5.4vw, 104px);
+}
+
+.mail {
+  display: inline-block;
+  margin-top: 34px;
+  font: 500 clamp(22px, 1.5vw, 26px) var(--sans);
+  letter-spacing: -0.03em;
+  text-decoration: none;
+  border-bottom: 1px solid var(--faint);
+  padding-bottom: 4px;
+  transition: border-color 0.3s;
+  align-self: flex-start;
+}
+
+.mail:hover {
+  border-color: #fff;
+}
+
+.actions {
+  margin-top: 28px;
+}
+
+.footer {
+  position: relative;
+  z-index: 2;
+  padding: 30px 7vw 120px;
+  display: flex;
+  justify-content: space-between;
+  font: 400 12px var(--mono);
+  color: var(--faint);
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 1000px) {
+  .contact {
+    min-height: 0;
+  }
+  .contact h2 {
+    font-size: clamp(42px, 9vw, 64px);
+  }
+  .mail {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .footer {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 20px var(--inset-right) var(--dock-clearance) var(--inset-left);
+  }
+  .footer span:last-child {
+    display: none;
+  }
+}

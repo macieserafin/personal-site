@@ -1,0 +1,73 @@
+.handle {
+  position: absolute;
+  z-index: 3;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  touch-action: none;
+}
+
+.handle:is([data-edge='n'], [data-edge='s']) {
+  inset-inline: 16px;
+  height: 5px;
+  cursor: ns-resize;
+}
+
+.handle:is([data-edge='w'], [data-edge='e']) {
+  inset-block: 16px;
+  width: 5px;
+  cursor: ew-resize;
+}
+
+.handle:is([data-edge='ne'], [data-edge='nw'], [data-edge='se'], [data-edge='sw']) {
+  width: 16px;
+  height: 16px;
+}
+
+.handle:is([data-edge='n'], [data-edge='ne'], [data-edge='nw']) {
+  top: 0;
+}
+
+.handle:is([data-edge='s'], [data-edge='se'], [data-edge='sw']) {
+  bottom: 0;
+}
+
+.handle:is([data-edge='e'], [data-edge='ne'], [data-edge='se']) {
+  right: 0;
+}
+
+.handle:is([data-edge='w'], [data-edge='nw'], [data-edge='sw']) {
+  left: 0;
+}
+
+.handle:is([data-edge='nw'], [data-edge='se']) {
+  cursor: nwse-resize;
+}
+
+.handle:is([data-edge='ne'], [data-edge='sw']) {
+  cursor: nesw-resize;
+}
+
+.handle[data-edge='se']::after {
+  content: '';
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 8px;
+  height: 8px;
+  border-right: 1px solid var(--dim);
+  border-bottom: 1px solid var(--dim);
+  border-radius: 0 0 3px 0;
+}
+
+.handle:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: -2px;
+}
+
+@media (pointer: coarse) {
+  .handle[data-edge='se'] {
+    width: 28px;
+    height: 28px;
+  }
+}

@@ -1,0 +1,265 @@
+.block {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  border-top: 1px solid var(--line);
+}
+
+.group {
+  padding: 20px 24px 22px;
+  min-width: 0;
+}
+
+.group + .group {
+  border-left: 1px solid var(--line);
+}
+
+.head {
+  margin-bottom: 12px;
+  font: 500 12px var(--mono);
+  color: var(--dim);
+}
+
+.booth {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  container-type: inline-size;
+}
+
+.boothStrip {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 8px;
+}
+
+.boothStrip .frame {
+  height: clamp(72px, 30cqi, 240px);
+  aspect-ratio: auto;
+}
+
+.boothStrip img {
+  object-fit: cover;
+  object-position: center 64%;
+}
+
+.boothStrip .thumb:first-child {
+  cursor: pointer;
+}
+
+.play {
+  position: absolute;
+  bottom: 5px;
+  left: 5px;
+  padding: 3px 6px;
+  border-radius: 4px;
+  color: white;
+  background: #111d;
+  font: 500 11px var(--mono);
+}
+
+.screens,
+.photos {
+  display: grid;
+  align-items: start;
+  gap: 8px;
+}
+
+.screens {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 580px;
+}
+
+.thumb {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  border: 0;
+  background: none;
+  color: #aaa;
+  text-align: left;
+  font: 400 12px / 1.35 var(--mono);
+  cursor: zoom-in;
+}
+
+.thumb:hover,
+.thumb:focus-visible {
+  color: var(--fg);
+}
+
+.thumb:focus-visible,
+.controls button:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+}
+
+.frame {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--line2);
+  border-radius: 7px;
+  background: #0d0d0f;
+}
+
+.frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.expand {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  border: 1px solid var(--line2);
+  border-radius: 5px;
+  background: #111c;
+  color: var(--fg);
+}
+
+.lab {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 170px);
+  align-items: start;
+  gap: 14px;
+}
+
+.note b {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.note p {
+  margin-top: 6px;
+  max-width: 50ch;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--dim);
+}
+
+.photos {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.photos .frame {
+  aspect-ratio: 4 / 5;
+}
+
+.photos .frame img {
+  object-fit: cover;
+  object-position: 50% 75%;
+}
+
+.viewer {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) var(--image-footer);
+  height: 100%;
+  margin: 0;
+}
+
+.stage {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #0b0b0d;
+}
+
+.stage img,
+.stage video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: contain;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-top: 1px solid var(--line);
+}
+
+.controls button {
+  display: grid;
+  place-items: center;
+  min-width: 36px;
+  min-height: 36px;
+  border: 1px solid var(--line2);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--fg);
+  font: 500 17px var(--mono);
+  cursor: pointer;
+}
+
+.controls button:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.caption {
+  display: grid;
+  gap: 4px;
+  text-align: center;
+  font: 400 12px / 1.35 var(--mono);
+  color: var(--fg);
+}
+
+.caption small {
+  font: inherit;
+  color: var(--dim);
+}
+
+@container window-content (max-width: 260px) {
+  .caption > span {
+    display: none;
+  }
+  .controls {
+    padding-inline: 5px;
+    gap: 2px;
+  }
+}
+
+@media (max-width: 1050px) {
+  .block {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .group + .group {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 520px) {
+  .group {
+    padding-inline: 16px;
+  }
+
+  .lab {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .photos {
+    max-width: 180px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .controls button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}

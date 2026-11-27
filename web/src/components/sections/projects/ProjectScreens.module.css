@@ -1,0 +1,184 @@
+.gallery {
+  --media-edge: var(--line2);
+  min-width: 0;
+  width: min(100%, 400px);
+  justify-self: end;
+  color: var(--dim);
+  font: 400 11px / 1.4 var(--mono);
+}
+
+.gallery[data-project='hourforge'] {
+  --media-edge: #756394;
+}
+
+.gallery[data-project='serwio'] {
+  --media-edge: #6977ad;
+}
+
+.gallery[data-project='sllapp-sign-language-learning-game'] {
+  --media-edge: #8f4149;
+}
+
+.gallery[data-project='sisyphus-the-mushroom'] {
+  --media-edge: #866b47;
+  --frame-ratio: 4 / 3;
+  --frame-height: min(36dvh, 250px);
+  width: min(100%, 328px);
+}
+
+.gallery[data-project='sisyphus-the-mushroom'] img {
+  image-rendering: pixelated;
+}
+
+.gallery[data-project='currency-monitor'],
+.gallery[data-project='train-assistant'] {
+  --media-edge: #577763;
+}
+
+.gallery[data-layout='wide'] {
+  width: min(100%, 456px);
+  justify-self: start;
+}
+
+.gallery[data-layout='compact'] {
+  width: min(100%, 290px);
+}
+
+.imageButton {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.screen {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: min(36dvh, 250px);
+  object-fit: contain;
+  border: 1px solid var(--media-edge);
+  border-radius: 7px;
+  box-shadow: 0 6px 16px rgb(0 0 0 / 24%);
+}
+
+.gallery[data-layout='wide'] .screen {
+  max-height: min(40dvh, 285px);
+}
+
+.gallery[data-layout='compact'] .screen {
+  max-height: 172px;
+}
+
+.gallery[data-layout='wide'] .imageButton {
+  margin-inline: 0;
+}
+
+.gallery[data-project='train-assistant'] {
+  --frame-ratio: 960 / 975;
+  --frame-height: min(42dvh, 294px);
+  width: min(100%, 290px);
+}
+
+.gallery[data-project='sisyphus-the-mushroom'] .imageButton,
+.gallery[data-project='train-assistant'] .imageButton {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--frame-ratio);
+  max-height: var(--frame-height);
+  background: #101012;
+}
+
+.gallery[data-project='sisyphus-the-mushroom'] .screen,
+.gallery[data-project='train-assistant'] .screen {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+}
+
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px 12px;
+  padding-top: 7px;
+}
+
+.captionText {
+  display: grid;
+  min-width: 0;
+}
+
+.captionText > span {
+  grid-area: 1 / 1;
+}
+
+.captionText > [aria-hidden='true'] {
+  visibility: hidden;
+}
+
+.choices {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.choices button {
+  display: grid;
+  width: 44px;
+  height: 30px;
+  padding: 2px;
+  border: 1px solid var(--line2);
+  border-radius: 4px;
+  background: transparent;
+  opacity: 0.62;
+  cursor: pointer;
+}
+
+.choices button img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.choices button:hover,
+.choices button[aria-pressed='true'] {
+  border-color: var(--media-edge);
+  opacity: 1;
+}
+
+.imageButton:focus-visible,
+.choices button:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+}
+
+@container (max-width: 560px) {
+  .gallery {
+    justify-self: start;
+  }
+
+  .imageButton {
+    margin-inline: 0;
+  }
+}
+
+@media (max-width: 1000px) {
+  .choices {
+    flex-wrap: wrap;
+  }
+  .choices button {
+    height: 44px;
+  }
+}

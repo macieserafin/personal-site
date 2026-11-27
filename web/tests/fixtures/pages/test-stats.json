@@ -1,0 +1,6 @@
+{
+  "generatedAt": "2026-11-26T17:52:15Z",
+  "commit": "276b210",
+  "backend": { "total": 1070, "unit": 243, "integration": 827 },
+  "frontend": { "vitest": 207, "playwright": 6 }
+}
