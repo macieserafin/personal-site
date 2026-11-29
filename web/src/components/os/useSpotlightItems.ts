@@ -2,6 +2,7 @@
 
 import { useMemo } from 'react';
 import { FEATURED, PROJECTS, windowKeyFor, type Project } from '@/content/projects';
+import { goToSection } from '@/lib/goToSection';
 import { copyText } from '@/lib/island';
 import { pingHourForge } from '@/lib/live-data';
 import { useLive } from './LiveDataProvider';
@@ -25,8 +26,7 @@ export type SpotlightItem = {
 const EMAIL = 'macieserafin@gmail.com';
 
 const openUrl = (url: string) => () => window.open(url, '_blank', 'noopener');
-const scrollTo = (selector: string) => () =>
-  document.querySelector(selector)?.scrollIntoView({ behavior: 'smooth' });
+const scrollTo = (selector: string) => () => goToSection(selector);
 
 const PING: SpotlightItem = {
   title: 'Ping hourforge.pl',

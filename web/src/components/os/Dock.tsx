@@ -10,6 +10,7 @@ import {
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from 'react';
+import { goToSection } from '@/lib/goToSection';
 import { copyText } from '@/lib/island';
 import { resolveWindow } from '@/content/pages';
 import { frontWindow } from '@/lib/windows';
@@ -122,7 +123,7 @@ const THUMBNAILS: Record<string, string> = {
 };
 
 const openUrl = (url: string) => window.open(url, '_blank', 'noopener');
-const goTo = (href: string) => () => document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
+const goTo = (href: string) => () => goToSection(href);
 const sectionLink = (href: string) => () =>
   copyText(`${location.origin}${location.pathname}${href}`, 'link copied');
 

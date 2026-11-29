@@ -9,6 +9,7 @@ import { Island } from '@/components/os/Island';
 import { LiveDataProvider } from '@/components/os/LiveDataProvider';
 import { Menubar } from '@/components/os/Menubar';
 import { OsProvider } from '@/components/os/OsProvider';
+import { SectionLinks } from '@/components/os/SectionLinks';
 import { Spotlight } from '@/components/os/Spotlight';
 import { Terminal } from '@/components/os/Terminal';
 import { StarGradient } from '@/components/ui/StarIcon';
@@ -61,6 +62,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <DesktopMenu />
             <Terminal />
             <Spotlight />
+            <SectionLinks />
           </LiveDataProvider>
         </OsProvider>
       </body>

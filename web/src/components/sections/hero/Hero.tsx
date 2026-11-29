@@ -49,6 +49,8 @@ export function Hero() {
             <span>open to an internship or first backend role</span>
           </div>
           <h1 className={styles.title}>
+            {/* the name is already drawn in the eyebrow above; here it tells search engines whose page this is */}
+            <span className="sr-only">Maciej Serafin, </span>
             <Scramble text="Software" delay={120} />
             <br />
             <span className="soft">
