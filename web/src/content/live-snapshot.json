@@ -1,16 +1,16 @@
 {
   "takenAt": {
-    "sll.commits": "2026-11-27T19:11:41.285Z",
-    "gh.user": "2026-11-27T19:11:41.239Z",
-    "serwio.erd": "2026-11-27T19:11:41.063Z",
-    "hf.tests": "2026-11-27T19:11:41.054Z",
-    "hf.repo": "2026-11-27T19:11:41.322Z",
-    "hf.ci": "2026-11-27T19:11:41.076Z",
-    "serwio.commits": "2026-11-27T19:11:41.275Z",
-    "sll.mergedMine": "2026-11-27T19:11:41.565Z",
-    "sll.issues": "2026-11-27T19:11:41.417Z",
-    "sll.merged": "2026-11-27T19:11:41.405Z",
-    "sll.closed": "2026-11-27T19:11:41.353Z"
+    "sll.commits": "2026-11-29T21:31:14.585Z",
+    "gh.user": "2026-11-29T21:31:14.569Z",
+    "serwio.erd": "2026-11-29T21:31:14.540Z",
+    "hf.tests": "2026-11-29T21:31:14.588Z",
+    "hf.repo": "2026-11-29T21:31:14.637Z",
+    "hf.ci": "2026-11-29T21:31:14.629Z",
+    "serwio.commits": "2026-11-29T21:31:14.575Z",
+    "sll.mergedMine": "2026-11-29T21:31:14.675Z",
+    "sll.issues": "2026-11-29T21:31:14.706Z",
+    "sll.merged": "2026-11-29T21:31:14.757Z",
+    "sll.closed": "2026-11-29T21:31:14.673Z"
   },
   "values": {
     "sll.commits": {
@@ -28,19 +28,19 @@
       "vitest": 207,
       "playwright": 6,
       "all": 1283,
-      "commit": "5b4b01f"
+      "commit": "a408cee"
     },
     "hf.repo": {
-      "pushedAt": "2026-11-26T18:11:40Z"
+      "pushedAt": "2026-11-28T11:30:13Z"
     },
     "hf.ci": {
       "status": "completed",
       "conclusion": "success",
-      "sha": "5b4b01f",
-      "message": "feat: publish the test counts of each green main run as a public test-stats.json on GitHub Pages",
-      "startedAt": "2026-11-26T18:11:41Z",
-      "updatedAt": "2026-11-26T18:20:04Z",
-      "url": "https://github.com/macieserafin/hour-forge/actions/runs/45873942193"
+      "sha": "a408cee",
+      "message": "test: hold both concurrent registrations at the lookup the registration service really calls",
+      "startedAt": "2026-11-28T11:30:14Z",
+      "updatedAt": "2026-11-28T11:45:09Z",
+      "url": "https://github.com/macieserafin/hour-forge/actions/runs/46140177087"
     },
     "serwio.commits": {
       "mine": 74,
