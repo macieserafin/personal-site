@@ -21,7 +21,7 @@ export const SERWIO_SUMMARY =
   'A service call starts with a specific asset at a specific site. Our team is building the workflow for the owner who requests a repair, the company that manages it and the technician who carries it out. I designed the data model and built the backend for locations, availability and orders.';
 
 export const GAME_SCALE = [
-  ['28k', 'lines of engine and game code'],
+  ['28k', 'lines of Java'],
   ['3', 'developer tools I built'],
   ['130+', 'automated tests'],
 ] as const;

@@ -16,11 +16,11 @@ export const SITE_URL = 'https://macieserafin.pl';
  * Keep it in step with Hero, HourForge, Game, About, Club, History and Contact.
  */
 const PAGE = {
-  lead: 'Most of my experience is in Java & Spring. I built HourForge alone and run it in production. For Serwio I designed a PostgreSQL schema split into six clear areas, and the backend on top of it. On SLLAPP I worked with a team and wrote the backend that connects their parts: the camera, the game and the AI model. I also wrote my own game engine and built a game on it.',
+  lead: 'Most of my experience is in Java & Spring. I built HourForge alone and run it in production. For Serwio I designed a PostgreSQL schema split into six clear areas, and the backend on top of it. On SLLAPP I worked with a team and wrote the backend that connects their parts: the camera, the game and the AI model. I also built a game from scratch in plain Java, with no game engine.',
   hourforge:
     "A time-tracking app for small teams: start a timer or add hours by hand, then see where the week went. Free at hourforge.pl, or on your own server. Live, open source, built solo.\n\nThe API is a modular monolith with one package per area. Only the backend checks permissions, and the app's database account can't change the schema that Flyway owns.",
   gameTag: 'Fall in the forest, wake up in the village and head back out stronger.',
-  game: "A top-down pixel-art action RPG I'm building alone in plain Java, with no game engine. The engine is mine, and so are the editors and generators I make the maps and story scenes with.",
+  game: "A top-down pixel-art action RPG I'm building alone in plain Java, with no game engine. The game loop, rendering, lighting and audio mixer are mine, and so are the editors and generators I make the maps and story scenes with.",
   gameOrigin:
     'I started the game in 2024 and wrote its core by hand, before I worked with AI tools: the game loop, camera, collisions, combat and dialogue.',
   about: [

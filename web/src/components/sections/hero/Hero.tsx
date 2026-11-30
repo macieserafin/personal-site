@@ -30,7 +30,7 @@ const FACTS: [string, ReactNode][] = [
   [
     '#game',
     <>
-      game on my <b>own engine</b>
+      game in <b>plain Java</b>
     </>,
   ],
 ];
@@ -62,8 +62,8 @@ export function Hero() {
             <a href="#work">HourForge</a> alone and run it in production. For <a href="#serwio">Serwio</a> I
             designed a PostgreSQL schema split into six clear areas, and the backend on top of it. On{' '}
             <a href="#sll">SLLAPP</a> I worked with a team and wrote the backend that connects their parts:
-            the camera, the game and the AI model. I also wrote my <a href="#game">own game engine</a> and
-            built a game on it.
+            the camera, the game and the AI model. I also built <a href="#game">a game from scratch</a> in
+            plain Java, with no game engine.
           </p>
           <LiveBar />
           <div className={`row ${styles.actions} rv`}>

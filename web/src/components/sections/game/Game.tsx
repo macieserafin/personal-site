@@ -33,8 +33,9 @@ export function Game() {
           Fall in the forest, wake up in the village and head back out stronger.
         </div>
         <p className={`p ${styles.text} rv`}>
-          A top-down pixel-art action RPG I&apos;m building alone in plain Java, with no game engine. The
-          engine is mine, and so are the editors and generators I make the maps and story scenes with.
+          A top-down pixel-art action RPG I&apos;m building alone in plain Java, with no game engine. The game
+          loop, rendering, lighting and audio mixer are mine, and so are the editors and generators I make the
+          maps and story scenes with.
         </p>
         {/* the scale, for recruiters: every number comes from the game's repository */}
         <ul className={`${styles.scale} rv`}>

@@ -467,7 +467,7 @@ const ALL: Project[] = [
     name: 'sisyphus-the-mushroom',
     kind: '2D action RPG',
     tag: 'game',
-    stack: 'Java 21 · custom engine',
+    stack: 'Java 21 · no engine',
     status: 'demo',
     github: GH + 'sisyphus-the-mushroom-game',
     image: '/village-night.webp',
@@ -477,7 +477,7 @@ const ALL: Project[] = [
       { src: '/forest.webp', caption: 'Forest trails and a minimap' },
     ],
     description:
-      'Explore the forest, face the Slime King and return to the village between runs. I wrote the Java engine behind the game, from pixel rendering to the audio mixer.',
+      'Explore the forest, face the Slime King and return to the village between runs. I wrote it from scratch in Java, from pixel rendering to the audio mixer.',
     game: true,
   },
   {
