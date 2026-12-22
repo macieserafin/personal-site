@@ -18,7 +18,7 @@ export function SisyphusWindow() {
           <div className={styles.projectCopy}>
             <div className={styles.category}>
               ~/projects/sisyphus-the-mushroom ·{' '}
-              <span style={{ color: STATUS_COLOR[sisyphus.status] }}>● demo</span>
+              <span style={{ color: STATUS_COLOR[sisyphus.status] }}>{`● ${sisyphus.status}`}</span>
             </div>
             <h3>Sisyphus the Mushroom</h3>
             <p>{SISYPHUS_INTRO}</p>

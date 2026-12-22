@@ -2,10 +2,10 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { PROJECTS_BY_ID } from '@/content/projects';
-import { announce, onAnnounce, type IslandMessage } from '@/features/desktop/messages';
-import { liveEvents, type Watched } from '@/features/desktop/liveEvents';
 import { useLive } from '@/features/live-data/LiveDataProvider';
 import { usePing } from '@/features/live-data/PingProvider';
+import { liveEvents, type Watched } from './liveEvents';
+import { announce, onAnnounce, type IslandMessage } from './messages';
 import styles from './Island.module.css';
 
 const SHOW_MS = 3500;

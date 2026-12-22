@@ -15,7 +15,7 @@ type Content =
 /** One thing printed in the terminal. */
 export type Entry = Content & { id: number };
 
-const EFFECT_DELAY_MS = 300;
+const OPEN_DELAY_MS = 300;
 const AUTO_TYPE = 'help';
 
 /**
@@ -55,12 +55,12 @@ export function useTerminalSession() {
       if (result.kind === 'exit') return toggleTerminal(false);
       if (result.kind === 'output') {
         print({ kind: 'blocks', blocks: result.blocks });
-        const effect = result.effect;
-        if (effect)
+        const key = result.open;
+        if (key)
           setTimeout(() => {
             toggleTerminal(false);
-            if (effect.type === 'open') openWindow(effect.key);
-          }, EFFECT_DELAY_MS);
+            openWindow(key);
+          }, OPEN_DELAY_MS);
         return;
       }
       const id = print({ kind: 'blocks', blocks: [result.pending] });

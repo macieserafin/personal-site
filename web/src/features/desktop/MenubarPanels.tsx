@@ -1,6 +1,6 @@
 'use client';
 
-import { LANGUAGE_PANEL, SIGN_IN_PANEL } from '@/features/desktop/panels';
+import { LANGUAGE_PANEL, SIGN_IN_PANEL } from './panels';
 import styles from './Menubar.module.css';
 
 /** The language picker: English is the only language for now. */

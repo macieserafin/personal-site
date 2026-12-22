@@ -9,8 +9,8 @@ import { windowKeyFor } from '@/features/windows/keys';
 import { WindowResize, useEmbeddedWindowSize } from '@/features/windows/WindowResize';
 import { useSectionWindow } from '@/features/windows/useSectionWindow';
 import { useWindowActions } from '@/features/windows/WindowsProvider';
-import styles from './Finder.module.css';
 import { STATUS_COLOR } from './statusColor';
+import styles from './Finder.module.css';
 
 const TITLE = 'projects · Finder';
 

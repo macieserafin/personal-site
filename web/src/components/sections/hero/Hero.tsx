@@ -1,7 +1,8 @@
+import type { ReactNode } from 'react';
+import { PROFILE } from '@/content/profile';
 import { PROJECTS_BY_ID, type ProjectId } from '@/content/projects';
 import { sectionHref, type SectionId } from '@/content/sections';
 import { HERO_LEAD } from '@/content/site';
-import type { ReactNode } from 'react';
 import { RichText } from '@/components/ui/RichText';
 import { Scramble } from '@/features/boot/Scramble';
 import { StarIcon } from '@/components/ui/StarIcon';
@@ -45,7 +46,7 @@ export function Hero() {
       <header className={styles.hero}>
         <div>
           <div className={`${styles.eyebrow} rv`}>
-            <span>Maciej Serafin</span>
+            <span>{PROFILE.name}</span>
             <span className="soft">/</span>
             <span>Gdańsk, PL</span>
             <span className="soft">/</span>
@@ -53,7 +54,7 @@ export function Hero() {
           </div>
           <h1 className={styles.title}>
             {/* the name is already drawn in the eyebrow above; here it tells search engines whose page this is */}
-            <span className={styles.srOnly}>Maciej Serafin, </span>
+            <span className={styles.srOnly}>{`${PROFILE.name}, `}</span>
             <Scramble text="Software" delay={120} />
             <br />
             <span className="soft">

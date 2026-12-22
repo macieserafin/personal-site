@@ -1,12 +1,12 @@
 'use client';
 
-import { PROJECTS_BY_ID } from '@/content/projects';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { PROJECTS_BY_ID } from '@/content/projects';
 import { Menu, type MenuEntry } from '@/components/ui/Menu';
-import { copyEmail, copyLink, copySectionLink, openExternal } from '@/features/desktop/actions';
 import { useSpotlightActions } from '@/features/spotlight/SpotlightProvider';
 import { useTerminalActions } from '@/features/terminal/TerminalProvider';
 import { useWindowActions, useWindows } from '@/features/windows/WindowsProvider';
+import { copyEmail, copyLink, copySectionLink, openExternal } from './actions';
 
 const SOURCE = PROJECTS_BY_ID['personal-site'].github;
 const EDGE = 8;

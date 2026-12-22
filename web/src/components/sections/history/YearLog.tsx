@@ -4,8 +4,8 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { LiveText } from '@/features/live-data/LiveText';
 import { OpenButton } from '@/features/windows/OpenButton';
 import { YEAR_LOG, type YearItem } from '@/content/history';
-import styles from './History.module.css';
 import { KIND_COLOR } from './kindColor';
+import styles from './History.module.css';
 
 const byYear = YEAR_LOG.reduce<[string, YearItem[]][]>((groups, item) => {
   const last = groups.at(-1);

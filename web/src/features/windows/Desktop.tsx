@@ -170,7 +170,6 @@ const DesktopWindow = memo(function DesktopWindow({ window: w, isTop, phone }: D
             onMinimise={() => minimise(w.id)}
             onFull={() => toggleFull(w.id)}
             showFull={!imageRatio}
-            showMinimise={!phone}
           />
         )}
         <span id={`window-title-${w.id}`} data-testid="window-title">

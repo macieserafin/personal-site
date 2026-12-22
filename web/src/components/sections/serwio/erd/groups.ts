@@ -41,7 +41,7 @@ export const GROUPS: ErdGroup[] = [
 ];
 
 /** Tables added to the Serwio schema after this layout was drawn. */
-export const OTHER_GROUP: ErdGroup = { id: 'other', label: 'Other', color: '#8d8d8d', tables: [] };
+const OTHER_GROUP: ErdGroup = { id: 'other', label: 'Other', color: '#8d8d8d', tables: [] };
 
 export function groupOf(table: string): ErdGroup {
   return GROUPS.find((g) => g.tables.includes(table)) ?? OTHER_GROUP;

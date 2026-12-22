@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import styles from './Menubar.module.css';
 
 const WEEKDAYS = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
@@ -47,7 +47,6 @@ export function Clock() {
 }
 
 function Calendar() {
-  const panel = useRef<HTMLDivElement>(null);
   const [today, setToday] = useState<Date | null>(null);
   // months away from the current one; resets each time the calendar opens
   const [shift, setShift] = useState(0);
@@ -62,13 +61,7 @@ function Calendar() {
   const isToday = (day: number | null) => !!day && !!today && shift === 0 && day === today.getDate();
 
   return (
-    <div
-      className={`${styles.panel} ${styles.calendar}`}
-      id="menubar-calendar"
-      popover="auto"
-      ref={panel}
-      onToggle={onToggle}
-    >
+    <div className={styles.panel} id="menubar-calendar" popover="auto" onToggle={onToggle}>
       {shown && (
         <>
           <div className={styles.calHead}>

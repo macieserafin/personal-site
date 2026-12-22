@@ -1,16 +1,15 @@
 /**
  * The registry of terminal commands: what each one does, its row in `help` and what Tab can complete it to.
  */
-import { CONTACT } from '@/content/profile';
+import { CONTACT, PROFILE } from '@/content/profile';
 import { FEATURED, LEARNING_PROJECTS, MAIN_PROJECTS, PROJECTS, type ProjectTag } from '@/content/projects';
 import { timeHourForge } from '@/features/live-data/ping';
 import { windowKeyFor, type PlainWindow } from '@/features/windows/keys';
 import { line, p, type Block, type Part, type Tone } from './blocks';
 import { gitLog, hourforgeStats } from './github';
 
-type Effect = { type: 'open'; key: PlainWindow } | { type: 'close' };
 type CommandResult =
-  | { kind: 'output'; blocks: Block[]; effect?: Effect }
+  | { kind: 'output'; blocks: Block[]; open?: PlainWindow }
   | { kind: 'async'; pending: Block; run: () => Promise<Block[]> }
   | { kind: 'clear' }
   | { kind: 'exit' };
@@ -79,7 +78,7 @@ export const COMMANDS: Command[] = [
     name: 'whoami',
     run: () =>
       out(
-        line(p('Maciej Serafin', 'w'), p(', software developer, Gdańsk.')),
+        line(p(PROFILE.name, 'w'), p(', software developer, Gdańsk.')),
         line(p('Java & Spring developer, looking for an internship or first backend role.', 'm')),
       ),
     help: { group: 'explore', text: 'who I am, in two lines' },
@@ -100,7 +99,7 @@ export const COMMANDS: Command[] = [
       return {
         kind: 'output',
         blocks: [line(p(`opening ${project.name}...`, 'm'))],
-        effect: { type: 'open', key: windowKeyFor(project) },
+        open: windowKeyFor(project),
       };
     },
     help: {
@@ -131,7 +130,7 @@ export const COMMANDS: Command[] = [
         ? {
             kind: 'output',
             blocks: [line(p('opening README.md...', 'm'))],
-            effect: { type: 'open', key: 'readme' },
+            open: 'readme',
           }
         : out(line(p(`cat: ${arg}: no such file`, 'r'))),
     help: { group: 'explore', usage: 'cat readme', text: 'the longer version of me' },

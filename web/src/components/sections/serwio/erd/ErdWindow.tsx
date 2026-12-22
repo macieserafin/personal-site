@@ -6,11 +6,11 @@ import { WindowLights } from '@/components/ui/WindowLights';
 import { WindowResize, useEmbeddedWindowSize } from '@/features/windows/WindowResize';
 import { useSectionWindow } from '@/features/windows/useSectionWindow';
 import { SERWIO_MMD } from '@/content/serwio-erd';
+import { useLive } from '@/features/live-data/LiveDataProvider';
+import { LiveNumber } from '@/features/live-data/LiveNumber';
 import { buildDiagram } from './geometry';
 import { GROUPS } from './groups';
 import { parseERD } from './parse';
-import { useLive } from '@/features/live-data/LiveDataProvider';
-import { LiveNumber } from '@/features/live-data/LiveNumber';
 import { ErdDiagram } from './ErdDiagram';
 import { ErdInspector } from './ErdInspector';
 import { ErdSidebar } from './ErdSidebar';
@@ -154,7 +154,7 @@ export function ErdWindow({ description }: { description: string }) {
           <span>
             PostgreSQL · {model.tables.length} tables · {model.rels.length} relations
           </span>
-          <span id="erd-commits" hidden={!commits}>
+          <span hidden={!commits}>
             {commits && (
               <>
                 · <LiveNumber as="span" value={commits.mine} />/<LiveNumber as="span" value={commits.total} />{' '}

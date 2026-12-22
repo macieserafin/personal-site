@@ -3,7 +3,7 @@ import { Ledger } from './Ledger';
 import { YearLog } from './YearLog';
 import styles from './History.module.css';
 
-/** Education and work since 2021: a ledger with timelines on desktop, a year log on phones. */
+/** Education and work since 2019: a ledger with timelines on desktop, a year log on phones. */
 export function History() {
   return (
     <section className={styles.history} id="history">

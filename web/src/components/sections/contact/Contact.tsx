@@ -1,6 +1,6 @@
 import { LiveText } from '@/features/live-data/LiveText';
 import { Scramble } from '@/features/boot/Scramble';
-import { CONTACT } from '@/content/profile';
+import { CONTACT, PROFILE } from '@/content/profile';
 import { CONTACT_TEXT } from '@/content/site';
 import styles from './Contact.module.css';
 
@@ -32,7 +32,7 @@ export function Footer() {
   return (
     <footer className={styles.footer}>
       <span>
-        © <LiveText text="{{year}}" /> Maciej Serafin
+        © <LiveText text="{{year}}" /> {PROFILE.name}
       </span>
       <span>` terminal · ⌘K search</span>
     </footer>

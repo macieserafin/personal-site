@@ -59,7 +59,7 @@ export function Scramble({ text, delay }: { text: string; delay?: number }) {
   }, [ready, text, delay]);
 
   return (
-    <span ref={ref} className="scr" style={{ whiteSpace: 'pre' }}>
+    <span ref={ref} style={{ whiteSpace: 'pre' }}>
       {text}
     </span>
   );

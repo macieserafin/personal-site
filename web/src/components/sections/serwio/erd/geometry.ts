@@ -12,7 +12,7 @@ export type Diagram = {
 
 const clamp = (v: number, min: number, max: number) => Math.max(min, Math.min(max, v));
 
-export function tableHeight(table: ErdTable): number {
+function tableHeight(table: ErdTable): number {
   return HEADER_HEIGHT + ROW_HEIGHT * table.cols.length + 8;
 }
 

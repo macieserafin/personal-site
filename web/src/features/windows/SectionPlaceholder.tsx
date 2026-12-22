@@ -1,7 +1,7 @@
 'use client';
 
-import styles from './SectionPlaceholder.module.css';
 import { useWindowActions } from './WindowsProvider';
+import styles from './SectionPlaceholder.module.css';
 
 /** What stays in the page while an in-page window (Finder, ERD) sits minimised in the dock. */
 export function SectionPlaceholder({ name, title }: { name: string; title: string }) {
