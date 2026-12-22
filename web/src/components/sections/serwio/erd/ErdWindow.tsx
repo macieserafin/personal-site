@@ -40,11 +40,10 @@ export function ErdWindow({ description }: { description: string }) {
   // the schema itself is read live from the Serwio repository
   const erdSource = useLive('serwio.erd').value;
   const { model, diagram } = useMemo(() => diagramOf(erdSource), [erdSource]);
-  const allTables = useMemo(() => model.tables.map((t) => t.name), [model]);
 
   const { svgRef, view, viewRef, setView, zoomAt, zoomCentre, fit } = useErdViewport(diagram.bounds, full);
   const { setHover, selected, setSelected, pin, setPin, pinAndDeselect, litTables, litLinks, showLabels } =
-    useErdHighlight(diagram.links, allTables);
+    useErdHighlight(diagram.links);
   const { dragging, handlers } = useErdGestures({ viewRef, setView, zoomAt }, setHover, setSelected);
   const { introGroups, linkDraw } = useErdIntro(windowRef);
 
@@ -91,9 +90,8 @@ export function ErdWindow({ description }: { description: string }) {
 
         <ErdSidebar
           description={description}
-          allTables={allTables}
           pin={pin}
-          onHover={setHover}
+          onHover={(tables) => setHover(tables, true)}
           onPin={pinAndDeselect}
         />
 

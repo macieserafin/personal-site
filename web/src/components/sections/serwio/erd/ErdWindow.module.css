@@ -44,6 +44,7 @@
   margin: 20px 0 6px;
   display: flex;
   justify-content: space-between;
+  gap: 8px;
 }
 
 .heading:first-child {
@@ -54,18 +55,20 @@
   text-transform: none;
   letter-spacing: 0;
   font-size: 12px;
+  white-space: nowrap;
 }
 
-.part {
+.steps {
   list-style: none;
+  counter-reset: step;
 }
 
-.part li {
+.steps li {
   display: flex;
+  counter-increment: step;
 }
 
-.part button,
-.noTables {
+.steps button {
   flex: 1;
   padding: 6px 8px;
   margin: 0 -8px;
@@ -78,38 +81,24 @@
   text-align: left;
   background: none;
   border: 0;
+  cursor: pointer;
   transition:
     background 0.2s,
     color 0.2s;
 }
 
-.part button {
-  cursor: pointer;
-}
-
-.part button::before,
-.noTables::before {
-  content: '';
+.steps button::before {
+  content: counter(step);
   flex: none;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--gc, var(--fg));
-  transform: translateY(-1px);
+  width: 1ch;
+  font: 500 12px var(--mono);
+  color: var(--gc);
 }
 
-.part button:hover,
-.part button[aria-pressed='true'] {
+.steps button:hover,
+.steps button[aria-pressed='true'] {
   background: rgba(255, 255, 255, 0.06);
   color: var(--fg);
-}
-
-.noTables {
-  color: var(--dim);
-}
-
-.noTables::before {
-  background: var(--faint);
 }
 
 .links {

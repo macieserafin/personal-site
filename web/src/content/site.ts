@@ -52,7 +52,7 @@ export const HOURFORGE_CAPABILITIES = [
 
 /** Short summary beside the diagram; the Details window tells the longer story. */
 export const SERWIO_SUMMARY =
-  'A service call starts with a specific asset at a specific site. Our team is building the workflow for the owner who requests a repair, the company that manages it and the technician who carries it out. I designed the data model and built the backend for locations, availability and orders.';
+  'A service call starts with a specific asset at a specific site. I designed the schema and built the backend; my teammates built most of the frontend.';
 
 export const GAME_SCALE = [
   ['28k', 'lines of Java'],

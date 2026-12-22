@@ -2,20 +2,18 @@ import type { CSSProperties } from 'react';
 import { OpenButton } from '@/features/windows/OpenButton';
 import { PROJECTS_BY_ID } from '@/content/projects';
 import { groupOf } from './groups';
-import { MY_PART, tablesOf } from './myPart';
+import { SERVICE_CALL_STEPS } from './serviceCall';
 import type { Pin } from './useErdHighlight';
 import styles from './ErdWindow.module.css';
 
-/** Project description, the "my part" list that lights up its tables, and the project links. */
+/** Project description, the steps of a service call that light up their tables, and the project links. */
 export function ErdSidebar({
   description,
-  allTables,
   pin,
   onHover,
   onPin,
 }: {
   description: string;
-  allTables: string[];
   pin: Pin;
   onHover: (tables: string[] | null) => void;
   onPin: (pin: Pin) => void;
@@ -25,36 +23,27 @@ export function ErdSidebar({
       <div className={styles.heading}>project</div>
       <p>{description}</p>
       <div className={styles.heading}>
-        my part <small>hover ↓</small>
+        how a service call moves <small>hover ↓</small>
       </div>
-      <ul className={styles.part}>
-        {MY_PART.map((item, index) => {
-          if (!item.tables) {
-            return (
-              <li key={item.label} className={styles.noTables}>
-                {item.label}
-              </li>
-            );
-          }
-          const tables = tablesOf(item, allTables);
-          const pressed = pin?.kind === 'part' && pin.index === index;
-          const color = item.tables === '*' ? undefined : groupOf(tables[0]!).color;
+      <ol className={styles.steps}>
+        {SERVICE_CALL_STEPS.map(({ label, tables }, index) => {
+          const pressed = pin?.kind === 'step' && pin.index === index;
           return (
-            <li key={item.label}>
+            <li key={label}>
               <button
                 type="button"
                 aria-pressed={pressed}
-                style={color ? ({ '--gc': color } as CSSProperties) : undefined}
+                style={{ '--gc': groupOf(tables[0]!).color } as CSSProperties}
                 onPointerEnter={() => onHover(tables)}
                 onPointerLeave={() => onHover(null)}
-                onClick={() => onPin(pressed ? null : { kind: 'part', index })}
+                onClick={() => onPin(pressed ? null : { kind: 'step', index })}
               >
-                {item.label}
+                {label}
               </button>
             </li>
           );
         })}
-      </ul>
+      </ol>
       <div className={styles.links}>
         <a className="btn" href={PROJECTS_BY_ID.serwio.github} target="_blank" rel="noopener">
           GitHub ↗
