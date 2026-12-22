@@ -1,4 +1,4 @@
-import { CERT_TEXT } from '@/content/game';
+import { CERTIFICATE } from '@/content/certificate';
 import { CONTACT, PROFILE, SITE_URL } from '@/content/profile';
 import { MAIN_PROJECTS } from '@/content/projects';
 import { README_INTRO } from '@/content/readme';
@@ -29,9 +29,9 @@ export function PersonJsonLd() {
     ],
     hasCredential: {
       '@type': 'EducationalOccupationalCredential',
-      name: 'CCNA: Introduction to Networks',
-      description: CERT_TEXT,
-      url: `${SITE_URL}/ccna.pdf`,
+      name: CERTIFICATE.title,
+      description: CERTIFICATE.text,
+      url: `${SITE_URL}${CERTIFICATE.pdf}`,
       recognizedBy: { '@type': 'Organization', name: 'Cisco Networking Academy' },
     },
     memberOf: { '@type': 'Organization', name: 'PJATK{AI} student AI research club' },

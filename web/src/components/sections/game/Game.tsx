@@ -21,7 +21,7 @@ export function Game() {
           <span>Steam soon</span>
         </div>
         <OpenButton
-          modalKey="sisyphus-title"
+          window="sisyphus-title"
           className={`${styles.title} rv`}
           label="Enlarge the Sisyphus the Mushroom title art"
         >
@@ -47,13 +47,13 @@ export function Game() {
           <a className="btn" href={sisyphus.github} target="_blank" rel="noopener">
             GitHub ↗
           </a>
-          <OpenButton modalKey="sisyphus-tools">Developer tools →</OpenButton>
-          <OpenButton modalKey="sisyphus-game">How it&apos;s built →</OpenButton>
+          <OpenButton window="sisyphus-tools">Developer tools →</OpenButton>
+          <OpenButton window="sisyphus-game">How it&apos;s built →</OpenButton>
         </div>
         <small className={`${styles.note} rv`}>Windows, macOS, Linux · ~166 MB · Java 21+</small>
         <div className={`${styles.thumbs} rv`}>
           {THUMBS.map(({ src, caption }) => (
-            <OpenButton key={src} modalKey="sisyphus-game" className={styles.thumb} label={caption}>
+            <OpenButton key={src} window="sisyphus-game" className={styles.thumb} label={caption}>
               <span className={`${styles.thumbImage} pix`} style={{ backgroundImage: `url(${src})` }} />
             </OpenButton>
           ))}

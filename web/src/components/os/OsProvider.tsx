@@ -22,6 +22,7 @@ import {
 } from '@/lib/windows';
 import { uiScale } from '@/lib/ui-scale';
 import { useCompactLayout } from '@/hooks/useCompactLayout';
+import type { CollectionWindow, PlainWindow, WindowKey } from '@/features/windows/keys';
 
 /** An in-page window (Finder, ERD) minimised to the dock. */
 export type MinimisedSection = { name: string; title: string };
@@ -32,7 +33,10 @@ type OsState = {
   finishBoot: () => void;
   windows: DesktopWindow[];
   /** opens (or brings back) the window for `key`; it grows out of `origin` */
-  openWindow: (key: string, origin?: Element | null, item?: string) => void;
+  openWindow: {
+    (key: PlainWindow, origin?: Element | null): void;
+    (key: CollectionWindow, origin: Element | null, item: string): void;
+  };
   closeWindow: (id: number) => void;
   /** drops a window once its closing animation has finished */
   removeWindow: (id: number) => void;
@@ -100,7 +104,7 @@ export function OsProvider({ children }: { children: ReactNode }) {
 
   const finishBoot = useCallback(() => setReady(true), []);
   const openWindow = useCallback(
-    (key: string, origin?: Element | null, item?: string) => {
+    (key: WindowKey, origin?: Element | null, item?: string) => {
       const r = origin?.getBoundingClientRect();
       const trigger = origin ?? document.activeElement;
       if (

@@ -2,7 +2,8 @@
 
 import { useMemo } from 'react';
 import { CONTACT } from '@/content/profile';
-import { FEATURED, PROJECTS, windowKeyFor, type Project } from '@/content/projects';
+import { FEATURED, PROJECTS, type Project } from '@/content/projects';
+import { windowKeyFor } from '@/features/windows/keys';
 import { goToSection } from '@/lib/goToSection';
 import { copyText } from '@/lib/island';
 import { pingHourForge } from '@/lib/live-data';

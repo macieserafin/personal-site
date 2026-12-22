@@ -1,7 +1,7 @@
 'use client';
 
 import { useOs } from '@/components/os/OsProvider';
-import { TOOLS, TOOLS_INTRO, TOOLS_NOTE, TOOL_IMAGE_WINDOW } from '@/content/game';
+import { TOOLS, TOOLS_INTRO, TOOLS_NOTE } from '@/content/game';
 import styles from './SisyphusTools.module.css';
 
 /** The private tools behind Sisyphus the Mushroom, with real screenshots. */
@@ -20,7 +20,7 @@ export function SisyphusTools() {
               className={styles.imageButton}
               aria-haspopup="dialog"
               aria-label={`Enlarge: ${tool.name}`}
-              onClick={(e) => openWindow(TOOL_IMAGE_WINDOW, e.currentTarget, tool.src)}
+              onClick={(e) => openWindow('sisyphus-tool-image', e.currentTarget, tool.src)}
             >
               {/* eslint-disable-next-line @next/next/no-img-element -- static export; keep the pixels */}
               <img

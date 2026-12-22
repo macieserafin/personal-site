@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import { useOs } from '@/components/os/OsProvider';
 import { useToday } from '@/components/os/useToday';
+import { Chips } from '@/components/ui/Chips';
 import { LiveText } from '@/components/ui/LiveText';
 import { AFTER_NOW, FIRST_YEAR, LEDGER, type LedgerRow } from '@/content/history';
 import { yearFraction } from '@/lib/calendar';
@@ -97,6 +98,7 @@ function Row({
   onToggle: () => void;
 }) {
   const { openWindow } = useOs();
+  const { link } = row;
   const onKey = (e: KeyboardEvent) => {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
@@ -164,23 +166,17 @@ function Row({
               <LiveText text={row.text} />
             </p>
             <div className={styles.extra}>
-              {row.tags && (
-                <div className="chips">
-                  {row.tags.map((t) => (
-                    <span key={t}>{t}</span>
-                  ))}
-                </div>
-              )}
-              {row.link &&
-                (row.link.target.startsWith('#') ? (
-                  <a href={row.link.target}>{row.link.label}</a>
+              {row.tags && <Chips items={row.tags} />}
+              {link &&
+                ('section' in link ? (
+                  <a href={`#${link.section}`}>{link.label}</a>
                 ) : (
                   <button
                     type="button"
                     className={styles.link}
-                    onClick={(e) => openWindow(row.link!.target, e.currentTarget)}
+                    onClick={(e) => openWindow(link.window, e.currentTarget)}
                   >
-                    {row.link.label}
+                    {link.label}
                   </button>
                 ))}
             </div>

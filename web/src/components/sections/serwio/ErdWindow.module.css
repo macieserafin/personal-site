@@ -224,10 +224,6 @@
   pointer-events: none;
 }
 
-.fullButton {
-  display: none;
-}
-
 /* Diagram */
 .tableBg {
   fill: #111113;

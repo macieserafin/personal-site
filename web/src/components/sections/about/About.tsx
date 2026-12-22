@@ -9,7 +9,7 @@ export function About() {
     <section id="about">
       <div className={styles.about}>
         <OpenButton
-          modalKey="about-photo"
+          window="about-photo"
           className={`${styles.photo} rv`}
           label="Enlarge Maciej Serafin's photo"
         >
@@ -34,7 +34,7 @@ export function About() {
             ))}
           </div>
           <div className={`row ${styles.actions} rv`}>
-            <OpenButton modalKey="readme">Read the full README →</OpenButton>
+            <OpenButton window="readme">Read the full README →</OpenButton>
           </div>
         </div>
       </div>

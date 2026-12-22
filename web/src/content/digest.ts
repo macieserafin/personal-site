@@ -3,8 +3,9 @@ import { CONTACT, PROFILE, SITE_URL } from '@/content/profile';
 import { fillTokens } from '@/lib/live/fields';
 import { plainText } from '@/lib/rich-text';
 import type { LiveValues } from '@/lib/live/sources';
+import { CERTIFICATE } from './certificate';
 import { CLUB_EVENTS, SLLAPP_PIPELINE, SLLAPP_WALKTHROUGH } from './club';
-import { CERT_TEXT, SISYPHUS_FEATURES, SISYPHUS_INTRO, TOOLS, TOOLS_INTRO, TOOLS_NOTE } from './game';
+import { SISYPHUS_FEATURES, SISYPHUS_INTRO, TOOLS, TOOLS_INTRO, TOOLS_NOTE } from './game';
 import { LEDGER } from './history';
 import { LEARNING_PROJECTS, MAIN_PROJECTS, type Project } from './projects';
 import { README_INTRO, README_SECTIONS } from './readme';
@@ -129,7 +130,7 @@ export function siteMarkdown(
       ),
     ),
     '',
-    `CCNA: Introduction to Networks. ${CERT_TEXT} Certificate: ${SITE_URL}/ccna.pdf`,
+    `${CERTIFICATE.title}. ${CERTIFICATE.text} Certificate: ${SITE_URL}${CERTIFICATE.pdf}`,
 
     '## Contact',
     CONTACT_TEXT,
@@ -156,7 +157,7 @@ export function llmsTxt(): string {
     '## Read more',
     `- [Full text of the site](${SITE_URL}/llms-full.txt): README, every project with its details, the game and its tools, skills, history`,
     `- [Website](${SITE_URL}/)`,
-    `- [CCNA: Introduction to Networks certificate](${SITE_URL}/ccna.pdf)`,
+    `- [${CERTIFICATE.title} certificate](${SITE_URL}${CERTIFICATE.pdf})`,
     '',
     '## Projects',
     ...MAIN_PROJECTS.map((p) => `- [${p.title ?? p.name}](${p.href ?? p.github}): ${p.kind}, ${p.status}`),

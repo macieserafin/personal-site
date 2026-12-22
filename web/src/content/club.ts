@@ -26,9 +26,6 @@ export const CLUB_EVENTS = [
   { date: '10 Nov 2026', title: 'PJATK{AI} in 6 slides', image: '/welcome.jpg', href: CLUB_LINKS.instagram },
 ];
 
-export const SLLAPP_GALLERY_WINDOW = 'sllapp-gallery';
-export const SLLAPP_WALKTHROUGH_WINDOW = 'sllapp-walkthrough';
-
 export type SllappMedia = {
   id: string;
   src: string;

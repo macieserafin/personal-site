@@ -22,7 +22,8 @@ app/                 layout (providers, OS chrome), page (sections in order), gl
 src/components/os/   the "operating system": boot, menubar, dock, dot grid, modal, terminal, spotlight, OsProvider
 src/components/ui/   small shared pieces: CountUp, Scramble, StarIcon, OpenButton, TerminalButton, StatusDot
 src/components/sections/  one folder per page section, each with its CSS Module
-src/content/         all copy and data (projects, window pages, stack, club, history, Serwio ERD source)
+src/content/         all copy and data (projects, stack, club, history, Serwio ERD source)
+src/features/windows/  desktop windows: keys, metadata, content and their shared styles
 src/lib/             pure logic: ERD parse/layout/geometry, terminal commands, live data, formatting
 tests/unit           focused unit tests
 ```

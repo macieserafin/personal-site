@@ -63,7 +63,7 @@ export function YearLog() {
                   <LiveText text={item.text} />
                 </p>
                 {item.open && (
-                  <OpenButton modalKey={item.open} className={styles.yearLink}>
+                  <OpenButton window={item.open} className={styles.yearLink}>
                     certificate →
                   </OpenButton>
                 )}

@@ -3,7 +3,6 @@
 import Image from 'next/image';
 import { useOs } from '@/components/os/OsProvider';
 import {
-  SLLAPP_GALLERY_WINDOW,
   SLLAPP_BOOTH,
   SLLAPP_MEDIA,
   SLLAPP_LAB_PHOTOS,
@@ -22,7 +21,7 @@ function Thumbnails({ images }: { images: readonly SllappMedia[] }) {
       className={styles.thumb}
       aria-haspopup="dialog"
       aria-label={video ? `${label} · 16 seconds` : `Open ${label.toLowerCase()} · ${caption}`}
-      onClick={(e) => openWindow(SLLAPP_GALLERY_WINDOW, e.currentTarget, id)}
+      onClick={(e) => openWindow('sllapp-gallery', e.currentTarget, id)}
     >
       <span className={styles.frame}>
         <Image src={src} alt="" width={width} height={height} />
@@ -83,7 +82,7 @@ export function SllappGalleryWindow({ index }: { index: number }) {
 
   const browse = (step: number) => {
     const next = SLLAPP_MEDIA[(index + step + SLLAPP_MEDIA.length) % SLLAPP_MEDIA.length]!;
-    openWindow(SLLAPP_GALLERY_WINDOW, null, next.id);
+    openWindow('sllapp-gallery', null, next.id);
   };
 
   return (

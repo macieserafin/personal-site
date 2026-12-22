@@ -107,7 +107,7 @@ web/
 | ---- | ------------------------------------------------- | --------- | ------ | --------- | ------------------------------------- |
 | 0    | Audyt, uproszczenie testów i przygotowanie bazy   | Wysoki    | Mały   | —         | Ukończony (PR 1, `43cc235`)           |
 | 1    | Centralizacja danych                              | Wysoki    | Średni | 0         | Ukończony                             |
-| 2    | Rejestr i widoki okien                            | Wysoki    | Średni | 1         | Do zrobienia                          |
+| 2    | Rejestr i widoki okien                            | Wysoki    | Średni | 1         | Ukończony                             |
 | 3    | Podział stanu aplikacji i wspólna obsługa okien   | Wysoki    | Duży   | 2         | Do zrobienia                          |
 | 4    | Nawigacja, terminal i wyszukiwanie                | Średni    | Średni | 1–3       | Do zrobienia                          |
 | 5    | Wydzielenie obsługi danych live                   | Średni    | Średni | 1–3       | Do zrobienia                          |
@@ -121,7 +121,7 @@ Nakład jest orientacyjny i opisuje względną wielkość zmian w kodzie. Każdy
 
 **Cel** – jedna aktualizacja danych powinna mieć jedno wiarygodne miejsce w kodzie.
 
-Główne pliki to [`content/site.ts`](web/src/content/site.ts), [`content/projects.ts`](web/src/content/projects.ts), [`content/readme.ts`](web/src/content/readme.ts), [`content/digest.ts`](web/src/content/digest.ts), komponenty sekcji, `app/layout.tsx` i moduł SEO.
+Główne pliki to [`content/site.ts`](https://github.com/macieserafin/personal-site/blob/pre-refactoring/web/src/content/site.ts), [`content/projects.ts`](https://github.com/macieserafin/personal-site/blob/pre-refactoring/web/src/content/projects.ts), [`content/readme.ts`](https://github.com/macieserafin/personal-site/blob/pre-refactoring/web/src/content/readme.ts), [`content/digest.ts`](https://github.com/macieserafin/personal-site/blob/pre-refactoring/web/src/content/digest.ts), komponenty sekcji, `app/layout.tsx` i moduł SEO.
 
 - [x] Wydzielić wspólne dane profilu, kontaktu i adresu strony, korzystając z istniejącej definicji `CONTACT`.
 - [x] Zastąpić powtarzające się adresy repozytoriów, linki do aplikacji i zasobów odwołaniami do istniejących danych projektów.
@@ -136,13 +136,13 @@ Główne pliki to [`content/site.ts`](web/src/content/site.ts), [`content/projec
 
 **Cel** – oddzielić definicje danych od kodu odpowiedzialnego za otwieranie i renderowanie okien.
 
-Głównym punktem wyjścia jest [`content/pages.tsx`](web/src/content/pages.tsx). Moduł zawiera `PAGES`, `projectPage()`, `imageWindow()` i `resolveWindow()`, a jego funkcje są wykorzystywane przez Desktop, Dock i Menubar.
+Głównym punktem wyjścia jest [`content/pages.tsx`](https://github.com/macieserafin/personal-site/blob/pre-refactoring/web/src/content/pages.tsx). Moduł zawiera `PAGES`, `projectPage()`, `imageWindow()` i `resolveWindow()`, a jego funkcje są wykorzystywane przez Desktop, Dock i Menubar.
 
-- [ ] Utworzyć moduł `features/windows/` i przenieść tam rejestr oraz logikę rozwiązywania kluczy okien.
-- [ ] Wydzielić wspólną prezentację okna projektu i okna obrazu. Widoki dedykowane, np. README, certyfikat czy narzędzia Sisyphus, umieścić w komponencie odpowiadającym za dany widok.
-- [ ] Rozdzielić metadane okna potrzebne w docku i menubarze od renderowania jego zawartości.
-- [ ] Wprowadzić typowane identyfikatory okien na podstawie projektów, okien specjalnych i istniejących prefiksów. Uwzględnić dodatkowy argument `item` dla galerii i kolekcji.
-- [ ] Ujednolicić użycie identyfikatorów w `OpenButton`, Docku, terminalu, Spotlight i komponentach sekcji.
+- [x] Utworzyć moduł `features/windows/` i przenieść tam rejestr oraz logikę rozwiązywania kluczy okien.
+- [x] Wydzielić wspólną prezentację okna projektu i okna obrazu. Widoki dedykowane, np. README, certyfikat czy narzędzia Sisyphus, umieścić w komponencie odpowiadającym za dany widok.
+- [x] Rozdzielić metadane okna potrzebne w docku i menubarze od renderowania jego zawartości.
+- [x] Wprowadzić typowane identyfikatory okien na podstawie projektów, okien specjalnych i istniejących prefiksów. Uwzględnić dodatkowy argument `item` dla galerii i kolekcji.
+- [x] Ujednolicić użycie identyfikatorów w `OpenButton`, Docku, terminalu, Spotlight i komponentach sekcji.
 
 **Kryterium ukończenia** – warstwa `content/` ma deklaratywny charakter. Widoki są utrzymywane w modułach prezentacyjnych, a dodanie standardowego projektu wymaga aktualizacji przede wszystkim katalogu projektów. Niepoprawny statyczny klucz okna jest wykrywany przez TypeScript.
 
@@ -150,7 +150,7 @@ Głównym punktem wyjścia jest [`content/pages.tsx`](web/src/content/pages.tsx)
 
 **Cel** – ograniczyć odpowiedzialności globalnego stanu i ujednolicić mechanizmy okien.
 
-Punkt wyjścia stanowią [`OsProvider.tsx`](web/src/components/os/OsProvider.tsx), [`lib/windows.ts`](web/src/lib/windows.ts), [`Desktop.tsx`](web/src/components/os/Desktop.tsx), [`WindowResize.tsx`](web/src/components/os/WindowResize.tsx) oraz [`useSectionWindow.ts`](web/src/hooks/useSectionWindow.ts).
+Punkt wyjścia stanowią [`OsProvider.tsx`](https://github.com/macieserafin/personal-site/blob/pre-refactoring/web/src/components/os/OsProvider.tsx), [`lib/windows.ts`](https://github.com/macieserafin/personal-site/blob/pre-refactoring/web/src/lib/windows.ts), [`Desktop.tsx`](https://github.com/macieserafin/personal-site/blob/pre-refactoring/web/src/components/os/Desktop.tsx), [`WindowResize.tsx`](https://github.com/macieserafin/personal-site/blob/pre-refactoring/web/src/components/os/WindowResize.tsx) oraz [`useSectionWindow.ts`](https://github.com/macieserafin/personal-site/blob/pre-refactoring/web/src/hooks/useSectionWindow.ts).
 
 - [ ] Wydzielić stan okien, opierając się na istniejącym `windowsReducer`, oraz logicznie pogrupowane akcje zarządzania oknami.
 - [ ] Wydzielić stan uruchomienia strony i efekty związane z bootowaniem oraz obserwacją elementów podczas przewijania.
@@ -179,7 +179,7 @@ Punkt wyjścia stanowią [`OsProvider.tsx`](web/src/components/os/OsProvider.tsx
 **Cel** – uczynić mechanizm danych wspólną usługą aplikacji, niezależną od powłoki desktopowej.
 
 - [ ] Przenieść `LiveDataProvider` wraz z publicznymi hookami do `features/live-data/`.
-- [ ] Wykorzystać istniejące [`lib/live/sources.ts`](web/src/lib/live/sources.ts) i [`lib/live/store.ts`](web/src/lib/live/store.ts) jako podstawę mechanizmu pobierania danych, cache, limitów API i świeżości.
+- [ ] Wykorzystać istniejące [`lib/live/sources.ts`](https://github.com/macieserafin/personal-site/blob/pre-refactoring/web/src/lib/live/sources.ts) i [`lib/live/store.ts`](https://github.com/macieserafin/personal-site/blob/pre-refactoring/web/src/lib/live/store.ts) jako podstawę mechanizmu pobierania danych, cache, limitów API i świeżości.
 - [ ] Wydzielić z providera podejmowanie decyzji dotyczących odświeżania, obsługi wyników i synchronizacji cache. Provider powinien głównie udostępniać stan oraz zarządzać cyklem życia odświeżania.
 - [ ] Oddzielić stan pomiaru dostępności HourForge od źródeł danych GitHub, jeśli ograniczy to zależności konsumentów kontekstu.
 - [ ] Uprościć publiczne API hooków `useLive`, `usePing` i `useLiveData` oraz uporządkować ich miejsca użycia.
@@ -191,7 +191,7 @@ Punkt wyjścia stanowią [`OsProvider.tsx`](web/src/components/os/OsProvider.tsx
 
 **Cel** – umożliwić pracę nad konkretną odpowiedzialnością bez przeglądania całej implementacji interaktywnego widoku.
 
-- [ ] Podzielić [`ErdWindow.tsx`](web/src/components/sections/serwio/ErdWindow.tsx) na koordynację widoku, obsługę viewportu i gestów, zaznaczenie, renderowanie diagramu oraz inspektor. Istniejący parser i geometria pozostają podstawą modułu.
+- [ ] Podzielić [`ErdWindow.tsx`](https://github.com/macieserafin/personal-site/blob/pre-refactoring/web/src/components/sections/serwio/ErdWindow.tsx) na koordynację widoku, obsługę viewportu i gestów, zaznaczenie, renderowanie diagramu oraz inspektor. Istniejący parser i geometria pozostają podstawą modułu.
 - [ ] Dokończyć podział Docka, Terminala, Menubar i Spotlight według odpowiedzialności ujawnionych w etapie 4.
 - [ ] Przejrzeć `activity/terrain.ts`, oddzielając czystą geometrię od interakcji i cyklu renderowania canvas, jeśli granice te uproszczą kod. Zachować informację licencyjną towarzyszącą istniejącej implementacji.
 - [ ] Uporządkować `components/ui/`. Komponenty takie jak `StatusDot`, `OpenButton` czy `TerminalButton` powinny otrzymywać stan lub akcje przez propsy albo znaleźć się w odpowiadających im modułach.
@@ -263,7 +263,12 @@ Największą wartość przyniosą etapy 1–3. Domykają one zidentyfikowane w a
 
 ### Decyzje i problemy
 
+- Linki do plików w opisach etapów prowadzą do tagu `pre-refactoring`, ponieważ część z tych plików zmienia miejsce.
 - PR-y są mergowane lokalnie (`git merge --no-ff`) po przejściu CI, a następnie publikowane. Dzięki temu commity scalające mają właściwego autora i committera, a historia atomowych commitów pozostaje pełna.
 - Etap 1: katalog projektów liczy 15 pozycji i nie urósł, więc podział na pliki dodałby warstwę bez korzyści. Jeden typowany rejestr w `content/projects.ts` zostaje.
 - Etap 1: statusy `completed` (oddany projekt zespołowy) i `complete` (skończony projekt własny) zostają oba, bo są widoczne na stronie i mają różne kolory.
 - Etap 1: terminal pokazuje `linkedin.com/in/maciej-serafin`, a pozostałe linki prowadzą do `maciej-serafin-4b2739174`. Refaktoryzacja nie zmienia treści, dlatego tekst został bez zmian i czeka na decyzję właściciela.
+- Etap 2: okno specjalne wymaga klucza w `features/windows/keys.ts`, a TypeScript wymusza wtedy tytuł w `metadata.ts` i widok w `WindowContent.tsx`. Zwykły projekt wymaga wpisu tylko w `content/projects.ts`; zrzut o proporcjach innych niż 16:10 dodatkowo w `IMAGE_RATIOS` (tak samo jak wcześniej).
+- Etap 2: `openWindow` rozróżnia okna otwierane samym kluczem od kolekcji, które wymagają argumentu `item`.
+- Etap 2, regresja wykryta i naprawiona: przeniesienie `Window.module.css` zmieniło kolejność arkuszy w buildzie, a kilka deklaracji w CSS Modules miało tę samą wagę co klasy globalne (`.p`, `.tb`, `.btn`, `.rv`), więc o wyniku decydowała kolejność. Usunięto deklaracje, które na opublikowanej stronie i tak przegrywały. Żadna reguła nie zależy już od kolejności arkuszy.
+- Do decyzji właściciela: przycisk „Explore schema” w oknie ERD na desktopie jest niewidoczny (ucięty przez ramkę), ale nadal dostępny z klawiatury. Tak działa opublikowana strona, więc refaktoryzacja tego nie zmienia.

@@ -96,7 +96,6 @@
   flex: none;
   position: sticky;
   top: 0;
-  background: rgba(24, 24, 26, 0.92);
   -webkit-backdrop-filter: blur(20px);
   backdrop-filter: blur(20px);
   z-index: 2;
@@ -350,9 +349,6 @@
   .window .titlebar {
     height: 44px;
     padding-inline: 12px;
-  }
-  .titlebar > span {
-    margin-inline-end: 44px;
   }
   .body {
     padding: clamp(16px, 4vw, 28px);

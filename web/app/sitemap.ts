@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { SITE_URL } from '@/content/profile';
+import { CERTIFICATE } from '@/content/certificate';
 import { PROJECT_PAGES } from '@/content/project-pages';
 
 export const dynamic = 'force-static';
@@ -15,6 +16,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     { url: `${SITE_URL}/llms.txt`, lastModified, priority: 0.5 },
     { url: `${SITE_URL}/llms-full.txt`, lastModified, priority: 0.5 },
-    { url: `${SITE_URL}/ccna.pdf`, lastModified, priority: 0.3 },
+    { url: `${SITE_URL}${CERTIFICATE.pdf}`, lastModified, priority: 0.3 },
   ];
 }

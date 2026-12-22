@@ -380,7 +380,7 @@ export function ErdWindow({ description }: { description: string }) {
             <a className="btn" href={PROJECTS_BY_ID.serwio.github} target="_blank" rel="noopener">
               GitHub ↗
             </a>
-            <OpenButton modalKey="serwio">Details →</OpenButton>
+            <OpenButton window="serwio">Details →</OpenButton>
           </div>
         </aside>
 

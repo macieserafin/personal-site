@@ -12,7 +12,9 @@ import {
 } from 'react';
 import { goToSection } from '@/lib/goToSection';
 import { copyText } from '@/lib/island';
-import { resolveWindow } from '@/content/pages';
+import { CERTIFICATE } from '@/content/certificate';
+import type { WindowKey } from '@/features/windows/keys';
+import { windowMeta } from '@/features/windows/metadata';
 import { CONTACT } from '@/content/profile';
 import { PROJECTS_BY_ID } from '@/content/projects';
 import { SISYPHUS_DEMO } from '@/content/game';
@@ -117,13 +119,16 @@ const BOUNCE_MS = 1000;
 
 const { hourforge, 'sisyphus-the-mushroom': sisyphus } = PROJECTS_BY_ID;
 
-/** Thumbnails for windows that have a picture; the rest get a glyph with their first letter. */
-const THUMBNAILS: Record<string, string> = {
+/**
+ * Thumbnails for windows that have a picture; the rest get a glyph with their first letter. Looked up by any
+ * dock icon (also minimised sections), but only window keys can be listed.
+ */
+const THUMBNAILS: Partial<Record<string, string>> = {
   hourforge: hourforge.cover,
   'sisyphus-game': sisyphus.image,
-  cert: '/ccna.png',
+  cert: CERTIFICATE.image,
   readme: '/photo.webp',
-};
+} satisfies Partial<Record<WindowKey, string>>;
 
 const openUrl = (url: string) => window.open(url, '_blank', 'noopener');
 const goTo = (href: string) => () => goToSection(href);
@@ -377,8 +382,8 @@ export function Dock() {
     ...windows
       .filter((w) => !w.closing)
       .map((w) => {
-        const page = resolveWindow(w.key, w.item);
-        const title = page?.title ?? w.key;
+        const meta = windowMeta(w.key, w.item);
+        const title = meta?.title ?? w.key;
         const onClick = () => {
           if (w.minimised) os.restoreWindow(w.id);
           else if (w.id === top?.id) os.minimiseWindow(w.id);
@@ -388,7 +393,7 @@ export function Dock() {
           w.minimised || w.id !== top?.id
             ? { label: 'Show', run: () => (w.minimised ? os.restoreWindow(w.id) : os.focusWindow(w.id)) }
             : { label: 'Hide', run: () => os.minimiseWindow(w.id) },
-          ...(page?.imageRatio
+          ...(meta?.imageRatio
             ? []
             : [{ label: w.full ? 'Exit full screen' : 'Full screen', run: () => os.toggleFullWindow(w.id) }]),
           { label: 'Close', run: () => os.closeWindow(w.id) },

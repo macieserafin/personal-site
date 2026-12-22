@@ -1,3 +1,5 @@
+import type { WindowKey } from '@/features/windows/keys';
+
 export type WindowRect = { x: number; y: number; width: number; height: number };
 
 export type ResizeEdge = 'n' | 'ne' | 'e' | 'se' | 's' | 'sw' | 'w' | 'nw';
@@ -45,7 +47,7 @@ export function resizeImageWindow(
 export type DesktopWindow = {
   id: number;
   /** what the window shows, e.g. "hourforge" or "readme" */
-  key: string;
+  key: WindowKey;
   /** selected item when the window shows a collection */
   item?: string;
   x: number;
@@ -65,7 +67,7 @@ export type DesktopWindow = {
 export type WindowsState = { windows: DesktopWindow[]; nextId: number; nextZ: number };
 
 export type WindowAction =
-  | { type: 'open'; key: string; item?: string; x: number; y: number; origin: DesktopWindow['origin'] }
+  | { type: 'open'; key: WindowKey; item?: string; x: number; y: number; origin: DesktopWindow['origin'] }
   | { type: 'focus' | 'close' | 'remove' | 'minimise' | 'restore' | 'toggleFull'; id: number }
   | { type: 'move'; id: number; x: number; y: number }
   | { type: 'resize'; id: number; rect: WindowRect }
