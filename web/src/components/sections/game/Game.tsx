@@ -2,12 +2,11 @@ import { OpenButton } from '@/components/ui/OpenButton';
 import { GameFilm } from './GameFilm';
 import styles from './Game.module.css';
 import { GAME_SCALE } from '@/content/site';
+import { SISYPHUS_DEMO } from '@/content/game';
+import { PROJECTS_BY_ID, projectScreens } from '@/content/projects';
 
-const THUMBS = [
-  ['/village-night.webp', 'The village at night'],
-  ['/boss.webp', 'Slime King: a three-phase boss'],
-  ['/forest.webp', 'Forest trails and a minimap'],
-] as const;
+const sisyphus = PROJECTS_BY_ID['sisyphus-the-mushroom'];
+const THUMBS = projectScreens(sisyphus);
 
 /** Sisyphus the Mushroom: the game, over a looping day-night video. */
 export function Game() {
@@ -51,18 +50,10 @@ export function Game() {
           camera, collisions, combat and dialogue.
         </p>
         <div className={`row ${styles.actions} rv`}>
-          <a
-            className="btn w"
-            href="https://github.com/macieserafin/sisyphus-the-mushroom-game/releases/latest/download/SisyphusTheMushroom-Demo.jar"
-          >
+          <a className="btn w" href={SISYPHUS_DEMO}>
             Download demo ↓
           </a>
-          <a
-            className="btn"
-            href="https://github.com/macieserafin/sisyphus-the-mushroom-game"
-            target="_blank"
-            rel="noopener"
-          >
+          <a className="btn" href={sisyphus.github} target="_blank" rel="noopener">
             GitHub ↗
           </a>
           <OpenButton modalKey="sisyphus-tools">Developer tools →</OpenButton>
@@ -70,8 +61,8 @@ export function Game() {
         </div>
         <small className={`${styles.note} rv`}>Windows, macOS, Linux · ~166 MB · Java 21+</small>
         <div className={`${styles.thumbs} rv`}>
-          {THUMBS.map(([src, label]) => (
-            <OpenButton key={src} modalKey="sisyphus-game" className={styles.thumb} label={label}>
+          {THUMBS.map(({ src, caption }) => (
+            <OpenButton key={src} modalKey="sisyphus-game" className={styles.thumb} label={caption}>
               <span className={`${styles.thumbImage} pix`} style={{ backgroundImage: `url(${src})` }} />
             </OpenButton>
           ))}

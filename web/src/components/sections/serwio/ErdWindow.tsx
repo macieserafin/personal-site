@@ -16,6 +16,7 @@ import { WindowLights } from '@/components/ui/WindowLights';
 import { useOs } from '@/components/os/OsProvider';
 import { WindowResize, useEmbeddedWindowSize } from '@/components/os/WindowResize';
 import { SERWIO_MMD } from '@/content/serwio-erd';
+import { PROJECTS_BY_ID } from '@/content/projects';
 import { buildDiagram, type TableBox } from '@/lib/erd/geometry';
 import { GROUPS, groupOf, HEADER_HEIGHT, ROW_HEIGHT } from '@/lib/erd/groups';
 import { parseERD, type ErdRel } from '@/lib/erd/parse';
@@ -376,7 +377,7 @@ export function ErdWindow({ description }: { description: string }) {
             })}
           </ul>
           <div className={styles.links}>
-            <a className="btn" href="https://github.com/serwio-team/serwio" target="_blank" rel="noopener">
+            <a className="btn" href={PROJECTS_BY_ID.serwio.github} target="_blank" rel="noopener">
               GitHub ↗
             </a>
             <OpenButton modalKey="serwio">Details →</OpenButton>

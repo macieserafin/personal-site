@@ -1,3 +1,5 @@
+import { CONTACT } from './profile';
+
 export type ProjectTag = 'java' | 'web' | 'php' | 'game';
 /** completed = a delivered team project, complete = a finished own project. */
 export type ProjectStatus = 'live' | 'deployed' | 'demo' | 'in progress' | 'completed' | 'complete' | 'v1';
@@ -13,6 +15,8 @@ type ProjectData = {
   status: ProjectStatus;
   github: string;
   href?: string;
+  /** sign-in screen, shown where the project is a small preview */
+  cover?: string;
   /** lives in the learning/ folder instead of the main list */
   learning?: boolean;
   /** opens the game page instead of a generic project window */
@@ -31,7 +35,8 @@ type ProjectData = {
 export type ProjectId = (typeof ALL)[number]['id'];
 export type Project = Omit<ProjectData, 'id'> & { id: ProjectId };
 
-const GH = 'https://github.com/macieserafin/';
+const GH = `${CONTACT.github}/`;
+const HOURFORGE_REPO = GH + 'hour-forge';
 
 const ALL = [
   {
@@ -42,7 +47,8 @@ const ALL = [
     stack: 'Spring Boot 4 · React · PostgreSQL',
     status: 'live',
     href: 'https://hourforge.pl',
-    github: GH + 'hour-forge',
+    github: HOURFORGE_REPO,
+    cover: '/hourforge.jpg',
     image: '/shots/hf-work.webp',
     imageCaption: 'Daily timer and time entries',
     views: [
@@ -78,7 +84,7 @@ const ALL = [
     links: [
       {
         label: 'Self-hosting guide',
-        href: 'https://github.com/macieserafin/hour-forge/blob/main/docs/self-hosting.md',
+        href: `${HOURFORGE_REPO}/blob/main/docs/self-hosting.md`,
       },
     ],
     tech: [
@@ -541,6 +547,9 @@ export const PROJECTS_BY_ID = Object.fromEntries(PROJECTS.map((p) => [p.id, p]))
 };
 /** For keys that are only known at run time. */
 export const findProject = (id: string): Project | undefined => PROJECTS.find((p) => p.id === id);
+
+/** "owner/name" of the project's repository, for API paths. */
+export const repoName = (p: Project) => p.github.replace('https://github.com/', '');
 
 /** The window key a project opens (the game has its own page). */
 export const windowKeyFor = (p: Project) => (p.game ? 'sisyphus-game' : p.id);

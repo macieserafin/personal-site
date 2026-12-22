@@ -1,6 +1,7 @@
 import { OpenButton } from '@/components/ui/OpenButton';
 import { StarIcon } from '@/components/ui/StarIcon';
-import { CLUB_EVENTS, SLLAPP_WALKTHROUGH_WINDOW } from '@/content/club';
+import { CLUB_EVENTS, CLUB_LINKS, SLLAPP_WALKTHROUGH_WINDOW } from '@/content/club';
+import { PROJECTS_BY_ID } from '@/content/projects';
 import { Kanban } from './Kanban';
 import { Pipeline } from './Pipeline';
 import { SllappBooth, SllappGallery } from './SllappGallery';
@@ -38,10 +39,10 @@ export function Club() {
           </p>
         </div>
         <div className="row rv">
-          <a className="btn" href="https://www.instagram.com/pjaitk/" target="_blank" rel="noopener">
+          <a className="btn" href={CLUB_LINKS.instagram} target="_blank" rel="noopener">
             Instagram ↗
           </a>
-          <a className="btn" href="https://www.linkedin.com/company/pjatk-ai/" target="_blank" rel="noopener">
+          <a className="btn" href={CLUB_LINKS.linkedin} target="_blank" rel="noopener">
             LinkedIn ↗
           </a>
         </div>
@@ -90,18 +91,13 @@ export function Club() {
             <div className="row">
               <a
                 className="btn w"
-                href="https://github.com/PJATK-AI/SLLAPP-ScienceCom-2026"
+                href={PROJECTS_BY_ID['sllapp-sign-language-learning-game'].github}
                 target="_blank"
                 rel="noopener"
               >
                 Repository ↗
               </a>
-              <a
-                className="btn"
-                href="https://github.com/orgs/PJATK-AI/projects/1"
-                target="_blank"
-                rel="noopener"
-              >
+              <a className="btn" href={CLUB_LINKS.board} target="_blank" rel="noopener">
                 Project board ↗
               </a>
               <OpenButton modalKey="sllapp-sign-language-learning-game">My part →</OpenButton>

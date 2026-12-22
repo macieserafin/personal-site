@@ -100,14 +100,14 @@ export function Hero() {
           name="hourforge"
           title="HourForge"
           meta="SaaS · live"
-          image="/hourforge.jpg"
+          image={PROJECTS_BY_ID.hourforge.cover}
         />
         <PeekWindow
           href="#serwio"
           name="serwio"
           title="Serwio"
           meta="ERD · backend"
-          image="/shots/serwio-login.webp"
+          image={PROJECTS_BY_ID.serwio.views[1].src}
         />
         <PeekWindow
           href="#game"

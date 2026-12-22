@@ -124,7 +124,7 @@ Nakład jest orientacyjny i opisuje względną wielkość zmian w kodzie. Każdy
 Główne pliki to [`content/site.ts`](web/src/content/site.ts), [`content/projects.ts`](web/src/content/projects.ts), [`content/readme.ts`](web/src/content/readme.ts), [`content/digest.ts`](web/src/content/digest.ts), komponenty sekcji, `app/layout.tsx` i moduł SEO.
 
 - [x] Wydzielić wspólne dane profilu, kontaktu i adresu strony, korzystając z istniejącej definicji `CONTACT`.
-- [ ] Zastąpić powtarzające się adresy repozytoriów, linki do aplikacji i zasobów odwołaniami do istniejących danych projektów.
+- [x] Zastąpić powtarzające się adresy repozytoriów, linki do aplikacji i zasobów odwołaniami do istniejących danych projektów.
 - [ ] Przenieść wspólne fragmenty opisów sekcji i `digest.ts` do deklaratywnych danych. Tam, gdzie JSX wymaga linków lub wyróżnień, zastosować prostą reprezentację umożliwiającą zarówno renderowanie, jak i zapis tekstowy.
 - [x] Ujednolicić rejestr projektów i powiązania z `project-pages.ts`. Uporządkować identyfikatory projektów i statusy oraz typy kluczy powiązanych zasobów.
 - [x] Rozdzielić właściwości danych projektów od kolorów CSS i innych informacji używanych wyłącznie do prezentacji.

@@ -4,11 +4,12 @@
  */
 
 import { GITHUB_LOGIN as ME } from '@/content/profile';
+import { PROJECTS_BY_ID, repoName } from '@/content/projects';
 
 const GITHUB = 'https://api.github.com';
-const HOURFORGE = `${ME}/hour-forge`;
-const SLLAPP = 'PJATK-AI/SLLAPP-ScienceCom-2026';
-const SERWIO = 'serwio-team/serwio';
+const HOURFORGE = repoName(PROJECTS_BY_ID.hourforge);
+const SLLAPP = repoName(PROJECTS_BY_ID['sllapp-sign-language-learning-game']);
+const SERWIO = repoName(PROJECTS_BY_ID.serwio);
 
 const MINUTE = 60_000;
 

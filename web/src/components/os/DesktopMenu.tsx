@@ -1,12 +1,13 @@
 'use client';
 
 import { CONTACT } from '@/content/profile';
+import { PROJECTS_BY_ID } from '@/content/projects';
 import { copyText } from '@/lib/island';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Menu, type MenuEntry } from '@/components/ui/Menu';
 import { useOs } from './OsProvider';
 
-const SOURCE = 'https://github.com/macieserafin/personal-site';
+const SOURCE = PROJECTS_BY_ID['personal-site'].github;
 const EDGE = 8;
 
 type Context = { link: string | null; windowId: number | null; section: string | null };

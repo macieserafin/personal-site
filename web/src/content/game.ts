@@ -1,3 +1,5 @@
+import { PROJECTS_BY_ID } from './projects';
+
 /**
  * Text of the two Sisyphus windows ("how it's built" and "developer tools"). The windows render it,
  * and so does the full-text version of the site for AI readers (`digest.ts`).
@@ -27,8 +29,7 @@ export const SISYPHUS_FEATURES = [
 
 export const SISYPHUS_CHIPS = ['Java 21', 'Swing', '2D tile engine', 'game loop', 'map editor', 'PCM mixer'];
 
-export const SISYPHUS_DEMO =
-  'https://github.com/macieserafin/sisyphus-the-mushroom-game/releases/latest/download/SisyphusTheMushroom-Demo.jar';
+export const SISYPHUS_DEMO = `${PROJECTS_BY_ID['sisyphus-the-mushroom'].github}/releases/latest/download/SisyphusTheMushroom-Demo.jar`;
 
 export const TOOLS_INTRO =
   'A game without an engine also needs its own tools. I built these in Java and Swing next to the game. They load the same code as the game, so what I see in an editor is what the player gets.';
