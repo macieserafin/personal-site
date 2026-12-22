@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLive } from '@/features/live-data/LiveDataProvider';
 import type { Issue } from '@/lib/live/sources';
+import { onFirstView } from '@/lib/onFirstView';
 import styles from './Club.module.css';
 
 const STEP_MS = 1400;
@@ -52,19 +53,14 @@ export function Kanban() {
     const el = ref.current;
     if (!el) return;
     let timer: ReturnType<typeof setInterval> | undefined;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry?.isIntersecting || timer) return;
-        timer = setInterval(() => {
-          setBoard((b) => nextBoard(b, issuesRef.current));
-          setStep((s) => s + 1);
-        }, STEP_MS);
-      },
-      { threshold: 0.3 },
-    );
-    observer.observe(el);
+    const unobserve = onFirstView(el, 0.3, () => {
+      timer = setInterval(() => {
+        setBoard((b) => nextBoard(b, issuesRef.current));
+        setStep((s) => s + 1);
+      }, STEP_MS);
+    });
     return () => {
-      observer.disconnect();
+      unobserve();
       clearInterval(timer);
     };
   }, []);

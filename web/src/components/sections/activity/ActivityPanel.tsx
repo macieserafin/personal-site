@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 import { CONTACT } from '@/content/profile';
 import { MONTHS } from '@/lib/activity';
 import { day, days, end, endDate, plural, startDate, stats } from './data';
-import { createTerrain, type Cell, type Terrain } from './terrain';
+import { createTerrain, type Terrain } from './terrain';
+import type { Cell } from './terrainGeometry';
 import styles from './Activity.module.css';
 
 const SUMMARY = `${plural(stats.total)} · ${stats.activeDays} active days · best ${stats.best.count} on ${day(

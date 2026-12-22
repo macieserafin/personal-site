@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { useBoot } from '@/features/boot/BootProvider';
+import { onFirstView } from '@/lib/onFirstView';
+import { useBoot } from './BootProvider';
 
 const GLYPHS = '!<>-_\\/[]{}=+*^?#01';
 
@@ -50,17 +51,9 @@ export function Scramble({ text, delay }: { text: string; delay?: number }) {
         stop?.();
       };
     }
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry?.isIntersecting) return;
-        observer.disconnect();
-        stop = scramble(el, text);
-      },
-      { threshold: 0.12 },
-    );
-    observer.observe(el);
+    const unobserve = onFirstView(el, 0.12, () => (stop = scramble(el, text)));
     return () => {
-      observer.disconnect();
+      unobserve();
       stop?.();
     };
   }, [ready, text, delay]);

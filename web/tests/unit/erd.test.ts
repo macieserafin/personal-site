@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { SERWIO_MMD } from '@/content/serwio-erd';
-import { buildDiagram } from '@/lib/erd/geometry';
-import { parseERD } from '@/lib/erd/parse';
+import { buildDiagram } from '@/components/sections/serwio/erd/geometry';
+import { parseERD } from '@/components/sections/serwio/erd/parse';
 
 // the schema is read live from the Serwio repository: a change there must never break the page
 describe('a schema read live', () => {

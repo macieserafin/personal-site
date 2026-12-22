@@ -111,7 +111,7 @@ web/
 | 3    | Podział stanu aplikacji i wspólna obsługa okien   | Wysoki    | Duży   | 2         | Ukończony                             |
 | 4    | Nawigacja, terminal i wyszukiwanie                | Średni    | Średni | 1–3       | Ukończony                             |
 | 5    | Wydzielenie obsługi danych live                   | Średni    | Średni | 1–3       | Ukończony                             |
-| 6    | Podział złożonych komponentów i uporządkowanie UI | Średni    | Duży   | 2–5       | Do zrobienia                          |
+| 6    | Podział złożonych komponentów i uporządkowanie UI | Średni    | Duży   | 2–5       | Ukończony                             |
 | 7    | Style, zasoby i dane generowane                   | Niski     | Średni | 6         | Do zrobienia                          |
 | 8    | Końcowy przegląd i dokumentacja architektury      | Średni    | Mały   | 1–7       | Do zrobienia                          |
 
@@ -191,12 +191,12 @@ Punkt wyjścia stanowią [`OsProvider.tsx`](https://github.com/macieserafin/pers
 
 **Cel** – umożliwić pracę nad konkretną odpowiedzialnością bez przeglądania całej implementacji interaktywnego widoku.
 
-- [ ] Podzielić [`ErdWindow.tsx`](https://github.com/macieserafin/personal-site/blob/pre-refactoring/web/src/components/sections/serwio/ErdWindow.tsx) na koordynację widoku, obsługę viewportu i gestów, zaznaczenie, renderowanie diagramu oraz inspektor. Istniejący parser i geometria pozostają podstawą modułu.
-- [ ] Dokończyć podział Docka, Terminala, Menubar i Spotlight według odpowiedzialności ujawnionych w etapie 4.
-- [ ] Przejrzeć `activity/terrain.ts`, oddzielając czystą geometrię od interakcji i cyklu renderowania canvas, jeśli granice te uproszczą kod. Zachować informację licencyjną towarzyszącą istniejącej implementacji.
-- [ ] Uporządkować `components/ui/`. Komponenty takie jak `StatusDot`, `OpenButton` czy `TerminalButton` powinny otrzymywać stan lub akcje przez propsy albo znaleźć się w odpowiadających im modułach.
-- [ ] Przejrzeć `CountUp`, `LiveNumber`, `Scramble` i powiązanie ze stanem bootowania. Współdzielić istniejące mechanizmy tylko w miejscach, w których rzeczywiście mają takie same zasady działania.
-- [ ] Przenosić lokalną logikę i hooki bliżej modułu, który jest ich jedynym konsumentem.
+- [x] Podzielić [`ErdWindow.tsx`](https://github.com/macieserafin/personal-site/blob/pre-refactoring/web/src/components/sections/serwio/ErdWindow.tsx) na koordynację widoku, obsługę viewportu i gestów, zaznaczenie, renderowanie diagramu oraz inspektor. Istniejący parser i geometria pozostają podstawą modułu.
+- [x] Dokończyć podział Docka, Terminala, Menubar i Spotlight według odpowiedzialności ujawnionych w etapie 4.
+- [x] Przejrzeć `activity/terrain.ts`, oddzielając czystą geometrię od interakcji i cyklu renderowania canvas, jeśli granice te uproszczą kod. Zachować informację licencyjną towarzyszącą istniejącej implementacji.
+- [x] Uporządkować `components/ui/`. Komponenty takie jak `StatusDot`, `OpenButton` czy `TerminalButton` powinny otrzymywać stan lub akcje przez propsy albo znaleźć się w odpowiadających im modułach.
+- [x] Przejrzeć `CountUp`, `LiveNumber`, `Scramble` i powiązanie ze stanem bootowania. Współdzielić istniejące mechanizmy tylko w miejscach, w których rzeczywiście mają takie same zasady działania.
+- [x] Przenosić lokalną logikę i hooki bliżej modułu, który jest ich jedynym konsumentem.
 
 **Kryterium ukończenia** – komponenty widoków koordynują składanie interfejsu, a niezależne obliczenia, gesty i mechanizmy stanu mają własne czytelne granice. Podział pozwala wskazać właściwe miejsce zmiany na podstawie jej zakresu. Wielkość pliku pozostaje wskazówką pomocniczą.
 
@@ -281,3 +281,6 @@ Największą wartość przyniosą etapy 1–3. Domykają one zidentyfikowane w a
 - Etap 5: pomiar hourforge.pl ma osobny kontekst, więc co 30 s odświeżają się tylko miejsca, które go pokazują. `useLiveData` usunięto na rzecz `useLive(klucz)` i `usePing()`.
 - Etap 5: generator tekstów (`digest.ts`) przeniesiono z `content/` do `components/seo/`, bo jest kodem, a nie treścią.
 - Do decyzji właściciela: w Spotlight opis pozycji „Last CI run” pulsuje jak oczekująca odpowiedź, choć na nic nie czeka. Tak działała wersja sprzed refaktoryzacji.
+- Etap 6: okno ERD jest w `sections/serwio/erd/` razem z parserem, geometrią i grupami, bo nikt inny ich nie używa. CSS zostaje w jednym module, ponieważ `postcss/px-to-rem.cjs` rozpoznaje reguły diagramu po nazwie klasy `.svg`.
+- Etap 6: wspólny jest tylko mechanizm „uruchom raz, gdy element pierwszy raz się pojawi” (`lib/onFirstView.ts`). `LiveNumber` i `Scramble` mają różne zasady animacji i pozostają osobne. Nieużywany `CountUp` usunięto.
+- Etap 6: `terrain.LICENSE.txt` jest bez zmian, a oba pliki powstałe z `terrain.ts` mają pełną informację o autorze i licencji.

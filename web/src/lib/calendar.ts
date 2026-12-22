@@ -13,23 +13,3 @@ export function semester(date: Date): number {
   const term = academicYear * 2 + (m >= 9 ? 1 : m >= 2 ? 2 : 1);
   return Math.max(1, Math.min(SEMESTERS, term));
 }
-
-/** Year as a number with month precision, for the history timeline (Nov 2026 → 2026.83). */
-export function yearFraction(date: Date): number {
-  return date.getFullYear() + date.getMonth() / 12;
-}
-
-/**
- * The days of a month as calendar weeks, Monday first. `null` fills the days before the 1st and
- * after the last day, so every week has 7 cells.
- */
-export function monthWeeks(year: number, month: number): (number | null)[][] {
-  const offset = (new Date(year, month, 1).getDay() + 6) % 7;
-  const days = new Date(year, month + 1, 0).getDate();
-  const cells: (number | null)[] = [...Array<null>(offset).fill(null)];
-  for (let day = 1; day <= days; day++) cells.push(day);
-  while (cells.length % 7) cells.push(null);
-  const weeks: (number | null)[][] = [];
-  for (let i = 0; i < cells.length; i += 7) weeks.push(cells.slice(i, i + 7));
-  return weeks;
-}

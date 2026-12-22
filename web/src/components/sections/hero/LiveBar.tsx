@@ -6,8 +6,13 @@ import { ActivityChip } from '@/components/sections/activity/ActivityChip';
 import { StatusDot } from '@/features/live-data/StatusDot';
 import { CONTACT } from '@/content/profile';
 import { PROJECTS_BY_ID } from '@/content/projects';
-import { formatAgo, formatTime } from '@/lib/format';
+import { formatAgo } from '@/lib/format';
 import styles from './Hero.module.css';
+
+/** "14:05" in 24-hour format. */
+function formatTime(date: Date): string {
+  return date.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+}
 
 /** Real, live facts: is hourforge.pl up and how fast; last push, public repos and recent activity on GitHub. */
 export function LiveBar() {
