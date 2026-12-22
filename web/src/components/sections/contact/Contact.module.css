@@ -9,6 +9,10 @@
   font-size: clamp(56px, 5.4vw, 104px);
 }
 
+.intro {
+  margin-top: 22px;
+}
+
 .mail {
   display: inline-block;
   margin-top: 34px;

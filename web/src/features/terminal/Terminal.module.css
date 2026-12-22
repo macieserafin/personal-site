@@ -161,6 +161,11 @@
   gap: 0 14px;
 }
 
+/* each row is wrapped for its key only: the cells belong to the grid above */
+.keyValue > span {
+  display: contents;
+}
+
 @media (max-width: 1000px) {
   .helpRow {
     grid-template-columns: 150px 1fr;

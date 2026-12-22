@@ -1,0 +1,17 @@
+/* Status dot (live data) */
+.dotst {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #555;
+  flex: none;
+}
+
+.dotst.up {
+  background: var(--ok);
+  box-shadow: 0 0 8px rgba(48, 209, 88, 0.7);
+}
+
+.dotst.down {
+  background: var(--red);
+}

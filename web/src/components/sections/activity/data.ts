@@ -1,4 +1,4 @@
-import activity from '@/content/activity.json';
+import activity from '@snapshot/activity.json';
 import { dayAt } from '@/lib/activity';
 
 /** Contributions per Monday-to-Sunday week, oldest first. */

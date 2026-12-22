@@ -2,7 +2,7 @@
  * The saved live values: written by `scripts/snapshot.ts`, shown until newer ones are fetched. The only place
  * that reads the file as a module.
  */
-import snapshot from '@/content/live-snapshot.json';
+import snapshot from '@snapshot/live.json';
 import type { LiveValues, SourceKey } from './sources';
 
 export type Snapshot = {

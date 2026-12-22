@@ -1,6 +1,6 @@
 /**
  * The GitHub contribution calendar. GitHub only gives it to signed-in requests, so it is read at build time
- * (`scripts/snapshot.ts`) and saved to `content/activity.json`.
+ * (`scripts/snapshot.ts`) and saved as `activity.json`.
  */
 export type Activity = {
   /** day of the last value, YYYY-MM-DD */

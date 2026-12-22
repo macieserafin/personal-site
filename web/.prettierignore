@@ -4,5 +4,5 @@ node_modules
 package-lock.json
 public
 next-env.d.ts
-src/content/live-snapshot.json
-src/content/activity.json
+.snapshot
+src/content/snapshot

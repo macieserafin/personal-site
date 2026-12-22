@@ -136,7 +136,7 @@ export function Finder() {
             <span>Name</span>
             <span>Kind</span>
             <span>Stack</span>
-            <span style={{ textAlign: 'right' }}>Status</span>
+            <span className={styles.statusHeading}>Status</span>
           </div>
           {main.map((p) => row(p, MAIN_PROJECTS.indexOf(p)))}
           {learning.length > 0 && (
@@ -154,9 +154,7 @@ export function Finder() {
               </span>
               <span className={styles.kind}>folder</span>
               <span className={styles.stack}>{LEARNING_PROJECTS.length} smaller projects I learned on</span>
-              <span className={styles.status} style={{ color: 'var(--faint)' }}>
-                {learning.length} items
-              </span>
+              <span className={styles.status}>{learning.length} items</span>
             </button>
           )}
           {folderOpen && learning.map((p, i) => row(p, i, true))}

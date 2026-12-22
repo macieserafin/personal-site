@@ -1,0 +1,10 @@
+.section {
+  padding-top: min(90px, 7vh);
+  padding-bottom: min(60px, 4.5vh);
+}
+
+/* smaller than other headlines: one line on wide screens, so the diagram gets the height */
+.title {
+  max-width: none;
+  font-size: clamp(32px, 1.9vw, 36px);
+}

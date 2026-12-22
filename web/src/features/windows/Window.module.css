@@ -287,6 +287,11 @@
   display: block;
 }
 
+/* the scan has no background of its own */
+.certificate {
+  background: #fff;
+}
+
 .body .flush {
   margin-top: 0;
 }

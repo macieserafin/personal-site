@@ -35,9 +35,7 @@ export function Club() {
         <img className="rv" src="/logo.png" alt="" />
         <div>
           <h2 className="rv">PJATK{'{AI}'}</h2>
-          <p className="p rv" style={{ marginTop: '0.625rem' }}>
-            {CLUB_TEXT}
-          </p>
+          <p className={`p ${styles.intro} rv`}>{CLUB_TEXT}</p>
         </div>
         <div className="row rv">
           <a className="btn" href={CLUB_LINKS.instagram} target="_blank" rel="noopener">
@@ -66,7 +64,7 @@ export function Club() {
         ))}
       </div>
 
-      <div className={`${styles.sll} rv`} style={{ marginTop: '2.75rem' }} id="sll">
+      <div className={`${styles.sll} rv`} id="sll">
         <div className={styles.top}>
           <div>
             <div className={styles.kicker}>

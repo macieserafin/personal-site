@@ -30,6 +30,10 @@
   font-size: 18px;
 }
 
+.intro {
+  margin-top: 26px;
+}
+
 .text + .text {
   margin-top: 14px;
 }

@@ -14,8 +14,10 @@ import { Spotlight } from '@/features/spotlight/Spotlight';
 import { Terminal } from '@/features/terminal/Terminal';
 import { StarGradient } from '@/components/ui/StarIcon';
 import { PROFILE, SITE_URL } from '@/content/profile';
-import './fonts.css';
-import './globals.css';
+import '@/styles/fonts.css';
+import '@/styles/tokens.css';
+import '@/styles/base.css';
+import '@/styles/shared.css';
 
 const DESCRIPTION =
   'Maciej Serafin, software developer from Gdańsk. Java & Spring backend, plus React, Docker and CI/CD.';

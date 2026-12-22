@@ -1,6 +1,6 @@
 /**
  * Turns every px in the stylesheets into rem (16px = 1rem). The pages are designed in px for a 1920×1080
- * screen; the root font size (globals.css) then grows on bigger screens, so they show the same picture, larger.
+ * screen; the root font size (styles/base.css) then grows on bigger screens, so they show the same picture, larger.
  * Hairlines of 1px and less stay in px. Media queries are not declarations, so they are left alone.
  *
  * Rules for what is drawn inside the ERD (`.svg …`) keep their px: there a px is one unit of the diagram, whose

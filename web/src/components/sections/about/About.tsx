@@ -18,7 +18,7 @@ export function About() {
         </OpenButton>
         <div>
           <h2 className="rv">About</h2>
-          <p className={`p ${styles.text} rv`} style={{ marginTop: '1.625rem' }}>
+          <p className={`p ${styles.text} ${styles.intro} rv`}>
             <LiveText text={ABOUT_TEXT[0]} />
           </p>
           <p className={`p ${styles.text} rv`}>{ABOUT_TEXT[1]}</p>

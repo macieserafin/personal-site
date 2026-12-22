@@ -1,0 +1,109 @@
+/* Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* keep mobile browsers from inflating text sizes on their own */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/*
+ * Desktop size. One design, shown a notch smaller than drawn (about 0.9 at 1920×1080) and growing with the screen
+ * (about 1.2 at 2560×1440), limited by the height so very wide screens do not oversize; never below 0.875.
+ * px become rem at build time, so this one rule sizes everything. In vw/vh and %, never px, so the conversion
+ * leaves it alone. Phones and tablets keep the normal size.
+ */
+@media (min-width: 1001px) {
+  html {
+    font-size: max(87.5%, min(0.75vw, 1.5vh));
+  }
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: #fff;
+  color: #000;
+}
+
+a {
+  color: inherit;
+}
+
+/* Buttons are styled by their components; drop the native look (mobile adds its own sizing). */
+button {
+  appearance: none;
+}
+
+main {
+  position: relative;
+  z-index: 2;
+}
+
+[id] {
+  scroll-margin-top: 46px;
+}
+
+/* Page sections and type */
+section {
+  padding: 150px 7vw;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+h2 {
+  font-size: clamp(36px, 2.5vw, 48px);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  max-width: 980px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* A full-screen in-page window (Finder, ERD) lives inside <main>; lift main above the dock while it is open. */
+body:has([data-section-full]) main {
+  z-index: 171;
+}
+
+body:has([data-section-full]) {
+  overflow: hidden;
+}
+
+@media (max-width: 1000px) {
+  section {
+    padding: var(--section-space) var(--inset-right) var(--section-space) var(--inset-left);
+  }
+  [id] {
+    scroll-margin-top: calc(var(--bar-height) + 10px);
+  }
+  body:has([data-os-layer]) {
+    overflow: hidden;
+  }
+  html {
+    scroll-padding-bottom: var(--dock-clearance);
+  }
+}
+
+/* a section should fit one screen on desktops: spacing gives way on shorter screens */
+@media (min-width: 1001px) {
+  section {
+    padding-block: clamp(72px, 11vh, 150px);
+  }
+}

@@ -14,6 +14,10 @@
   padding: 6px;
 }
 
+.intro {
+  margin-top: 10px;
+}
+
 /* Event photos */
 .strip {
   display: flex;
@@ -63,7 +67,7 @@
 
 /* SLLAPP showcase */
 .sll {
-  margin-top: 56px;
+  margin-top: 44px;
   border: 1px solid var(--line2);
   border-radius: 20px;
   overflow: hidden;

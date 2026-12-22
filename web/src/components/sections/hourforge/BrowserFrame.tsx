@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { PROJECTS_BY_ID } from '@/content/projects';
+import { isCompact } from '@/hooks/useCompactLayout';
 import styles from './HourForge.module.css';
 
 const hourforge = PROJECTS_BY_ID.hourforge;
@@ -46,7 +47,7 @@ export function BrowserFrame() {
     const frame = ref.current;
     if (!frame) return;
     const tilt = () => {
-      if (innerWidth < 1000) return;
+      if (isCompact()) return;
       const r = frame.getBoundingClientRect();
       const p = Math.min(
         1,
