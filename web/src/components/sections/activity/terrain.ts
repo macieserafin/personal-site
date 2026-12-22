@@ -5,15 +5,25 @@
  * Adapted from "Activity Terrain" by @dorianbaffier, Kokonut UI (https://kokonutui.com), MIT License,
  * Copyright (c) 2025 kokonutUI - see terrain.LICENSE.txt.
  */
-import { dayAt } from '@/lib/activity';
 import { uiScale } from '@/lib/ui-scale';
+import {
+  backToFront,
+  buildColumns,
+  clamp,
+  DAYS,
+  DEG,
+  fitPose,
+  inside,
+  PITCH_TERRAIN,
+  project,
+  visibleFaces,
+  waveHeight,
+  type Cell,
+  type Column,
+  type Point,
+  type Pose,
+} from './terrainGeometry';
 
-const DAYS = 7;
-const GAP = 0.18;
-/** tallest column, in cells */
-const MAX_HEIGHT = 3.2;
-const DEG = Math.PI / 180;
-const PITCH_TERRAIN = 56 * DEG;
 const YAW_TERRAIN = 18 * DEG;
 const YAW_LIMIT = 38 * DEG;
 const PITCH_LIMIT = 66 * DEG;
@@ -28,45 +38,17 @@ const PITCH_STIFFNESS = 140;
 const EDGE_STIFFNESS = 180;
 const BUMP_STIFFNESS = 400;
 const BUMP = 0.45;
-/** columns rise in a wave from where you grabbed; the far end lags by this share of the rise */
-const WAVE = 0.7;
 const PADDING = 10;
 const REST = 0.0005;
 const ROW_LABELS = ['Mon', '', 'Wed', '', 'Fri', '', ''];
 
-export type Cell = { index: number; col: number; row: number; count: number; level: number; date: Date };
-type Column = Cell & { height: number };
-type Pose = { yaw: number; pitch: number; scale: number; cx: number; cy: number; lift: number };
-type Point = [number, number];
 type Rgb = [number, number, number];
-
-const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
-const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 
 /** resistance past an edge: the further out, the less it moves */
 function rubber(value: number, min: number, max: number) {
   if (value < min) return min - 0.18 * (1 - Math.exp((value - min) / 0.18));
   if (value > max) return max + 0.18 * (1 - Math.exp((max - value) / 0.18));
   return value;
-}
-
-function buildColumns(days: number[], end: string): Column[] {
-  // rows run Monday to Sunday
-  const offset = (dayAt(0, days.length, end).getUTCDay() + 6) % 7;
-  const max = Math.max(1, ...days);
-  return days.map((count, index) => {
-    const slot = index + offset;
-    const norm = count / max;
-    return {
-      index,
-      col: Math.floor(slot / DAYS),
-      row: slot % DAYS,
-      count,
-      level: count === 0 ? 0 : Math.ceil(norm * 4),
-      height: 0.06 + norm ** 0.85 * MAX_HEIGHT,
-      date: dayAt(index, days.length, end),
-    };
-  });
 }
 
 function hexToRgb(value: string): Rgb {
@@ -76,46 +58,6 @@ function hexToRgb(value: string): Rgb {
 
 const shade = ([r, g, b]: Rgb, amount: number) =>
   `rgb(${Math.round(r * (1 - amount))},${Math.round(g * (1 - amount))},${Math.round(b * (1 - amount))})`;
-
-function project(pose: Pose, x: number, y: number, z: number): Point {
-  const cos = Math.cos(pose.yaw);
-  const sin = Math.sin(pose.yaw);
-  const xr = x * cos - z * sin;
-  const zr = x * sin + z * cos;
-  return [
-    pose.cx + xr * pose.scale,
-    pose.cy + (zr * Math.cos(pose.pitch) - y * Math.sin(pose.pitch)) * pose.scale,
-  ];
-}
-
-/** the faces of one column that point at the camera, top last */
-function visibleFaces(pose: Pose, x0: number, z0: number, h: number) {
-  const x1 = x0 + 1 - GAP;
-  const z1 = z0 + 1 - GAP;
-  const p = (x: number, y: number, z: number) => project(pose, x, y, z);
-  const faces: { points: Point[]; tone: number }[] = [];
-  const sin = Math.sin(pose.yaw);
-  if (h > 0.02 && pose.pitch > 0.01) {
-    const z = Math.cos(pose.yaw) > 0 ? z1 : z0;
-    faces.push({ points: [p(x0, 0, z), p(x1, 0, z), p(x1, h, z), p(x0, h, z)], tone: 0.22 });
-    if (Math.abs(sin) > 0.001) {
-      const x = sin > 0 ? x1 : x0;
-      faces.push({ points: [p(x, 0, z0), p(x, 0, z1), p(x, h, z1), p(x, h, z0)], tone: 0.38 });
-    }
-  }
-  faces.push({ points: [p(x0, h, z0), p(x1, h, z0), p(x1, h, z1), p(x0, h, z1)], tone: 0 });
-  return faces;
-}
-
-function inside(points: Point[], x: number, y: number) {
-  let hit = false;
-  for (let i = 0, j = points.length - 1; i < points.length; j = i++) {
-    const [xi, yi] = points[i]!;
-    const [xj, yj] = points[j]!;
-    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) hit = !hit;
-  }
-  return hit;
-}
 
 export type Terrain = {
   setFlat: (flat: boolean) => void;
@@ -165,48 +107,13 @@ export function createTerrain(
   let visible = false;
   let started = false;
 
-  /** the rise travels as a wave out from the origin */
-  const columnHeight = (c: Column, lift: number) => {
-    const d = Math.hypot(c.col - origin.col, c.row - origin.row) / Math.hypot(weeks, DAYS);
-    return c.height * easeOut(clamp(lift * (1 + WAVE) - d * WAVE, 0, 1)) + bumps[c.index]!;
-  };
-
   /** fits the whole board, at its current turn and tilt, into the canvas */
-  const currentPose = (): Pose => {
-    const lift = clamp(pitch / PITCH_TERRAIN, 0, 1.2);
-    const probe: Pose = { yaw, pitch, scale: 1, cx: 0, cy: 0, lift };
-    const xs: number[] = [];
-    const ys: number[] = [];
-    for (const x of [0, weeks]) {
-      for (const z of [0, DAYS]) {
-        for (const y of [0, MAX_HEIGHT * Math.min(lift, 1)]) {
-          const [px, py] = project(probe, x - weeks / 2, y, z - DAYS / 2);
-          xs.push(px);
-          ys.push(py);
-        }
-      }
-    }
-    const [minX, maxX, minY, maxY] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
-    const padding = PADDING * uiScale();
-    const scale = Math.min((width - padding * 2) / (maxX - minX), (height - padding * 2) / (maxY - minY));
-    return {
-      ...probe,
-      scale,
-      cx: width / 2 - ((minX + maxX) / 2) * scale,
-      cy: height / 2 - ((minY + maxY) / 2) * scale + 6,
-    };
-  };
+  const currentPose = () => fitPose({ weeks, yaw, pitch, width, height, padding: PADDING * uiScale() });
 
-  /** back to front */
-  const ordered = (p: Pose) => {
-    const sin = Math.sin(p.yaw);
-    const cos = Math.cos(p.yaw);
-    const depth = (c: Column) => (c.col + 0.5 - weeks / 2) * sin + (c.row + 0.5 - DAYS / 2) * cos;
-    return [...columns].sort((a, b) => depth(a) - depth(b));
+  const facesOf = (p: Pose, c: Column) => {
+    const h = waveHeight(c, weeks, origin, p.lift) + bumps[c.index]!;
+    return visibleFaces(p, c.col - weeks / 2, c.row - DAYS / 2, h);
   };
-
-  const facesOf = (p: Pose, c: Column) =>
-    visibleFaces(p, c.col - weeks / 2, c.row - DAYS / 2, columnHeight(c, p.lift));
 
   const drawLabels = (ctx: CanvasRenderingContext2D, p: Pose) => {
     // labels lie on the ground, so they fade out as the terrain rises
@@ -243,7 +150,7 @@ export function createTerrain(
     ctx.clearRect(0, 0, width, height);
     drawLabels(ctx, p);
     ctx.lineJoin = 'round';
-    for (const c of ordered(p)) {
+    for (const c of backToFront(columns, weeks, p)) {
       const colour = c.index === hovered ? accent : levels[c.level]!;
       for (const face of facesOf(p, c)) {
         ctx.beginPath();
@@ -262,7 +169,7 @@ export function createTerrain(
 
   const hitTest = (x: number, y: number): Column | null => {
     const p = currentPose();
-    const list = ordered(p);
+    const list = backToFront(columns, weeks, p);
     for (let i = list.length - 1; i >= 0; i--) {
       if (facesOf(p, list[i]!).some((face) => inside(face.points, x, y))) return list[i]!;
     }
