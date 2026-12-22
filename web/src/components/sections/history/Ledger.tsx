@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
-import { useToday } from '@/components/os/useToday';
+import { useToday } from '@/hooks/useToday';
 import { Chips } from '@/components/ui/Chips';
 import { LiveText } from '@/components/ui/LiveText';
 import { AFTER_NOW, FIRST_YEAR, LEDGER, type LedgerRow } from '@/content/history';

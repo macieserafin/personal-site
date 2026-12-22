@@ -1,6 +1,6 @@
 /** What the dock menu, the desktop menu and Spotlight all do. */
 import { CONTACT } from '@/content/profile';
-import { copyText } from './island';
+import { copyText } from './messages';
 
 export function openExternal(url: string) {
   window.open(url, '_blank', 'noopener');

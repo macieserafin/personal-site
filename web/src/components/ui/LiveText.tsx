@@ -2,7 +2,7 @@
 
 import { Fragment } from 'react';
 import { useLive } from '@/components/os/LiveDataProvider';
-import { useToday } from '@/components/os/useToday';
+import { useToday } from '@/hooks/useToday';
 import { LiveNumber } from '@/components/ui/LiveNumber';
 import { DATES, FIELDS, TOKEN, type DateField, type LiveField } from '@/lib/live/fields';
 import type { SourceKey } from '@/lib/live/sources';

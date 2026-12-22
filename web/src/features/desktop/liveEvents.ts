@@ -2,7 +2,7 @@
 import { PROJECTS_BY_ID } from '@/content/projects';
 import { formatDuration } from '@/lib/format';
 import type { LiveValues } from '@/lib/live/sources';
-import type { IslandMessage } from './island';
+import type { IslandMessage } from './messages';
 
 type Seen<T> = { value: T | undefined; updatedAt: Date | null };
 export type Watched = {
