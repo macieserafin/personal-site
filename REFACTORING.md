@@ -153,7 +153,7 @@ Głównym punktem wyjścia jest [`content/pages.tsx`](https://github.com/maciese
 Punkt wyjścia stanowią [`OsProvider.tsx`](https://github.com/macieserafin/personal-site/blob/pre-refactoring/web/src/components/os/OsProvider.tsx), [`lib/windows.ts`](https://github.com/macieserafin/personal-site/blob/pre-refactoring/web/src/lib/windows.ts), [`Desktop.tsx`](https://github.com/macieserafin/personal-site/blob/pre-refactoring/web/src/components/os/Desktop.tsx), [`WindowResize.tsx`](https://github.com/macieserafin/personal-site/blob/pre-refactoring/web/src/components/os/WindowResize.tsx) oraz [`useSectionWindow.ts`](https://github.com/macieserafin/personal-site/blob/pre-refactoring/web/src/hooks/useSectionWindow.ts).
 
 - [x] Wydzielić stan okien, opierając się na istniejącym `windowsReducer`, oraz logicznie pogrupowane akcje zarządzania oknami.
-- [ ] Wydzielić stan uruchomienia strony i efekty związane z bootowaniem oraz obserwacją elementów podczas przewijania.
+- [x] Wydzielić stan uruchomienia strony i efekty związane z bootowaniem oraz obserwacją elementów podczas przewijania.
 - [ ] Ograniczyć stan terminala i Spotlight do modułów za nie odpowiedzialnych, zachowując wspólne reguły koordynacji aktywnej warstwy.
 - [ ] Przenieść obsługę globalnych skrótów, focusu, `inert` i viewportu do hooków o jasno określonej odpowiedzialności. Zachować jedną regułę pierwszeństwa aktywnych warstw i obsługi Escape.
 - [ ] Ustabilizować współdzielone akcje stanu i ograniczyć aktualizacje konsumentów do potrzebnych im obszarów.

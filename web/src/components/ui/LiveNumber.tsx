@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { useOs } from '@/components/os/OsProvider';
+import { useBoot } from '@/features/boot/BootProvider';
 
 const FIRST_MS = 1600;
 const CHANGE_MS = 900;
@@ -27,7 +27,7 @@ export function LiveNumber({
   className?: string;
 }) {
   const ref = useRef<HTMLElement>(null);
-  const { ready } = useOs();
+  const { ready } = useBoot();
   const shown = useRef<number | null>(null); // what is on screen now (null = not revealed yet)
   const raf = useRef(0);
   // the value at the moment of the reveal, not the one when the observer was set up

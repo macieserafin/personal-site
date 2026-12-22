@@ -11,13 +11,11 @@ import {
   type ReactNode,
 } from 'react';
 import { useCompactLayout } from '@/hooks/useCompactLayout';
+import { useBoot } from '@/features/boot/BootProvider';
 import { frontWindow } from '@/features/windows/state';
 import { useWindowActions, useWindows } from '@/features/windows/WindowsProvider';
 
 type OsState = {
-  /** true once the boot screen has finished (or was skipped) */
-  ready: boolean;
-  finishBoot: () => void;
   terminalOpen: boolean;
   toggleTerminal: (open?: boolean) => void;
   /** opens the terminal and runs `command` in it (used by the dock menu) */
@@ -37,12 +35,9 @@ export function useOs(): OsState {
   return os;
 }
 
-/**
- * Shared "operating system" state: boot, terminal, Spotlight and global shortcuts.
- * The body class `ready` is kept because the CSS keys the first animations off it.
- */
+/** Shared "operating system" state: terminal, Spotlight and global shortcuts. */
 export function OsProvider({ children }: { children: ReactNode }) {
-  const [ready, setReady] = useState(false);
+  const { ready, finishBoot } = useBoot();
   const [terminalOpen, setTerminalOpen] = useState(false);
   const [pendingCommand, setPendingCommand] = useState<string | null>(null);
   const [spotlightOpen, setSpotlightOpen] = useState(false);
@@ -68,7 +63,6 @@ export function OsProvider({ children }: { children: ReactNode }) {
     };
   }, [compact, inputPanelOpen]);
 
-  const finishBoot = useCallback(() => setReady(true), []);
   const { windows } = useWindows();
   const { closeTop } = useWindowActions();
   const topWindow = frontWindow(windows);
@@ -96,20 +90,9 @@ export function OsProvider({ children }: { children: ReactNode }) {
   const clearPendingCommand = useCallback(() => setPendingCommand(null), []);
 
   useEffect(() => {
-    if (!ready) return;
-    document.body.classList.add('ready');
-    try {
-      sessionStorage.setItem('booted', '1');
-    } catch {
-      // storage can be blocked; the boot screen then simply shows again next time
-    }
-    return observeReveals(compact);
-  }, [ready, compact]);
-
-  useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (!ready) {
-        setReady(true);
+        finishBoot();
         return;
       }
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
@@ -138,12 +121,10 @@ export function OsProvider({ children }: { children: ReactNode }) {
     };
     addEventListener('keydown', onKey);
     return () => removeEventListener('keydown', onKey);
-  }, [ready, spotlightOpen, terminalOpen, topWindow, closeTop]);
+  }, [ready, finishBoot, spotlightOpen, terminalOpen, topWindow, closeTop]);
 
   const value = useMemo<OsState>(
     () => ({
-      ready,
-      finishBoot,
       terminalOpen,
       toggleTerminal,
       runInTerminal,
@@ -152,36 +133,8 @@ export function OsProvider({ children }: { children: ReactNode }) {
       spotlightOpen,
       setSpotlightOpen,
     }),
-    [
-      ready,
-      finishBoot,
-      terminalOpen,
-      toggleTerminal,
-      runInTerminal,
-      pendingCommand,
-      clearPendingCommand,
-      spotlightOpen,
-    ],
+    [terminalOpen, toggleTerminal, runInTerminal, pendingCommand, clearPendingCommand, spotlightOpen],
   );
 
   return <OsContext.Provider value={value}>{children}</OsContext.Provider>;
-}
-
-/** Reveals every `.rv` element as it scrolls into view, staggered in groups of four. */
-function observeReveals(compact: boolean): () => void {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        entry.target.classList.add('in');
-        observer.unobserve(entry.target);
-      }
-    },
-    compact ? { rootMargin: '0px 0px -16px', threshold: 0 } : { threshold: 0.12 },
-  );
-  document.querySelectorAll<HTMLElement>('.rv').forEach((el, i) => {
-    el.style.transitionDelay = `${(i % 4) * 80}ms`;
-    observer.observe(el);
-  });
-  return () => observer.disconnect();
 }

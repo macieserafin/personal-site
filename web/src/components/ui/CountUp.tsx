@@ -1,14 +1,14 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { useOs } from '@/components/os/OsProvider';
+import { useBoot } from '@/features/boot/BootProvider';
 
 const DURATION_MS = 1600;
 
 /** Counts from 0 to `to` (ease-out quart) the first time it scrolls into view; `suffix` appears at the end. */
 export function CountUp({ to, suffix = '' }: { to: number; suffix?: string }) {
   const ref = useRef<HTMLElement>(null);
-  const { ready } = useOs();
+  const { ready } = useBoot();
 
   useEffect(() => {
     const el = ref.current;

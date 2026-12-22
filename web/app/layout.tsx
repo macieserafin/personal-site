@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
-import { BOOT_GATE_SCRIPT, BootScreen } from '@/components/os/BootScreen';
+import { BOOT_GATE_SCRIPT, BootScreen } from '@/features/boot/BootScreen';
 import { Desktop } from '@/features/windows/Desktop';
 import { DesktopMenu } from '@/components/os/DesktopMenu';
 import { Dock } from '@/components/os/Dock';
