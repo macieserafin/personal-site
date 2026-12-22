@@ -108,7 +108,7 @@ web/
 | 0    | Audyt, uproszczenie testów i przygotowanie bazy   | Wysoki    | Mały   | —         | Ukończony (PR 1, `43cc235`)           |
 | 1    | Centralizacja danych                              | Wysoki    | Średni | 0         | Ukończony                             |
 | 2    | Rejestr i widoki okien                            | Wysoki    | Średni | 1         | Ukończony                             |
-| 3    | Podział stanu aplikacji i wspólna obsługa okien   | Wysoki    | Duży   | 2         | Do zrobienia                          |
+| 3    | Podział stanu aplikacji i wspólna obsługa okien   | Wysoki    | Duży   | 2         | Ukończony                             |
 | 4    | Nawigacja, terminal i wyszukiwanie                | Średni    | Średni | 1–3       | Do zrobienia                          |
 | 5    | Wydzielenie obsługi danych live                   | Średni    | Średni | 1–3       | Do zrobienia                          |
 | 6    | Podział złożonych komponentów i uporządkowanie UI | Średni    | Duży   | 2–5       | Do zrobienia                          |
@@ -272,3 +272,5 @@ Największą wartość przyniosą etapy 1–3. Domykają one zidentyfikowane w a
 - Etap 2: `openWindow` rozróżnia okna otwierane samym kluczem od kolekcji, które wymagają argumentu `item`.
 - Etap 2, regresja wykryta i naprawiona: przeniesienie `Window.module.css` zmieniło kolejność arkuszy w buildzie, a kilka deklaracji w CSS Modules miało tę samą wagę co klasy globalne (`.p`, `.tb`, `.btn`, `.rv`), więc o wyniku decydowała kolejność. Usunięto deklaracje, które na opublikowanej stronie i tak przegrywały. Żadna reguła nie zależy już od kolejności arkuszy.
 - Do decyzji właściciela: przycisk „Explore schema” w oknie ERD na desktopie jest niewidoczny (ucięty przez ramkę), ale nadal dostępny z klawiatury. Tak działa opublikowana strona, więc refaktoryzacja tego nie zmienia.
+- Etap 3: `OsProvider` zastąpiły `BootProvider`, `WindowsProvider`, `TerminalProvider` i `SpotlightProvider`, złożone w `features/desktop/DesktopProviders.tsx`. Stan i akcje mają osobne konteksty, więc przyciski otwierające okna lub terminal nie renderują się przy zmianach stanu.
+- Etap 3: kolejność warstw (Spotlight, terminal, okno) jest zapisana w jednym miejscu, `useActiveLayer.ts`, i korzystają z niej skróty, `inert` oraz viewport.
