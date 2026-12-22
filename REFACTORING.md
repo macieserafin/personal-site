@@ -296,6 +296,6 @@ Największą wartość przyniosą etapy 1–3. Domykają one zidentyfikowane w a
 
 - Kierunek zależności: `app` → `sections`, `seo` → `features` → `ui`, `hooks` → `lib` → `content`. Audyt importów (164 pliki) nie wykazał cykli. Jedyny świadomy wyjątek to `features/windows/WindowContent.tsx`, rejestr widoków okien, który importuje je z sekcji.
 - Eksport porównany ze stanem początkowym: teksty, metadane, JSON-LD, linki, sitemap i pliki `llms*.txt` są identyczne. W znacznikach różnią się tylko klasy, które zastąpiły style inline, oraz usunięte nieużywane id i klasy.
-- Zrzuty ekranu i 17 scenariuszy w przeglądarce (desktop i telefon) są zgodne ze stanem początkowym poza różnicami opisanymi w etapie 4.
+- Zrzuty ekranu i 17 scenariuszy w przeglądarce (desktop i telefon) są zgodne ze stanem początkowym poza różnicami opisanymi w etapach 4 i 7 (próg układu przy szerokości dokładnie 1000 px).
 - Nie sprawdzano: Firefoksa, Safari i fizycznych urządzeń.
 - Powrót do stanu sprzed prac: tag `pre-refactoring` lub branch `backup/pre-refactoring`. Pojedynczy etap wycofuje `git revert -m 1 <commit scalający PR>`, zaczynając od najnowszych, bo etapy zależą od siebie.

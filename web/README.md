@@ -31,7 +31,7 @@ src/lib/                  logic shared by several modules: live sources and cach
 src/hooks/                generic hooks: compact layout, today's date
 src/styles/               global CSS: fonts, tokens, base, classes shared by modules
 src/components/ui/        presentational pieces that know nothing about the app's state
-src/components/sections/  one folder per page section, with the windows that belong to it
+src/components/sections/  page sections and the windows that belong to them
 src/components/seo/       JSON-LD, hidden full text, generator of the llms*.txt files
 src/features/             modules used across sections, each with its state and UI:
   boot/                   boot screen, reveal on scroll, text that decodes itself
@@ -52,25 +52,34 @@ says which layer is on top; shortcuts, inert background and the phone keyboard f
 ## How to add
 
 **A project.** An entry in `src/content/projects.ts` and its pictures in `public/shots/`. The Finder, its window,
-the terminal, search, JSON-LD and the text export pick it up.
+the terminal, search and the text export pick it up; JSON-LD lists the projects outside `learning/`.
 
 - Order and star: `ORDER` and `FEATURED` in the same file.
 - A picture that is not 16:10: its ratio in `IMAGE_RATIOS` (`features/windows/metadata.ts`).
 - An address of its own: `src/content/project-pages.ts`, then the section to show in `app/projects/[slug]/page.tsx`.
 
 **A page section.** Its id and label in `src/content/sections.ts`, a folder in `src/components/sections/` and a line in
-`app/page.tsx`. Then choose where it is listed: `features/desktop/menu.ts`, `features/dock/items.tsx`,
-`features/spotlight/useSpotlightItems.ts`. Add its text to `components/seo/digest.ts`.
+`app/page.tsx`. Its root element carries the same id; links and the dock look it up there. Then choose where it is
+listed:
+
+- the menubar and the phone's More panel: `features/desktop/menu.ts`; only the phone panel: `MORE_MENU` in
+  `features/desktop/MobileNav.tsx`
+- the dock: `features/dock/items.tsx`, in page order
+- search: `features/spotlight/useSpotlightItems.ts`
+
+Add its text to `components/seo/digest.ts`.
 
 **A window that is not a project card.** Its key in `features/windows/keys.ts`. TypeScript then asks for a title in
 `metadata.ts` and a view in `WindowContent.tsx`. Open it with `<OpenButton window="...">` or
-`useWindowActions().open(...)`.
+`useWindowActions().open(...)`, and add its text to `components/seo/digest.ts`. The dock shows a letter unless
+`THUMBNAILS` in `features/dock/items.tsx` has a picture.
 
 **A terminal command.** One entry in `features/terminal/commands.ts`: what it runs, its row in `help` and what Tab
 offers. Commands that call GitHub live in `github.ts`.
 
 **A live value.** A source in `src/lib/live/sources.ts` (mind the hourly request budget described there), read with
-`useLive(key)`. To quote it in a text as `{{token}}`, add it to `src/lib/live/fields.ts`. Run `npm run snapshot` so
+`useLive(key)`. To quote it in a text as `{{token}}`, add it to `src/lib/live/fields.ts`;
+it works where the text is drawn with `<LiveText>` (section items yes, project descriptions no). Run `npm run snapshot` so
 the first paint has a value.
 
 ## Snapshot data
@@ -103,7 +112,7 @@ cp .snapshot/*.json src/content/snapshot/
 - The compact layout starts at `max-width: 1000px`. In TypeScript use `isCompact()` or `useCompactLayout()`
   from `src/hooks/useCompactLayout.ts`.
 - Write px in CSS files: the build turns them into rem (`postcss/px-to-rem.cjs`; 1px and less stays px).
-- Inline styles bypass that, so a size there is written in rem.
+- Inline styles bypass that, so a size there is written in rem, unless it must not grow with the page.
 - Canvas drawing and pointer maths multiply design px by `uiScale()` (`src/lib/ui-scale.ts`).
 - `.svg …` rules, drawn inside the ERD, stay px: there a px is one unit of the diagram.
 

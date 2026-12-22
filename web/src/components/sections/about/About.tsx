@@ -1,5 +1,6 @@
 import { LiveText } from '@/features/live-data/LiveText';
 import { OpenButton } from '@/features/windows/OpenButton';
+import { PROFILE } from '@/content/profile';
 import { ABOUT_TEXT, ABOUT_TRAITS } from '@/content/site';
 import styles from './About.module.css';
 
@@ -14,7 +15,7 @@ export function About() {
           label="Enlarge Maciej Serafin's photo"
         >
           {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
-          <img src="/photo.webp" alt="Maciej Serafin" />
+          <img src="/photo.webp" alt={PROFILE.name} />
         </OpenButton>
         <div>
           <h2 className="rv">About</h2>
