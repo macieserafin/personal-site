@@ -37,7 +37,8 @@ cp .snapshot/*.json src/content/snapshot/
 ## Layout
 
 ```
-app/                 layout (providers, desktop chrome), page (sections in order), globals.css (tokens), fonts.css
+app/                 layout (providers, desktop chrome), page (sections in order)
+src/styles/          global CSS: fonts, tokens, base (elements, page layers), classes shared by modules
 src/components/ui/   small presentational pieces: Chips, Menu, RichText, StarIcon, WindowLights
 src/components/sections/  one folder per page section, each with its CSS Module, window views and own logic
 src/components/seo/  search engines and LLMs: JSON-LD, hidden text digest, llms*.txt generator
@@ -54,7 +55,7 @@ Content changes go in `src/content/`; components only render it.
 
 ## Notes
 
-- Fonts are self-hosted (`public/fonts`, `app/fonts.css`): the exact Geist files the prototype used.
+- Fonts are self-hosted (`public/fonts`, `src/styles/fonts.css`): the exact Geist files the prototype used.
 - Browser-only state (boot screen, clock, live data) renders after mount; an inline script in `<head>`
   decides before first paint whether the boot screen shows.
 - Known deviation: the dim secondary text keeps the prototype's low contrast (fails WCAG AA); to be decided
