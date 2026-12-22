@@ -110,7 +110,7 @@ web/
 | 2    | Rejestr i widoki okien                            | Wysoki    | Średni | 1         | Ukończony                             |
 | 3    | Podział stanu aplikacji i wspólna obsługa okien   | Wysoki    | Duży   | 2         | Ukończony                             |
 | 4    | Nawigacja, terminal i wyszukiwanie                | Średni    | Średni | 1–3       | Ukończony                             |
-| 5    | Wydzielenie obsługi danych live                   | Średni    | Średni | 1–3       | Do zrobienia                          |
+| 5    | Wydzielenie obsługi danych live                   | Średni    | Średni | 1–3       | Ukończony                             |
 | 6    | Podział złożonych komponentów i uporządkowanie UI | Średni    | Duży   | 2–5       | Do zrobienia                          |
 | 7    | Style, zasoby i dane generowane                   | Niski     | Średni | 6         | Do zrobienia                          |
 | 8    | Końcowy przegląd i dokumentacja architektury      | Średni    | Mały   | 1–7       | Do zrobienia                          |
@@ -277,3 +277,7 @@ Największą wartość przyniosą etapy 1–3. Domykają one zidentyfikowane w a
 - Etap 4: komendy terminala mają jeden rejestr (`features/terminal/commands.ts`), z którego powstają pomoc i autouzupełnianie. Dwie zamierzone różnice: `constructor` i podobne nazwy dają „command not found” zamiast błędu JavaScript, a Tab przy pustym polu wypisuje `skills` przed `cat readme`.
 - Zauważone, bez zmian (tak działa wersja sprzed refaktoryzacji): `ls constructor` wypisuje „total 0” zamiast błędu, a okno otwarte mniej niż sekundę przed kolejnym może nie podskoczyć w docku przy następnym przywróceniu.
 - Etap 4: pierwsze powitanie terminala i przywracanie fokusu to dziś dwa osobne efekty, więc zmiana okna w trakcie samoczynnego wpisywania `help` już go nie przerywa.
+- Etap 5: `lib/live/{sources,store,fields,snapshot}.ts` zostają w `lib/`, bo korzystają z nich także skrypt snapshotu i eksport tekstowy. Część przeglądarkowa (odświeżanie, konteksty, liczby i teksty live) jest w `features/live-data/`.
+- Etap 5: pomiar hourforge.pl ma osobny kontekst, więc co 30 s odświeżają się tylko miejsca, które go pokazują. `useLiveData` usunięto na rzecz `useLive(klucz)` i `usePing()`.
+- Etap 5: generator tekstów (`digest.ts`) przeniesiono z `content/` do `components/seo/`, bo jest kodem, a nie treścią.
+- Do decyzji właściciela: w Spotlight opis pozycji „Last CI run” pulsuje jak oczekująca odpowiedź, choć na nic nie czeka. Tak działała wersja sprzed refaktoryzacji.
