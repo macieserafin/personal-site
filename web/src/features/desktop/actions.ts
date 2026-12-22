@@ -1,4 +1,4 @@
-/** What the dock menu, the desktop menu and Spotlight all do. */
+/** What the dock menu, the desktop menu and Spotlight share. */
 import { CONTACT } from '@/content/profile';
 import { copyText } from './messages';
 

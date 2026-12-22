@@ -65,10 +65,10 @@ export function Hero() {
           </p>
           <LiveBar />
           <div className={`row ${styles.actions} rv`}>
-            <a className="btn w" href="#work">
+            <a className="btn w" href={sectionHref('work')}>
               View work
             </a>
-            <a className="btn" href="#contact">
+            <a className="btn" href={sectionHref('contact')}>
               Contact
             </a>
             <TerminalButton className="btn">

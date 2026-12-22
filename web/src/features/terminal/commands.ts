@@ -14,8 +14,8 @@ import { windowKeyFor, type PlainWindow } from '@/features/windows/keys';
 import { line, p, type Block, type Part, type Tone } from './blocks';
 import { gitLog, hourforgeStats } from './github';
 
-export type Effect = { type: 'open'; key: PlainWindow } | { type: 'close' };
-export type CommandResult =
+type Effect = { type: 'open'; key: PlainWindow } | { type: 'close' };
+type CommandResult =
   | { kind: 'output'; blocks: Block[]; effect?: Effect }
   | { kind: 'async'; pending: Block; run: () => Promise<Block[]> }
   | { kind: 'clear' }
@@ -24,7 +24,7 @@ export type CommandResult =
 /** The groups of `help`, in the order it lists them. */
 export const HELP_GROUPS = ['explore', 'live data', 'get in touch', 'system'] as const;
 
-export type Command = {
+type Command = {
   name: string;
   run: (arg: string) => CommandResult;
   help?: {
