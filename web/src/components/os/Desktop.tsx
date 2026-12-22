@@ -8,8 +8,9 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from 'react';
 import { WindowLights } from '@/components/ui/WindowLights';
-import { resolveWindow } from '@/features/windows/registry';
+import { windowMeta } from '@/features/windows/metadata';
 import styles from '@/features/windows/Window.module.css';
+import { WindowContent } from '@/features/windows/WindowContent';
 import { frontWindow, type DesktopWindow as WindowState } from '@/lib/windows';
 import { uiScale } from '@/lib/ui-scale';
 import { useCompactLayout } from '@/hooks/useCompactLayout';
@@ -50,8 +51,8 @@ function DesktopWindow({ window: w, isTop, phone }: { window: WindowState; isTop
     resizeWindow,
   } = useOs();
   const ref = useRef<HTMLDivElement>(null);
-  const page = resolveWindow(w.key, w.item);
-  const imageRatio = page?.imageRatio;
+  const meta = windowMeta(w.key, w.item);
+  const imageRatio = meta?.imageRatio;
   const full = w.full && !imageRatio;
   const [imageMoved, setImageMoved] = useState(false);
   // after a restore from the dock the window flies back up instead of growing out of a button
@@ -93,7 +94,7 @@ function DesktopWindow({ window: w, isTop, phone }: { window: WindowState; isTop
     drag.current = null;
   };
 
-  if (!page) return null;
+  if (!meta) return null;
 
   // vectors for the grow-in (from the opening element) and minimise (into the dock) animations
   const s = uiScale();
@@ -117,7 +118,7 @@ function DesktopWindow({ window: w, isTop, phone }: { window: WindowState; isTop
       data-top={isTop || undefined}
       data-full={full}
       data-image={!!imageRatio || undefined}
-      data-image-controls={page.imageControls || undefined}
+      data-image-controls={meta.imageControls || undefined}
       data-resized={w.width !== undefined || undefined}
       data-state={state}
       role="dialog"
@@ -173,11 +174,11 @@ function DesktopWindow({ window: w, isTop, phone }: { window: WindowState; isTop
           />
         )}
         <span id={`window-title-${w.id}`} data-testid="window-title">
-          {page.title}
+          {meta.title}
         </span>
       </div>
       <div className={styles.body} data-testid="window-body">
-        {page.body}
+        <WindowContent windowKey={w.key} item={w.item} />
       </div>
       {!full && (!phone || imageRatio) && !w.minimised && !w.closing && (
         <WindowResize windowRef={ref} onResize={(rect) => resizeWindow(w.id, rect)} imageRatio={imageRatio} />

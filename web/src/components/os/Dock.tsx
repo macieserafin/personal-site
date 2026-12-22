@@ -13,7 +13,7 @@ import {
 import { goToSection } from '@/lib/goToSection';
 import { copyText } from '@/lib/island';
 import { CERTIFICATE } from '@/content/certificate';
-import { resolveWindow } from '@/features/windows/registry';
+import { windowMeta } from '@/features/windows/metadata';
 import { CONTACT } from '@/content/profile';
 import { PROJECTS_BY_ID } from '@/content/projects';
 import { SISYPHUS_DEMO } from '@/content/game';
@@ -378,8 +378,8 @@ export function Dock() {
     ...windows
       .filter((w) => !w.closing)
       .map((w) => {
-        const page = resolveWindow(w.key, w.item);
-        const title = page?.title ?? w.key;
+        const meta = windowMeta(w.key, w.item);
+        const title = meta?.title ?? w.key;
         const onClick = () => {
           if (w.minimised) os.restoreWindow(w.id);
           else if (w.id === top?.id) os.minimiseWindow(w.id);
@@ -389,7 +389,7 @@ export function Dock() {
           w.minimised || w.id !== top?.id
             ? { label: 'Show', run: () => (w.minimised ? os.restoreWindow(w.id) : os.focusWindow(w.id)) }
             : { label: 'Hide', run: () => os.minimiseWindow(w.id) },
-          ...(page?.imageRatio
+          ...(meta?.imageRatio
             ? []
             : [{ label: w.full ? 'Exit full screen' : 'Full screen', run: () => os.toggleFullWindow(w.id) }]),
           { label: 'Close', run: () => os.closeWindow(w.id) },

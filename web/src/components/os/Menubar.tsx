@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { StatusDot } from '@/components/ui/StatusDot';
 import { useCompactLayout } from '@/hooks/useCompactLayout';
-import { resolveWindow } from '@/features/windows/registry';
+import { windowMeta } from '@/features/windows/metadata';
 import { PROJECTS_BY_ID } from '@/content/projects';
 import { monthWeeks } from '@/lib/calendar';
 import { useOs } from './OsProvider';
@@ -135,7 +135,7 @@ function MobileNav() {
           .filter((w) => w.minimised && !w.closing)
           .map((w) => (
             <button type="button" key={w.id} onClick={() => restoreWindow(w.id)}>
-              Restore {resolveWindow(w.key, w.item)?.title ?? w.key}
+              Restore {windowMeta(w.key, w.item)?.title ?? w.key}
             </button>
           ))}
       </div>
