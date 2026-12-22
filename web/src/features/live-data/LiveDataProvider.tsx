@@ -1,77 +1,43 @@
 'use client';
 
-import { createContext, useContext, useMemo, useRef, useState, type ReactNode } from 'react';
-import { pingHourForge } from '@/lib/live-data';
+import { createContext, useContext, useState, type ReactNode } from 'react';
 import type { SourceKey } from '@/lib/live/sources';
 import { fromSnapshot, withCache, type Entries, type Entry } from './entries';
+import { PingProvider, usePing } from './PingProvider';
 import { createRefresher } from './refresher';
 import { useWhileVisible } from './useWhileVisible';
 
-const PING_EVERY_MS = 30_000;
-/** pings kept for the "this visit" sparkline */
-const PING_HISTORY = 24;
-
-type Ping = {
-  /** null = not checked yet */
-  up: boolean | null;
-  ms: number | null;
-  history: (number | null)[];
-  checkedAt: Date | null;
-};
-
-type LiveState = { entries: Entries; ping: Ping };
-
-const LiveContext = createContext<LiveState>({
-  entries: fromSnapshot(),
-  ping: { up: null, ms: null, history: [], checkedAt: null },
-});
+const LiveContext = createContext<Entries>(fromSnapshot());
 
 /**
  * Keeps every live number fresh. Starts from the build-time snapshot (so the first paint is real), then each
  * source refreshes on its own interval. Polling pauses while the tab is hidden and catches up when it returns;
  * a failed refresh keeps the last value and marks it stale.
+ *
+ * hourforge.pl is pinged by the nested PingProvider, so a ping does not re-render the readers of the sources.
  */
 export function LiveDataProvider({ children }: { children: ReactNode }) {
   const [entries, setEntries] = useState<Entries>(fromSnapshot);
-  const [ping, setPing] = useState<Ping>({ up: null, ms: null, history: [], checkedAt: null });
   // one per provider, not per effect run: what was already asked is remembered through a StrictMode remount
   const [refresher] = useState(() => createRefresher((cache) => setEntries((all) => withCache(all, cache))));
-  const lastPing = useRef(0);
+  useWhileVisible(refresher.refreshDue);
 
-  const refreshPing = async (signal: AbortSignal) => {
-    lastPing.current = Date.now();
-    const ms = await pingHourForge();
-    if (signal.aborted) return;
-    setPing((p) => ({
-      up: ms !== null,
-      ms,
-      history: [...p.history, ms].slice(-PING_HISTORY),
-      checkedAt: new Date(),
-    }));
-  };
-
-  useWhileVisible((returned, signal) => {
-    refresher.refreshDue();
-    if (returned || Date.now() - lastPing.current >= PING_EVERY_MS) void refreshPing(signal);
-  });
-
-  const value = useMemo(() => ({ entries, ping }), [entries, ping]);
-  return <LiveContext.Provider value={value}>{children}</LiveContext.Provider>;
+  return (
+    <LiveContext.Provider value={entries}>
+      <PingProvider>{children}</PingProvider>
+    </LiveContext.Provider>
+  );
 }
 
 /** One live source: its value (from the snapshot until the first refresh), when it was fetched, and if it is stale. */
 export function useLive<K extends SourceKey>(key: K): Entry<K> {
-  return useContext(LiveContext).entries[key];
-}
-
-/** hourforge.pl reachability: now, plus the pings measured during this visit. */
-export function usePing(): Ping {
-  return useContext(LiveContext).ping;
+  return useContext(LiveContext)[key];
 }
 
 /** Compatibility view used by the menubar, hero live bar and dock badge. */
 export function useLiveData() {
-  const { entries, ping } = useContext(LiveContext);
+  const entries = useContext(LiveContext);
+  const ping = usePing();
   return {
     up: ping.up,
     ms: ping.ms,
