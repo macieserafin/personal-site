@@ -72,7 +72,7 @@ const source = <T>(s: Source<T>) => s;
 
 /*
  * How often each source is asked. A visitor has no token, so GitHub allows 60 core requests an hour and 10
- * searches a minute, and an unchanged answer (304) counts too. The core intervals below add up to 28 an hour,
+ * searches a minute, and an unchanged answer (304) counts too. The core intervals below add up to 32 an hour,
  * which leaves room for the terminal commands. Raw files and GitHub Pages have no such limit.
  */
 export const SOURCES = {
@@ -80,6 +80,16 @@ export const SOURCES = {
     url: `${GITHUB}/users/${ME}`,
     everyMs: 15 * MINUTE,
     select: (raw) => ({ publicRepos: count(obj(raw).public_repos, 'public_repos') }),
+  }),
+  /** the latest push to any of the account's own public repositories */
+  'gh.lastPush': source({
+    url: `${GITHUB}/users/${ME}/repos?sort=pushed&per_page=1`,
+    everyMs: 15 * MINUTE,
+    select: (raw) => {
+      const repos = list(raw, 'repos');
+      if (!repos.length) throw unexpected('no repositories');
+      return { pushedAt: filled(obj(repos[0]).pushed_at, 'pushed_at') };
+    },
   }),
   'hf.repo': source({
     url: `${GITHUB}/repos/${HOURFORGE}`,
@@ -169,7 +179,7 @@ export const SOURCES = {
     select: commitShare,
   }),
   'serwio.erd': source({
-    url: `https://raw.githubusercontent.com/${SERWIO}/main/docs/erd/serwio_erd_mvp_mermaidcode.txt`,
+    url: `https://raw.githubusercontent.com/${SERWIO}/main/docs/erd/serwio_erd_current.mmd`,
     everyMs: 5 * MINUTE,
     text: true,
     select: (raw) => {

@@ -18,7 +18,7 @@ function formatTime(date: Date): string {
 export function LiveBar() {
   // every ping re-renders the bar, which also refreshes "last push N min ago"
   const { up, ms, checkedAt } = usePing();
-  const pushedAt = useLive('hf.repo').value?.pushedAt || null;
+  const pushedAt = useLive('gh.lastPush').value?.pushedAt || null;
   const repos = useLive('gh.user').value?.publicRepos ?? null;
   const loaded = checkedAt !== null;
   const value = (text: string) => (loaded ? text : '');

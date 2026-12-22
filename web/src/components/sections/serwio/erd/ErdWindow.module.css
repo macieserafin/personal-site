@@ -400,12 +400,13 @@
 
 .col {
   display: grid;
-  grid-template-columns: 34px 1fr auto;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
   gap: 6px;
   font: 400 12px var(--mono);
   padding: 4px 0;
   border-bottom: 1px solid var(--line);
   color: #cfcfcf;
+  overflow-wrap: anywhere;
 }
 
 .col em {

@@ -1,11 +1,13 @@
 /**
  * Serwio database schema, copied verbatim from
- * https://github.com/serwio-team/serwio/blob/main/docs/erd/serwio_erd_mvp_mermaidcode.txt
+ * https://github.com/serwio-team/serwio/blob/main/docs/erd/serwio_erd_current.mmd
  */
 export const SERWIO_MMD = `erDiagram
+    %% PostgreSQL schema from current JPA mappings.
+    %% NULL marks nullable columns. Other columns are required.
     USER_ACCOUNT {
         uuid id PK
-        varchar email UK
+        varchar email UK "Unique index on lower(trim(email))"
         varchar password_hash
         varchar role
         varchar status
@@ -45,7 +47,7 @@ export const SERWIO_MMD = `erDiagram
         uuid branch_id FK
         uuid changed_by_user_id FK
         timestamptz valid_from
-        timestamptz valid_to
+        timestamptz valid_to "NULL"
     }
     LOCATION {
         uuid id PK
@@ -64,21 +66,44 @@ export const SERWIO_MMD = `erDiagram
         smallint day_of_week
         time available_from
         time available_to
+        boolean ends_at_midnight
     }
     SERVICE_OBJECT {
         uuid id PK
         uuid location_id FK
-        uuid public_id UK
+        uuid public_id UK "NULL"
         varchar name
-        text description
+        text description "NULL"
         varchar type
-        varchar manufacturer
-        varchar model
-        varchar serial_number
-        jsonb attributes
-        timestamptz qr_generated_at
+        varchar manufacturer "NULL"
+        varchar model "NULL"
+        varchar serial_number "NULL"
+        jsonb attributes "NULL"
+        timestamptz qr_generated_at "NULL"
         boolean active
         timestamptz created_at
+    }
+    SERVICE_OBJECT_QR_CODE {
+        uuid id PK
+        uuid service_object_id FK
+        uuid public_id UK
+        varchar status
+        uuid generated_by_user_id FK "NULL"
+        timestamptz generated_at
+        uuid confirmed_by_user_id FK "NULL"
+        timestamptz confirmed_at "NULL"
+        uuid revoked_by_user_id FK "NULL"
+        timestamptz revoked_at "NULL"
+        uuid previous_code_id FK,UK "NULL"
+    }
+    QR_REPLACEMENT_REQUEST {
+        uuid id PK
+        uuid service_object_id FK
+        uuid requested_by_user_id FK
+        text description "NULL"
+        timestamptz requested_at
+        timestamptz closed_at "NULL"
+        uuid replacement_code_id FK,UK "NULL"
     }
     COMPANY_OBJECT_SERVICE {
         uuid id PK
@@ -86,19 +111,20 @@ export const SERWIO_MMD = `erDiagram
         uuid service_object_id FK
         uuid authorized_by_user_id FK
         timestamptz valid_from
-        timestamptz valid_to
+        timestamptz valid_to "NULL"
     }
     SERVICE_ORDER {
         uuid id PK
         uuid service_object_id FK
         uuid service_company_id FK
         uuid created_by_user_id FK
-        uuid coordinator_technician_id FK
+        uuid coordinator_technician_id FK "NULL"
         varchar order_type
         text description
         varchar current_status
+        bigint assignment_version
         timestamptz created_at
-        timestamptz closed_at
+        timestamptz closed_at "NULL"
     }
     ORDER_BRANCH_ASSIGNMENT {
         uuid id PK
@@ -106,7 +132,7 @@ export const SERWIO_MMD = `erDiagram
         uuid branch_id FK
         uuid assigned_by_user_id FK
         timestamptz assigned_at
-        timestamptz unassigned_at
+        timestamptz unassigned_at "NULL"
     }
     ORDER_TECHNICIAN_ASSIGNMENT {
         uuid id PK
@@ -114,15 +140,18 @@ export const SERWIO_MMD = `erDiagram
         uuid technician_id FK
         uuid assigned_by_user_id FK
         timestamptz assigned_at
-        timestamptz unassigned_at
+        timestamptz unassigned_at "NULL"
     }
     SERVICE_VISIT {
         uuid id PK
         uuid service_order_id FK
         uuid coordinator_technician_id FK
-        uuid accepted_proposal_id FK,UK
-        timestamptz starts_at
-        timestamptz ends_at
+        uuid accepted_proposal_id FK,UK "NULL"
+        timestamptz starts_at "NULL"
+        timestamptz ends_at "NULL"
+        timestamptz started_at "NULL"
+        timestamptz completed_at "NULL"
+        varchar outcome "NULL"
         varchar status
         timestamptz created_at
     }
@@ -134,12 +163,12 @@ export const SERWIO_MMD = `erDiagram
         uuid id PK
         uuid visit_id FK
         uuid proposed_by_user_id FK
-        uuid responded_by_user_id FK
+        uuid responded_by_user_id FK "NULL"
         timestamptz proposed_starts_at
         timestamptz proposed_ends_at
         varchar status
         timestamptz created_at
-        timestamptz responded_at
+        timestamptz responded_at "NULL"
     }
     ORDER_STATUS_HISTORY {
         uuid id PK
@@ -152,14 +181,22 @@ export const SERWIO_MMD = `erDiagram
         uuid id PK
         uuid service_order_id FK,UK
         uuid author_technician_id FK
-        text actions_done
-        text diagnosis
-        text resolution
-        text used_materials
-        text recommendations
+        text actions_done "NULL"
+        text diagnosis "NULL"
+        text resolution "NULL"
+        text used_materials "NULL"
+        text recommendations "NULL"
         timestamptz created_at
-        timestamptz updated_at
-        timestamptz finalized_at
+        timestamptz updated_at "NULL"
+        timestamptz finalized_at "NULL"
+    }
+    REPORT_AUTHOR_HISTORY {
+        uuid id PK
+        uuid service_report_id FK
+        uuid previous_author_technician_id FK "NULL"
+        uuid new_author_technician_id FK
+        uuid changed_by_user_id FK
+        timestamptz changed_at
     }
     STORED_FILE {
         uuid id PK
@@ -183,44 +220,57 @@ export const SERWIO_MMD = `erDiagram
         varchar type
     }
 
-    USER_ACCOUNT ||--o| ASSET_OWNER : owner_profile
-    USER_ACCOUNT ||--o| SERVICE_COMPANY : company_profile
-    USER_ACCOUNT ||--o| TECHNICIAN : technician_profile
-    SERVICE_COMPANY ||--|{ SERVICE_BRANCH : has
-    SERVICE_BRANCH ||--o{ TECHNICIAN : current_branch
-    TECHNICIAN ||--|{ TECHNICIAN_BRANCH_HISTORY : memberships
-    SERVICE_BRANCH ||--o{ TECHNICIAN_BRANCH_HISTORY : membership_branch
-    USER_ACCOUNT ||--o{ TECHNICIAN_BRANCH_HISTORY : changes_membership
-    ASSET_OWNER ||--o{ LOCATION : owns
-    LOCATION ||--o{ LOCATION_AVAILABILITY : opening_hours
-    LOCATION ||--o{ SERVICE_OBJECT : contains
-    SERVICE_COMPANY ||--o{ COMPANY_OBJECT_SERVICE : services
-    SERVICE_OBJECT ||--o{ COMPANY_OBJECT_SERVICE : covered_by
-    USER_ACCOUNT ||--o{ COMPANY_OBJECT_SERVICE : authorizes
-    SERVICE_OBJECT ||--o{ SERVICE_ORDER : has_orders
-    SERVICE_COMPANY ||--o{ SERVICE_ORDER : handles
-    USER_ACCOUNT ||--o{ SERVICE_ORDER : creates
-    TECHNICIAN |o--o{ SERVICE_ORDER : coordinates_order
-    SERVICE_ORDER ||--o{ ORDER_BRANCH_ASSIGNMENT : branch_assignments
-    SERVICE_BRANCH ||--o{ ORDER_BRANCH_ASSIGNMENT : assigned_branch
-    USER_ACCOUNT ||--o{ ORDER_BRANCH_ASSIGNMENT : assigns_branch
-    SERVICE_ORDER ||--o{ ORDER_TECHNICIAN_ASSIGNMENT : person_assignments
-    TECHNICIAN ||--o{ ORDER_TECHNICIAN_ASSIGNMENT : assigned_person
-    USER_ACCOUNT ||--o{ ORDER_TECHNICIAN_ASSIGNMENT : assigns_person
-    SERVICE_ORDER ||--o{ SERVICE_VISIT : visits
-    TECHNICIAN ||--o{ SERVICE_VISIT : coordinates_visit
-    SERVICE_VISIT ||--|{ VISIT_TECHNICIAN : performers
+    USER_ACCOUNT ||..o| ASSET_OWNER : owner_profile
+    USER_ACCOUNT ||..o| SERVICE_COMPANY : company_profile
+    SERVICE_COMPANY ||..o{ SERVICE_BRANCH : has
+    USER_ACCOUNT ||..o| TECHNICIAN : technician_profile
+    SERVICE_BRANCH ||..o{ TECHNICIAN : current_branch
+    TECHNICIAN ||..o{ TECHNICIAN_BRANCH_HISTORY : memberships
+    SERVICE_BRANCH ||..o{ TECHNICIAN_BRANCH_HISTORY : membership_branch
+    USER_ACCOUNT ||..o{ TECHNICIAN_BRANCH_HISTORY : changes_membership
+    ASSET_OWNER ||..o{ LOCATION : owns
+    LOCATION ||..o{ LOCATION_AVAILABILITY : opening_hours
+    LOCATION ||..o{ SERVICE_OBJECT : contains
+    SERVICE_OBJECT ||..o{ SERVICE_OBJECT_QR_CODE : has_qr_history
+    USER_ACCOUNT |o..o{ SERVICE_OBJECT_QR_CODE : generates_qr
+    USER_ACCOUNT |o..o{ SERVICE_OBJECT_QR_CODE : confirms_qr
+    USER_ACCOUNT |o..o{ SERVICE_OBJECT_QR_CODE : revokes_qr
+    SERVICE_OBJECT_QR_CODE |o..o| SERVICE_OBJECT_QR_CODE : previous_code
+    SERVICE_OBJECT ||..o{ QR_REPLACEMENT_REQUEST : replacement_requests
+    USER_ACCOUNT ||..o{ QR_REPLACEMENT_REQUEST : requests_replacement
+    SERVICE_OBJECT_QR_CODE |o..o| QR_REPLACEMENT_REQUEST : replacement_code
+    SERVICE_COMPANY ||..o{ COMPANY_OBJECT_SERVICE : services
+    SERVICE_OBJECT ||..o{ COMPANY_OBJECT_SERVICE : covered_by
+    USER_ACCOUNT ||..o{ COMPANY_OBJECT_SERVICE : authorizes
+    SERVICE_OBJECT ||..o{ SERVICE_ORDER : has_orders
+    SERVICE_COMPANY ||..o{ SERVICE_ORDER : handles
+    USER_ACCOUNT ||..o{ SERVICE_ORDER : creates
+    TECHNICIAN |o..o{ SERVICE_ORDER : coordinates_order
+    SERVICE_ORDER ||..o{ ORDER_BRANCH_ASSIGNMENT : branch_assignments
+    SERVICE_BRANCH ||..o{ ORDER_BRANCH_ASSIGNMENT : assigned_branch
+    USER_ACCOUNT ||..o{ ORDER_BRANCH_ASSIGNMENT : assigns_branch
+    SERVICE_ORDER ||..o{ ORDER_TECHNICIAN_ASSIGNMENT : person_assignments
+    TECHNICIAN ||..o{ ORDER_TECHNICIAN_ASSIGNMENT : assigned_person
+    USER_ACCOUNT ||..o{ ORDER_TECHNICIAN_ASSIGNMENT : assigns_person
+    SERVICE_ORDER ||..o{ SERVICE_VISIT : visits
+    TECHNICIAN ||..o{ SERVICE_VISIT : coordinates_visit
+    VISIT_PROPOSAL |o..o| SERVICE_VISIT : accepted_proposal
+    SERVICE_VISIT ||--o{ VISIT_TECHNICIAN : performers
     TECHNICIAN ||--o{ VISIT_TECHNICIAN : performs
-    SERVICE_VISIT ||--o{ VISIT_PROPOSAL : proposals
-    VISIT_PROPOSAL |o--o| SERVICE_VISIT : accepted_proposal
-    USER_ACCOUNT ||--o{ VISIT_PROPOSAL : proposes
-    USER_ACCOUNT |o--o{ VISIT_PROPOSAL : responds
-    SERVICE_ORDER ||--|{ ORDER_STATUS_HISTORY : status_history
-    USER_ACCOUNT ||--o{ ORDER_STATUS_HISTORY : changes_status
-    SERVICE_ORDER ||--o| SERVICE_REPORT : report
-    TECHNICIAN ||--o{ SERVICE_REPORT : authors
-    USER_ACCOUNT ||--o{ STORED_FILE : uploads
-    SERVICE_OBJECT ||--o{ SERVICE_OBJECT_FILE : documentation
-    STORED_FILE ||--o{ SERVICE_OBJECT_FILE : object_file
-    SERVICE_REPORT ||--o{ SERVICE_REPORT_FILE : attachments
-    STORED_FILE ||--o{ SERVICE_REPORT_FILE : report_file`;
+    SERVICE_VISIT ||..o{ VISIT_PROPOSAL : proposals
+    USER_ACCOUNT ||..o{ VISIT_PROPOSAL : proposes
+    USER_ACCOUNT |o..o{ VISIT_PROPOSAL : responds
+    SERVICE_ORDER ||..o{ ORDER_STATUS_HISTORY : status_history
+    USER_ACCOUNT ||..o{ ORDER_STATUS_HISTORY : changes_status
+    SERVICE_ORDER ||..o| SERVICE_REPORT : report
+    TECHNICIAN ||..o{ SERVICE_REPORT : authors
+    SERVICE_REPORT ||..o{ REPORT_AUTHOR_HISTORY : author_history
+    TECHNICIAN |o..o{ REPORT_AUTHOR_HISTORY : previous_author
+    TECHNICIAN ||..o{ REPORT_AUTHOR_HISTORY : new_author
+    USER_ACCOUNT ||..o{ REPORT_AUTHOR_HISTORY : changes_author
+    USER_ACCOUNT ||..o{ STORED_FILE : uploads
+    SERVICE_OBJECT ||..o{ SERVICE_OBJECT_FILE : documentation
+    STORED_FILE ||..o{ SERVICE_OBJECT_FILE : object_file
+    SERVICE_REPORT ||..o{ SERVICE_REPORT_FILE : attachments
+    STORED_FILE ||..o{ SERVICE_REPORT_FILE : report_file
+`;

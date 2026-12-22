@@ -6,8 +6,9 @@ export type ErdModel = { tables: ErdTable[]; rels: ErdRel[] };
 
 const TABLE_START = /^\s*(\w+)\s*\{\s*$/;
 const TABLE_END = /^\s*\}/;
-const COLUMN = /^\s*(\w+)\s+(\w+)(?:\s+([A-Z,]+))?\s*$/;
-const RELATION = /^\s*(\w+)\s+(\|\||\|o|o\|)--(o\{|\|\{|o\||\|\||\|o)\s+(\w+)\s*:\s*(\w+)/;
+// a column may end with a quoted comment, which is not shown
+const COLUMN = /^\s*(\w+)\s+(\w+)(?:\s+([A-Z,]+))?(?:\s+"[^"]*")?\s*$/;
+const RELATION = /^\s*(\w+)\s+(\|\||\|o|o\|)(?:--|\.\.)(o\{|\|\{|o\||\|\||\|o)\s+(\w+)\s*:\s*(\w+)/;
 
 /** Parses the subset of Mermaid `erDiagram` syntax used by the Serwio schema. */
 export function parseERD(source: string): ErdModel {
@@ -15,7 +16,7 @@ export function parseERD(source: string): ErdModel {
   const rels: ErdRel[] = [];
   let current: ErdTable | null = null;
 
-  for (const line of source.split('\n')) {
+  for (const line of source.split(/\r?\n/)) {
     if (current) {
       if (TABLE_END.test(line)) {
         current = null;

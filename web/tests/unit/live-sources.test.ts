@@ -10,6 +10,7 @@ const answer = (status: number, body: string, headers: Record<string, string> = 
 describe('a malformed answer is rejected, never shown as zero', () => {
   const broken: [SourceKey, unknown][] = [
     ['gh.user', {}],
+    ['gh.lastPush', []],
     ['hf.repo', {}],
     ['hf.ci', {}],
     ['hf.tests', {}],

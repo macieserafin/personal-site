@@ -35,7 +35,7 @@ export function useErdHighlight(links: LinkShape[], allTables: string[]) {
     });
     return { litTables: tables, litLinks: lit };
   }, [hover, selected, pinnedTables, links]);
-  const showLabels = litLinks !== null && litLinks.size <= 12;
+  const showLabels = litLinks !== null && litLinks.size <= 17;
 
   // picking a filter also drops the selection; the "all" chip (setPin) keeps it
   const pinAndDeselect = (next: Pin) => {
