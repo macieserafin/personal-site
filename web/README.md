@@ -13,7 +13,26 @@ The Mono OS portfolio, ported 1:1 from `../prototype/index.html` to Next.js. The
 | `npm test`      | unit tests for live data, ERD and fuzzy search |
 
 Unit tests cover live-data caching and API responses, ERD parsing and layout, and fuzzy search.
-CI runs the checks on pull requests, then checks and builds the site before deployment.
+CI runs the checks and builds from saved data on pull requests; before deployment it takes a fresh snapshot and
+builds.
+
+## Snapshot data
+
+The static page starts from saved live values and the contribution calendar, in two places:
+
+- `.snapshot/{live,activity}.json`: fresh data, written by `npm run snapshot` (and so by `npm run build`).
+  Ignored by Git.
+- `src/content/snapshot/{live,activity}.json`: the tracked fallback.
+
+Code imports `@snapshot/live.json` and `@snapshot/activity.json`; the paths in `tsconfig.json` take the fresh file
+if it exists and the tracked one otherwise. `npm --ignore-scripts run build` builds from whatever is saved, without
+fetching. The snapshot script keeps the newest saved value of every source it cannot fetch.
+
+To refresh the tracked fallback on purpose, run `npm run snapshot`, copy the files over it and commit them:
+
+```sh
+cp .snapshot/*.json src/content/snapshot/
+```
 
 ## Layout
 
