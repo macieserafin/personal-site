@@ -1,5 +1,5 @@
 /** What the page shows for each live source: first the build-time snapshot, then whatever the cache brings. */
-import snapshot from '@/content/live-snapshot.json';
+import { SNAPSHOT } from '@/lib/live/snapshot';
 import { SOURCES, type LiveValues, type SourceKey } from '@/lib/live/sources';
 import { keepIfSame, type LiveCache, type SourceRecord } from '@/lib/live/store';
 
@@ -11,11 +11,6 @@ export type Entry<K extends SourceKey> = {
   stale: boolean;
 };
 export type Entries = { [K in SourceKey]: Entry<K> };
-
-const SNAPSHOT = snapshot as unknown as {
-  takenAt: Partial<Record<SourceKey, string>>;
-  values: Partial<LiveValues>;
-};
 
 export function fromSnapshot(): Entries {
   const entries = {} as Record<SourceKey, Entry<SourceKey>>;

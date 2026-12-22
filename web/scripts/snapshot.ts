@@ -11,11 +11,10 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { GITHUB_LOGIN } from '../src/content/profile';
 import { ACTIVITY_QUERY, toActivity, windowStart } from '../src/lib/activity';
-import { fetchSource, SOURCES, type LiveValues, type SourceKey } from '../src/lib/live/sources';
+import type { Snapshot } from '../src/lib/live/snapshot';
+import { fetchSource, SOURCES, type SourceKey } from '../src/lib/live/sources';
 
 const FILE = fileURLToPath(new URL('../src/content/live-snapshot.json', import.meta.url));
-
-type Snapshot = { takenAt: Record<string, string>; values: Partial<LiveValues> };
 
 const previous: Snapshot = existsSync(FILE)
   ? (JSON.parse(readFileSync(FILE, 'utf8')) as Snapshot)

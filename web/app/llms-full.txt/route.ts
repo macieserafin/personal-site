@@ -1,4 +1,4 @@
-import { siteMarkdown } from '@/content/digest';
+import { siteMarkdown } from '@/components/seo/digest';
 
 export const dynamic = 'force-static';
 

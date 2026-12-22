@@ -1,14 +1,14 @@
-import snapshot from '@/content/live-snapshot.json';
 import { CONTACT, PROFILE, SITE_URL } from '@/content/profile';
 import { fillTokens } from '@/lib/live/fields';
+import { SNAPSHOT } from '@/lib/live/snapshot';
 import { plainText } from '@/lib/rich-text';
 import type { LiveValues } from '@/lib/live/sources';
-import { CERTIFICATE } from './certificate';
-import { CLUB_EVENTS, SLLAPP_PIPELINE, SLLAPP_WALKTHROUGH } from './club';
-import { SISYPHUS_FEATURES, SISYPHUS_INTRO, TOOLS, TOOLS_INTRO, TOOLS_NOTE } from './game';
-import { LEDGER } from './history';
-import { LEARNING_PROJECTS, MAIN_PROJECTS, type Project } from './projects';
-import { README_INTRO, README_SECTIONS } from './readme';
+import { CERTIFICATE } from '@/content/certificate';
+import { CLUB_EVENTS, SLLAPP_PIPELINE, SLLAPP_WALKTHROUGH } from '@/content/club';
+import { SISYPHUS_FEATURES, SISYPHUS_INTRO, TOOLS, TOOLS_INTRO, TOOLS_NOTE } from '@/content/game';
+import { LEDGER } from '@/content/history';
+import { LEARNING_PROJECTS, MAIN_PROJECTS, type Project } from '@/content/projects';
+import { README_INTRO, README_SECTIONS } from '@/content/readme';
 import {
   ABOUT_TEXT,
   ABOUT_TRAITS,
@@ -25,8 +25,8 @@ import {
   SERWIO_SUMMARY,
   SLLAPP_TEAM,
   SLLAPP_TEXT,
-} from './site';
-import { STACK } from './stack';
+} from '@/content/site';
+import { STACK } from '@/content/stack';
 
 const bullets = (items: readonly string[]) => items.map((item) => `- ${item}`).join('\n');
 
@@ -49,7 +49,7 @@ function project(p: Project): string {
  */
 export function siteMarkdown(
   today: Date = new Date(process.env.BUILD_TIME ?? Date.now()),
-  values: Partial<LiveValues> = (snapshot as unknown as { values: Partial<LiveValues> }).values,
+  values: Partial<LiveValues> = SNAPSHOT.values,
 ): string {
   const featured = MAIN_PROJECTS.filter((p) => !p.game);
   const sisyphus = MAIN_PROJECTS.find((p) => p.game);
