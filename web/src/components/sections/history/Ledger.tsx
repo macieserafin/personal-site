@@ -8,6 +8,7 @@ import { AFTER_NOW, FIRST_YEAR, LEDGER, type LedgerRow } from '@/content/history
 import { sectionHref } from '@/content/sections';
 import { useWindowActions } from '@/features/windows/WindowsProvider';
 import { yearFraction } from '@/lib/calendar';
+import { onFirstView } from '@/lib/onFirstView';
 import styles from './History.module.css';
 import { KIND_COLOR } from './kindColor';
 
@@ -46,16 +47,7 @@ export function Ledger() {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry?.isIntersecting) return;
-        setShown(true);
-        observer.disconnect();
-      },
-      { threshold: 0.25 },
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
+    return onFirstView(el, 0.25, () => setShown(true));
   }, []);
 
   const toggle = (i: number) =>

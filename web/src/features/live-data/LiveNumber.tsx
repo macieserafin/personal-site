@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { useBoot } from '@/features/boot/BootProvider';
+import { onFirstView } from '@/lib/onFirstView';
 
 const FIRST_MS = 1600;
 const CHANGE_MS = 900;
@@ -60,16 +61,9 @@ export function LiveNumber({
   useEffect(() => {
     const el = ref.current;
     if (!el || !ready || value === undefined || shown.current !== null) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry?.isIntersecting) return;
-        observer.disconnect();
-        if (latest.current !== undefined) animate(0, latest.current, FIRST_MS);
-      },
-      { threshold: 0.12 },
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
+    return onFirstView(el, 0.12, () => {
+      if (latest.current !== undefined) animate(0, latest.current, FIRST_MS);
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps -- reveal once; later changes are handled below
   }, [ready, value === undefined]);
 

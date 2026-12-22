@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type RefObject } from 'react';
 import { GROUPS } from '@/lib/erd/groups';
+import { onFirstView } from '@/lib/onFirstView';
 
 export type LinkDraw = 'hidden' | 'armed' | 'drawing' | 'done';
 
@@ -32,17 +33,9 @@ export function useErdIntro(windowRef: RefObject<HTMLDivElement | null>) {
       timers.push(setTimeout(() => setLinkDraw('drawing'), linksAt + 30));
       timers.push(setTimeout(() => setLinkDraw('done'), linksAt + 1000));
     };
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry?.isIntersecting) return;
-        observer.disconnect();
-        run();
-      },
-      { threshold: 0.25 },
-    );
-    observer.observe(root);
+    const unobserve = onFirstView(root, 0.25, run);
     return () => {
-      observer.disconnect();
+      unobserve();
       timers.forEach(clearTimeout);
     };
   }, [windowRef]);
