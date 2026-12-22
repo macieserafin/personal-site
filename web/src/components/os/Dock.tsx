@@ -12,6 +12,7 @@ import {
 } from 'react';
 import { goToSection } from '@/lib/goToSection';
 import { copyText } from '@/lib/island';
+import { CERTIFICATE } from '@/content/certificate';
 import { resolveWindow } from '@/features/windows/registry';
 import { CONTACT } from '@/content/profile';
 import { PROJECTS_BY_ID } from '@/content/projects';
@@ -121,7 +122,7 @@ const { hourforge, 'sisyphus-the-mushroom': sisyphus } = PROJECTS_BY_ID;
 const THUMBNAILS: Record<string, string> = {
   hourforge: hourforge.cover,
   'sisyphus-game': sisyphus.image,
-  cert: '/ccna.png',
+  cert: CERTIFICATE.image,
   readme: '/photo.webp',
 };
 

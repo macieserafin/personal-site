@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import { useOs } from '@/components/os/OsProvider';
 import { useToday } from '@/components/os/useToday';
+import { Chips } from '@/components/ui/Chips';
 import { LiveText } from '@/components/ui/LiveText';
 import { AFTER_NOW, FIRST_YEAR, LEDGER, type LedgerRow } from '@/content/history';
 import { yearFraction } from '@/lib/calendar';
@@ -164,13 +165,7 @@ function Row({
               <LiveText text={row.text} />
             </p>
             <div className={styles.extra}>
-              {row.tags && (
-                <div className="chips">
-                  {row.tags.map((t) => (
-                    <span key={t}>{t}</span>
-                  ))}
-                </div>
-              )}
+              {row.tags && <Chips items={row.tags} />}
               {row.link &&
                 (row.link.target.startsWith('#') ? (
                   <a href={row.link.target}>{row.link.label}</a>

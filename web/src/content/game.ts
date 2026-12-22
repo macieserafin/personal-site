@@ -66,6 +66,3 @@ export const TOOLS = [
     text: 'This 160 × 120 forest comes from code. Clearings are seeded blobs and trails are paths between points, so one changed line rebuilds the whole map the same way every time. Other generators draw sprites, tiles and fonts.',
   },
 ] as const;
-
-export const CERT_TEXT =
-  'I completed this Cisco Networking Academy course at Polsko-Japońska Akademia Technik Komputerowych on 30 June 2026.';

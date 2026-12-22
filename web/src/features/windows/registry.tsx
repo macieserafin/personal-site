@@ -1,35 +1,24 @@
-import { Fragment, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
+import { ReadmeWindow } from '@/components/sections/about/ReadmeWindow';
 import { ActivityPanel } from '@/components/sections/activity/ActivityPanel';
-import { ProjectScreens } from '@/components/sections/projects/ProjectScreens';
-import { STATUS_COLOR } from '@/components/sections/projects/statusColor';
 import { SllappGalleryWindow } from '@/components/sections/club/SllappGallery';
 import { SllappWalkthrough } from '@/components/sections/club/SllappWalkthrough';
 import { SisyphusTools } from '@/components/sections/game/SisyphusTools';
-import { LiveText } from '@/components/ui/LiveText';
-import { OpenButton } from '@/components/ui/OpenButton';
-import { CONTACT } from '@/content/profile';
+import { SisyphusWindow } from '@/components/sections/game/SisyphusWindow';
+import { CertificateWindow } from '@/components/sections/history/CertificateWindow';
+import { ProjectWindow } from '@/components/sections/projects/ProjectWindow';
 import { SLLAPP_MEDIA } from '@/content/club';
-import {
-  CERT_TEXT,
-  SISYPHUS_CHIPS,
-  SISYPHUS_DEMO,
-  SISYPHUS_FEATURES,
-  SISYPHUS_INTRO,
-  TOOLS,
-} from '@/content/game';
-import { README_INTRO, README_SECTIONS, README_TITLE } from '@/content/readme';
-import { findProject, PROJECTS_BY_ID, projectScreens, type Project } from '@/content/projects';
+import { TOOLS } from '@/content/game';
+import { findProject, projectScreens, type Project } from '@/content/projects';
+import { ImageWindow } from './ImageWindow';
 import {
   PROJECT_IMAGE_WINDOW_PREFIX,
   SLLAPP_GALLERY_WINDOW,
   SLLAPP_WALKTHROUGH_WINDOW,
   TOOL_IMAGE_WINDOW,
 } from './keys';
-import styles from './Window.module.css';
 
 export type WindowPage = { title: string; body: ReactNode; imageRatio?: number; imageControls?: boolean };
-
-const sisyphus = PROJECTS_BY_ID['sisyphus-the-mushroom'];
 
 // The exported desktop screenshots are 16:10. These originals have different proportions.
 const IMAGE_RATIOS: Partial<Record<string, number>> = {
@@ -47,14 +36,7 @@ function imageWindow(src: string, title: string, pixelated = false, ratio?: numb
   return {
     title,
     imageRatio: ratio ?? IMAGE_RATIOS[src] ?? 16 / 10,
-    body: (
-      // eslint-disable-next-line @next/next/no-img-element -- show the full local image
-      <img
-        className={pixelated ? `${styles.projectScreenshot} pix` : styles.projectScreenshot}
-        src={src}
-        alt={title}
-      />
-    ),
+    body: <ImageWindow src={src} title={title} pixelated={pixelated} />,
   };
 }
 
@@ -64,178 +46,14 @@ export const PAGES: Record<string, WindowPage> = {
   [SLLAPP_WALKTHROUGH_WINDOW]: { title: 'SLLAPP · How a sign becomes a point', body: <SllappWalkthrough /> },
   'sisyphus-title': imageWindow('/title.webp', 'Sisyphus the Mushroom', true),
   'about-photo': imageWindow('/photo.webp', 'Maciej Serafin'),
-  'sisyphus-game': {
-    title: "Sisyphus the Mushroom · how it's built",
-    body: (
-      <>
-        <div className={styles.projectOverview}>
-          <div className={styles.projectIntro}>
-            <div className={styles.projectCopy}>
-              <div className={styles.category}>
-                ~/projects/sisyphus-the-mushroom ·{' '}
-                <span style={{ color: STATUS_COLOR[sisyphus.status] }}>● demo</span>
-              </div>
-              <h3>Sisyphus the Mushroom</h3>
-              <p>{SISYPHUS_INTRO}</p>
-            </div>
-            <ProjectScreens project={sisyphus} />
-          </div>
-        </div>
-        <div className={styles.cols}>
-          {[SISYPHUS_FEATURES.slice(0, 2), SISYPHUS_FEATURES.slice(2)].map((column) => (
-            <div key={column[0]!.title}>
-              {column.map((feature) => (
-                <Fragment key={feature.title}>
-                  <h5>{feature.title}</h5>
-                  <p className={styles.flush}>{feature.text}</p>
-                </Fragment>
-              ))}
-            </div>
-          ))}
-        </div>
-        <Chips items={SISYPHUS_CHIPS} />
-        <div className="row">
-          <a className="btn w" href={SISYPHUS_DEMO}>
-            Download demo ↓
-          </a>
-          <a className="btn" href={sisyphus.github} target="_blank" rel="noopener">
-            GitHub ↗
-          </a>
-          <OpenButton modalKey="sisyphus-tools">Developer tools →</OpenButton>
-        </div>
-      </>
-    ),
-  },
+  'sisyphus-game': { title: "Sisyphus the Mushroom · how it's built", body: <SisyphusWindow /> },
   'sisyphus-tools': { title: 'Sisyphus the Mushroom · developer tools', body: <SisyphusTools /> },
-  readme: {
-    title: 'README.md · maciej',
-    body: (
-      <>
-        <div className={styles.category}>~/README.md</div>
-        <h3>{README_TITLE}</h3>
-        <p>{README_INTRO}</p>
-        {README_SECTIONS.map((section) => (
-          <Fragment key={section.heading}>
-            <h5>{section.heading}</h5>
-            {section.items && (
-              <ul>
-                {section.items.map((item) => (
-                  <li key={item.lead}>
-                    <b>{item.lead}</b> <LiveText text={item.text} />
-                  </li>
-                ))}
-              </ul>
-            )}
-            {section.paragraphs?.map((text) => (
-              <p key={text}>{text}</p>
-            ))}
-          </Fragment>
-        ))}
-        <h5>## Contact</h5>
-        <div className="row">
-          <a className="btn w" href={`mailto:${CONTACT.email}`}>
-            {CONTACT.email}
-          </a>
-          <a className="btn" href={CONTACT.github} target="_blank" rel="noopener">
-            GitHub ↗
-          </a>
-          <a className="btn" href={CONTACT.linkedin} target="_blank" rel="noopener">
-            LinkedIn ↗
-          </a>
-        </div>
-      </>
-    ),
-  },
-  cert: {
-    title: 'ccna-introduction-to-networks.pdf',
-    body: (
-      <>
-        <div className={styles.category}>~/certificates</div>
-        <h3>CCNA: Introduction to Networks</h3>
-        <p>{CERT_TEXT}</p>
-        {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
-        <img
-          className={styles.fullImage}
-          src="/ccna.png"
-          alt="CCNA: Introduction to Networks certificate"
-          style={{ background: '#fff' }}
-        />
-        <p style={{ font: '400 12px var(--mono)', color: 'var(--dim)' }}>
-          Instructor: Agata Puchalska, PJATK · Cert ID: c08b44be-acc3-45ef-b09e-484ac391cc35
-        </p>
-        <div className="row">
-          <a className="btn w" href="/ccna.pdf" target="_blank" rel="noopener">
-            Open PDF ↗
-          </a>
-        </div>
-      </>
-    ),
-  },
+  readme: { title: 'README.md · maciej', body: <ReadmeWindow /> },
+  cert: { title: 'ccna-introduction-to-networks.pdf', body: <CertificateWindow /> },
 };
 
-function Chips({ items }: { items: readonly string[] }) {
-  return (
-    <div className="chips">
-      {items.map((item) => (
-        <span key={item}>{item}</span>
-      ))}
-    </div>
-  );
-}
-
-/** Generic window for a project: status, description, screenshot, sections, tech and links. */
-export function projectPage(p: Project): WindowPage {
-  const title = p.title ?? p.name;
-  const sections = p.sections ?? [];
-  return {
-    title: `${title} · ${p.kind}`,
-    body: (
-      <>
-        <div className={styles.projectOverview}>
-          <div className={styles.projectIntro} data-layout={p.mediaLayout}>
-            <div className={styles.projectCopy}>
-              <div className={styles.category}>
-                ~/projects/{p.id} · <span style={{ color: STATUS_COLOR[p.status] }}>● {p.status}</span>
-              </div>
-              <h3>{title}</h3>
-              <p>{p.description}</p>
-            </div>
-            {p.mediaLayout !== 'hidden' && <ProjectScreens project={p} />}
-          </div>
-        </div>
-        <div className={sections.length > 1 ? styles.cols : undefined}>
-          {sections.map((s) => (
-            <div key={s.title}>
-              <h5>{s.title}</h5>
-              <ul>
-                {s.items.map((item) => (
-                  <li key={item}>
-                    <LiveText text={item} />
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-        <Chips items={p.tech ?? []} />
-        <div className="row">
-          {p.href && (
-            <a className="btn w" href={p.href} target="_blank" rel="noopener">
-              Open app ↗
-            </a>
-          )}
-          <a className={`btn${p.href ? '' : ' w'}`} href={p.github} target="_blank" rel="noopener">
-            GitHub ↗
-          </a>
-          {p.links?.map((l) => (
-            <a key={l.href} className="btn" href={l.href} target="_blank" rel="noopener">
-              {l.label}
-            </a>
-          ))}
-        </div>
-      </>
-    ),
-  };
+function projectPage(p: Project): WindowPage {
+  return { title: `${p.title ?? p.name} · ${p.kind}`, body: <ProjectWindow project={p} /> };
 }
 
 /** Resolves a window key: special pages first, then projects (same order as the prototype). */
