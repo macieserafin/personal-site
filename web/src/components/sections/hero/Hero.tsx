@@ -1,4 +1,5 @@
 import { PROJECTS_BY_ID, type ProjectId } from '@/content/projects';
+import { sectionHref, type SectionId } from '@/content/sections';
 import { HERO_LEAD } from '@/content/site';
 import type { ReactNode } from 'react';
 import { RichText } from '@/components/ui/RichText';
@@ -10,27 +11,27 @@ import { Portrait } from './Portrait';
 import styles from './Hero.module.css';
 
 /** What each featured project proves, in the order the lead names them, each linking to the proof below. */
-const FACTS: [string, ReactNode][] = [
+const FACTS: [SectionId, ReactNode][] = [
   [
-    '#work',
+    'work',
     <>
       <b>live</b> in production
     </>,
   ],
   [
-    '#serwio',
+    'serwio',
     <>
       schema <b>from scratch</b>
     </>,
   ],
   [
-    '#sll',
+    'sll',
     <>
       <b>AI</b> game, built as a team
     </>,
   ],
   [
-    '#game',
+    'game',
     <>
       game in <b>plain Java</b>
     </>,
@@ -83,8 +84,8 @@ export function Hero() {
           <i />
           scroll
         </span>
-        {FACTS.map(([href, fact]) => (
-          <a key={href} href={href}>
+        {FACTS.map(([id, fact]) => (
+          <a key={id} href={sectionHref(id)}>
             {/* one flex item, so the spaces inside the phrase survive */}
             <em>{fact}</em> <span>↓</span>
           </a>
@@ -93,46 +94,46 @@ export function Hero() {
 
       <div className={styles.peek}>
         <PeekWindow
-          href="#work"
+          section="work"
           name="hourforge"
           title="HourForge"
           meta="SaaS · live"
           image={PROJECTS_BY_ID.hourforge.cover}
         />
         <PeekWindow
-          href="#serwio"
+          section="serwio"
           name="serwio"
           title="Serwio"
           meta="ERD · backend"
           image={PROJECTS_BY_ID.serwio.cover}
         />
         <PeekWindow
-          href="#game"
+          section="game"
           name="sisyphus-the-mushroom"
           title="Sisyphus the Mushroom"
           meta="game · Java"
         />
-        <PeekWindow href="#sll" name="sllapp-sign-language-learning-game" title="SLLAPP" meta="club · AI" />
+        <PeekWindow section="sll" name="sllapp-sign-language-learning-game" title="SLLAPP" meta="club · AI" />
       </div>
     </div>
   );
 }
 
 function PeekWindow({
-  href,
+  section,
   name,
   title,
   meta,
   image,
 }: {
-  href: string;
+  section: SectionId;
   name: ProjectId;
   title: string;
   meta: string;
   image?: string;
 }) {
   return (
-    <a className={styles.peekWindow} href={href} aria-label={`${title} · ${meta}`}>
+    <a className={styles.peekWindow} href={sectionHref(section)} aria-label={`${title} · ${meta}`}>
       <div className={styles.peekBar}>
         <i />
         <i />

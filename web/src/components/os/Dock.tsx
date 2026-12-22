@@ -17,6 +17,7 @@ import type { WindowKey } from '@/features/windows/keys';
 import { windowMeta } from '@/features/windows/metadata';
 import { CONTACT } from '@/content/profile';
 import { PROJECTS_BY_ID } from '@/content/projects';
+import { SECTION_LABELS, sectionHref, type SectionId } from '@/content/sections';
 import { SISYPHUS_DEMO } from '@/content/game';
 import { useTerminal, useTerminalActions } from '@/features/terminal/TerminalProvider';
 import { frontWindow } from '@/features/windows/state';
@@ -28,85 +29,67 @@ import styles from './Dock.module.css';
 
 type DockItem = { label: string; href?: string; icon: ReactNode };
 
+const section = (id: SectionId, icon: ReactNode, label: string = SECTION_LABELS[id]): DockItem => ({
+  label,
+  href: sectionHref(id),
+  icon,
+});
+
 const ITEMS: (DockItem | 'separator')[] = [
-  {
-    label: 'Home',
-    href: '#top',
-    icon: <path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />,
-  },
-  {
-    label: 'Work',
-    href: '#work',
-    icon: (
-      <>
-        <rect x="3" y="5" width="18" height="14" rx="2" />
-        <path d="M3 9h18" />
-      </>
-    ),
-  },
-  {
-    label: 'Game',
-    href: '#game',
-    icon: (
-      <>
-        <rect x="2" y="7" width="20" height="11" rx="4" />
-        <path d="M7 11v3M5.5 12.5h3M16 12h.01M18 14h.01" />
-      </>
-    ),
-  },
-  {
-    label: 'Stack',
-    href: '#stack',
-    icon: (
-      <>
-        <rect x="3" y="3" width="8" height="8" rx="1" />
-        <rect x="13" y="3" width="8" height="8" rx="1" />
-        <rect x="3" y="13" width="8" height="8" rx="1" />
-        <rect x="13" y="13" width="8" height="8" rx="1" />
-      </>
-    ),
-  },
-  {
-    label: 'About',
-    href: '#about',
-    icon: (
-      <>
-        <circle cx="12" cy="8" r="4" />
-        <path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" />
-      </>
-    ),
-  },
-  {
-    label: 'PJATK{AI}',
-    href: '#club',
-    icon: (
-      <path d="M8 4H6a2 2 0 0 0-2 2v4l-2 2 2 2v4a2 2 0 0 0 2 2h2M16 4h2a2 2 0 0 1 2 2v4l2 2-2 2v4a2 2 0 0 1-2 2h-2" />
-    ),
-  },
-  {
-    label: 'History',
-    href: '#history',
-    icon: (
-      <>
-        <circle cx="6" cy="6" r="2" />
-        <circle cx="6" cy="18" r="2" />
-        <circle cx="18" cy="12" r="2" />
-        <path d="M6 8v8M8 6h4a4 4 0 0 1 4 4" />
-      </>
-    ),
-  },
+  section('top', <path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />),
+  section(
+    'work',
+    <>
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="M3 9h18" />
+    </>,
+  ),
+  section(
+    'game',
+    <>
+      <rect x="2" y="7" width="20" height="11" rx="4" />
+      <path d="M7 11v3M5.5 12.5h3M16 12h.01M18 14h.01" />
+    </>,
+  ),
+  section(
+    'stack',
+    <>
+      <rect x="3" y="3" width="8" height="8" rx="1" />
+      <rect x="13" y="3" width="8" height="8" rx="1" />
+      <rect x="3" y="13" width="8" height="8" rx="1" />
+      <rect x="13" y="13" width="8" height="8" rx="1" />
+    </>,
+  ),
+  section(
+    'about',
+    <>
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" />
+    </>,
+  ),
+  section(
+    'club',
+    <path d="M8 4H6a2 2 0 0 0-2 2v4l-2 2 2 2v4a2 2 0 0 0 2 2h2M16 4h2a2 2 0 0 1 2 2v4l2 2-2 2v4a2 2 0 0 1-2 2h-2" />,
+    'PJATK{AI}',
+  ),
+  section(
+    'history',
+    <>
+      <circle cx="6" cy="6" r="2" />
+      <circle cx="6" cy="18" r="2" />
+      <circle cx="18" cy="12" r="2" />
+      <path d="M6 8v8M8 6h4a4 4 0 0 1 4 4" />
+    </>,
+  ),
   'separator',
   { label: 'Terminal', icon: <path d="M5 7l5 5-5 5M12 17h7" /> },
-  {
-    label: 'Contact',
-    href: '#contact',
-    icon: (
-      <>
-        <rect x="3" y="5" width="18" height="14" rx="2" />
-        <path d="M3 7l9 6 9-6" />
-      </>
-    ),
-  },
+  section(
+    'contact',
+    <>
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="M3 7l9 6 9-6" />
+    </>,
+  ),
 ];
 
 const ICON_REACH = 150;

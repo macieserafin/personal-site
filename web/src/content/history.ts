@@ -1,3 +1,5 @@
+import type { SectionId } from './sections';
+
 export type HistoryKind = 'edu' | 'work' | 'comm';
 
 /** Timeline starts here; "now" (and the end of the track) comes from today's date. */
@@ -22,7 +24,7 @@ export type LedgerRow = {
   span?: { from: number; to?: number };
   milestones?: number[];
   /** opens a window or jumps to a section of the page */
-  link?: { label: string } & ({ window: 'cert' } | { section: 'club' });
+  link?: { label: string } & ({ window: 'cert' } | { section: SectionId });
 };
 
 export const LEDGER: LedgerRow[] = [

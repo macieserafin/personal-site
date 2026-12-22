@@ -5,6 +5,7 @@ import { useLive } from '@/components/os/LiveDataProvider';
 import { LANGUAGE_PANEL, SIGN_IN_PANEL } from '@/components/os/Menubar';
 import { CONTACT } from '@/content/profile';
 import { FEATURED, PROJECTS, type Project } from '@/content/projects';
+import { SECTION_LABELS, sectionHref, type SectionId } from '@/content/sections';
 import { useTerminalActions } from '@/features/terminal/TerminalProvider';
 import { windowKeyFor } from '@/features/windows/keys';
 import { useWindowActions } from '@/features/windows/WindowsProvider';
@@ -27,7 +28,11 @@ export type SpotlightItem = {
 };
 
 const openUrl = (url: string) => () => window.open(url, '_blank', 'noopener');
-const scrollTo = (selector: string) => () => goToSection(selector);
+const section = (id: SectionId, title: string = SECTION_LABELS[id]): SpotlightItem => ({
+  title,
+  kind: 'section',
+  run: () => goToSection(sectionHref(id)),
+});
 
 const PING: SpotlightItem = {
   title: 'Ping hourforge.pl',
@@ -83,12 +88,12 @@ export function useSpotlightItems(): SpotlightItem[] {
 
     return [
       ...PROJECTS.map(project),
-      { title: 'Game', kind: 'section', run: scrollTo('#game') },
-      { title: 'Tech stack', kind: 'section', run: scrollTo('#stack') },
-      { title: 'About', kind: 'section', run: scrollTo('#about') },
-      { title: 'PJATK{AI}', kind: 'section', run: scrollTo('#club') },
-      { title: 'History', kind: 'section', run: scrollTo('#history') },
-      { title: 'Contact', kind: 'section', run: scrollTo('#contact') },
+      section('game'),
+      section('stack', 'Tech stack'),
+      section('about'),
+      section('club', 'PJATK{AI}'),
+      section('history'),
+      section('contact'),
       { title: 'README.md', kind: 'file', run: () => openWindow('readme') },
       { title: 'CCNA ITN certificate', kind: 'file', run: () => openWindow('cert') },
       { title: 'GitHub activity', kind: 'file', run: () => openWindow('activity') },

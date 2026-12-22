@@ -8,18 +8,20 @@ import { useTerminalActions } from '@/features/terminal/TerminalProvider';
 import { windowMeta } from '@/features/windows/metadata';
 import { useWindowActions, useWindows } from '@/features/windows/WindowsProvider';
 import { PROJECTS_BY_ID } from '@/content/projects';
+import { SECTION_LABELS, sectionHref, type SectionId } from '@/content/sections';
 import { monthWeeks } from '@/lib/calendar';
 import styles from './Menubar.module.css';
 
-const SECTIONS = [
-  ['Work', '#work'],
-  ['Game', '#game'],
-  ['Stack', '#stack'],
-  ['About', '#about'],
-  ['Club', '#club'],
-  ['History', '#history'],
-  ['Contact', '#contact'],
-] as const;
+const MENU: SectionId[] = ['work', 'game', 'stack', 'about', 'club', 'history', 'contact'];
+/** the phone's More panel: everything the bar below it does not already show */
+const MORE_MENU: SectionId[] = [
+  'top',
+  'work',
+  'serwio',
+  'sll',
+  ...MENU.filter((id) => id !== 'work' && id !== 'contact'),
+];
+const MORE_LABELS: Partial<Record<SectionId, string>> = { work: 'HourForge' };
 
 /** macOS-style top bar: section links, live status, terminal and Spotlight shortcuts, clock. */
 export function Menubar() {
@@ -30,12 +32,12 @@ export function Menubar() {
       <header className={styles.menubar} data-testid="menubar">
         <nav className={styles.left} aria-label="Sections">
           <b className={styles.desktopName}>Maciej Serafin</b>
-          <a className={styles.home} href="#top">
+          <a className={styles.home} href={sectionHref('top')}>
             Maciej Serafin
           </a>
-          {SECTIONS.map(([label, href]) => (
-            <a key={href} href={href}>
-              {label}
+          {MENU.map((id) => (
+            <a key={id} href={sectionHref(id)}>
+              {SECTION_LABELS[id]}
             </a>
           ))}
         </nav>
@@ -92,11 +94,11 @@ function MobileNav() {
   }, [compact]);
   return (
     <nav className={styles.mobileNav} aria-label="Portfolio">
-      <a href="#projects">
+      <a href={sectionHref('projects')}>
         <svg viewBox="0 0 24 24">
           <path d="M3 7h7l2 2h9v10H3z M3 7V5h7l2 2h8" />
         </svg>
-        Projects
+        {SECTION_LABELS.projects}
       </a>
       <button type="button" onClick={() => setSpotlightOpen(true)}>
         <svg viewBox="0 0 24 24">
@@ -105,12 +107,12 @@ function MobileNav() {
         </svg>
         Search
       </button>
-      <a href="#contact">
+      <a href={sectionHref('contact')}>
         <svg viewBox="0 0 24 24">
           <rect x="3" y="5" width="18" height="14" rx="3" />
           <path d="m4 7 8 6 8-6" />
         </svg>
-        Contact
+        {SECTION_LABELS.contact}
       </a>
       <button type="button" popoverTarget="mobile-sections">
         <svg viewBox="0 0 24 24">
@@ -125,13 +127,9 @@ function MobileNav() {
         ref={menu}
         onClick={() => menu.current?.hidePopover()}
       >
-        <a href="#top">Home</a>
-        <a href="#work">HourForge</a>
-        <a href="#serwio">Serwio</a>
-        <a href="#sll">SLLAPP</a>
-        {SECTIONS.filter(([, href]) => href !== '#work' && href !== '#contact').map(([label, href]) => (
-          <a key={href} href={href}>
-            {label}
+        {MORE_MENU.map((id) => (
+          <a key={id} href={sectionHref(id)}>
+            {MORE_LABELS[id] ?? SECTION_LABELS[id]}
           </a>
         ))}
         <button type="button" onClick={() => toggleTerminal(true)}>
