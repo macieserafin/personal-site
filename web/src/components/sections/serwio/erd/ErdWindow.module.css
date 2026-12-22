@@ -224,6 +224,13 @@
   pointer-events: none;
 }
 
+/* only the phone preview needs it; on desktops the diagram is interactive in place */
+@media (min-width: 1001px) {
+  .window .fullButton {
+    display: none;
+  }
+}
+
 /* Diagram */
 .tableBg {
   fill: #111113;
