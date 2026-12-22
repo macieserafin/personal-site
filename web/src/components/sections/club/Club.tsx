@@ -1,5 +1,7 @@
 import { OpenButton } from '@/components/ui/OpenButton';
 import { StarIcon } from '@/components/ui/StarIcon';
+import { RichText } from '@/components/ui/RichText';
+import { CLUB_TEXT, SLLAPP_TEAM, SLLAPP_TEXT } from '@/content/site';
 import { CLUB_EVENTS, CLUB_LINKS, SLLAPP_WALKTHROUGH_WINDOW } from '@/content/club';
 import { PROJECTS_BY_ID } from '@/content/projects';
 import { Kanban } from './Kanban';
@@ -34,8 +36,7 @@ export function Club() {
         <div>
           <h2 className="rv">PJATK{'{AI}'}</h2>
           <p className="p rv" style={{ marginTop: '0.625rem' }}>
-            The student AI research club at PJATK. We build projects together and go to meetups and
-            conferences.
+            {CLUB_TEXT}
           </p>
         </div>
         <div className="row rv">
@@ -79,14 +80,9 @@ export function Club() {
               <br />
               <span>sign language, live.</span>
             </h3>
-            <p className={styles.lead}>
-              A game that teaches Polish sign language fingerspelling. You sign letters to the camera, an AI
-              model recognises them in real time, and your score lands in a ranking.
-            </p>
+            <p className={styles.lead}>{SLLAPP_TEXT}</p>
             <p className={styles.me}>
-              Built by <b>the whole PJATK{'{AI}'} club</b> on a GitHub Projects board, with one issue, branch
-              and PR per task and CI on every change. We had a fixed date for ScienceCom and shipped on time.{' '}
-              <b>I wrote the backend</b> and connected the camera, the game and the AI model.
+              <RichText text={SLLAPP_TEAM} />
             </p>
             <div className="row">
               <a

@@ -1,5 +1,7 @@
 import { PROJECTS_BY_ID, type ProjectId } from '@/content/projects';
+import { HERO_LEAD } from '@/content/site';
 import type { ReactNode } from 'react';
+import { RichText } from '@/components/ui/RichText';
 import { Scramble } from '@/components/ui/Scramble';
 import { StarIcon } from '@/components/ui/StarIcon';
 import { TerminalButton } from '@/components/ui/TerminalButton';
@@ -58,12 +60,7 @@ export function Hero() {
             </span>
           </h1>
           <p className={`${styles.lead} rv`}>
-            Most of my experience is in <a href="#stack">Java &amp; Spring</a>. I built{' '}
-            <a href="#work">HourForge</a> alone and run it in production. For <a href="#serwio">Serwio</a> I
-            designed a PostgreSQL schema split into six clear areas, and the backend on top of it. On{' '}
-            <a href="#sll">SLLAPP</a> I worked with a team and wrote the backend that connects their parts:
-            the camera, the game and the AI model. I also built <a href="#game">a game from scratch</a> in
-            plain Java, with no game engine.
+            <RichText text={HERO_LEAD} />
           </p>
           <LiveBar />
           <div className={`row ${styles.actions} rv`}>

@@ -125,7 +125,7 @@ Główne pliki to [`content/site.ts`](web/src/content/site.ts), [`content/projec
 
 - [x] Wydzielić wspólne dane profilu, kontaktu i adresu strony, korzystając z istniejącej definicji `CONTACT`.
 - [x] Zastąpić powtarzające się adresy repozytoriów, linki do aplikacji i zasobów odwołaniami do istniejących danych projektów.
-- [ ] Przenieść wspólne fragmenty opisów sekcji i `digest.ts` do deklaratywnych danych. Tam, gdzie JSX wymaga linków lub wyróżnień, zastosować prostą reprezentację umożliwiającą zarówno renderowanie, jak i zapis tekstowy.
+- [x] Przenieść wspólne fragmenty opisów sekcji i `digest.ts` do deklaratywnych danych. Tam, gdzie JSX wymaga linków lub wyróżnień, zastosować prostą reprezentację umożliwiającą zarówno renderowanie, jak i zapis tekstowy.
 - [x] Ujednolicić rejestr projektów i powiązania z `project-pages.ts`. Uporządkować identyfikatory projektów i statusy oraz typy kluczy powiązanych zasobów.
 - [x] Rozdzielić właściwości danych projektów od kolorów CSS i innych informacji używanych wyłącznie do prezentacji.
 - [ ] W razie wzrostu katalogu projektów podzielić deklaracje na grupy, zachowując jeden publiczny rejestr i istniejące funkcje dostępu.

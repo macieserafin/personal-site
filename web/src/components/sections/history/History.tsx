@@ -1,3 +1,4 @@
+import { HISTORY_TEXT } from '@/content/site';
 import { Ledger } from './Ledger';
 import { YearLog } from './YearLog';
 import styles from './History.module.css';
@@ -10,7 +11,7 @@ export function History() {
         <b>~/history</b> $ git log --graph --all
       </div>
       <h2 className="rv">School and work so far.</h2>
-      <p className={`${styles.sub} rv`}>Since 2021 I&apos;ve studied and worked at the same time.</p>
+      <p className={`${styles.sub} rv`}>{HISTORY_TEXT}</p>
       <Ledger />
       <YearLog />
     </section>

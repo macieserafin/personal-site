@@ -1,6 +1,7 @@
 import { LiveText } from '@/components/ui/LiveText';
 import { Scramble } from '@/components/ui/Scramble';
 import { CONTACT } from '@/content/profile';
+import { CONTACT_TEXT } from '@/content/site';
 import styles from './Contact.module.css';
 
 /** Closing call to action. */
@@ -11,7 +12,7 @@ export function Contact() {
         <Scramble text="Get in touch." />
       </h2>
       <p className="p rv" style={{ marginTop: '1.375rem' }}>
-        I&apos;m looking for an internship or my first backend role.
+        {CONTACT_TEXT}
       </p>
       <a className={`${styles.mail} rv`} href={`mailto:${CONTACT.email}`}>
         {CONTACT.email}

@@ -1,7 +1,7 @@
 import { OpenButton } from '@/components/ui/OpenButton';
 import { GameFilm } from './GameFilm';
 import styles from './Game.module.css';
-import { GAME_SCALE } from '@/content/site';
+import { GAME_ORIGIN, GAME_SCALE, GAME_TAGLINE, GAME_TEXT } from '@/content/site';
 import { SISYPHUS_DEMO } from '@/content/game';
 import { PROJECTS_BY_ID, projectScreens } from '@/content/projects';
 
@@ -28,14 +28,8 @@ export function Game() {
           {/* eslint-disable-next-line @next/next/no-img-element -- static export; preserve pixel art */}
           <img className="pix" src="/title.webp" alt="Sisyphus the Mushroom" />
         </OpenButton>
-        <div className={`${styles.tag} rv`}>
-          Fall in the forest, wake up in the village and head back out stronger.
-        </div>
-        <p className={`p ${styles.text} rv`}>
-          A top-down pixel-art action RPG I&apos;m building alone in plain Java, with no game engine. The game
-          loop, rendering, lighting and audio mixer are mine, and so are the editors and generators I make the
-          maps and story scenes with.
-        </p>
+        <div className={`${styles.tag} rv`}>{GAME_TAGLINE}</div>
+        <p className={`p ${styles.text} rv`}>{GAME_TEXT}</p>
         {/* the scale, for recruiters: every number comes from the game's repository */}
         <ul className={`${styles.scale} rv`}>
           {GAME_SCALE.map(([value, label]) => (
@@ -45,10 +39,7 @@ export function Game() {
             </li>
           ))}
         </ul>
-        <p className={`${styles.origin} rv`}>
-          I started the game in 2024 and wrote its core by hand, before I worked with AI tools: the game loop,
-          camera, collisions, combat and dialogue.
-        </p>
+        <p className={`${styles.origin} rv`}>{GAME_ORIGIN}</p>
         <div className={`row ${styles.actions} rv`}>
           <a className="btn w" href={SISYPHUS_DEMO}>
             Download demo ↓
