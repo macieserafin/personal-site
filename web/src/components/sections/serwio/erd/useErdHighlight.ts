@@ -1,8 +1,8 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import type { LinkShape } from '@/lib/erd/geometry';
-import { GROUPS } from '@/lib/erd/groups';
+import type { LinkShape } from './geometry';
+import { GROUPS } from './groups';
 import { MY_PART, tablesOf } from './myPart';
 
 export type Pin = { kind: 'group'; id: string } | { kind: 'part'; index: number } | null;

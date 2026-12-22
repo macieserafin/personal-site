@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fuzzy, search } from '@/lib/fuzzy';
+import { fuzzy, search } from '@/features/spotlight/fuzzy';
 
 const NAMES = ['text-novel-engine', 'serwio', 'hourforge', 'sisyphus-the-mushroom', 'Copy email address'];
 const find = (query: string) => search(query, NAMES, (name) => ({ title: name })).map((r) => r.item);

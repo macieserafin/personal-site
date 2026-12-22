@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import type { Diagram } from '@/lib/erd/geometry';
+import type { Diagram } from './geometry';
 
 export type View = { k: number; x: number; y: number };
 

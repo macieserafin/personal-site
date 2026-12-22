@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState, type KeyboardEvent, type RefObject } from 'react';
-import { search } from '@/lib/fuzzy';
+import { search } from './fuzzy';
 import { useSpotlight, useSpotlightActions } from './SpotlightProvider';
 import { useSpotlightItems, type SpotlightItem } from './useSpotlightItems';
 

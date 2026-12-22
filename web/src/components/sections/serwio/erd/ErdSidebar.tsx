@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 import { OpenButton } from '@/features/windows/OpenButton';
 import { PROJECTS_BY_ID } from '@/content/projects';
-import { groupOf } from '@/lib/erd/groups';
+import { groupOf } from './groups';
 import { MY_PART, tablesOf } from './myPart';
 import type { Pin } from './useErdHighlight';
 import styles from './ErdWindow.module.css';

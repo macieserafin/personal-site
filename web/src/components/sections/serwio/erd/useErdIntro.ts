@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect, useState, type RefObject } from 'react';
-import { GROUPS } from '@/lib/erd/groups';
 import { onFirstView } from '@/lib/onFirstView';
+import { GROUPS } from './groups';
 
 export type LinkDraw = 'hidden' | 'armed' | 'drawing' | 'done';
 

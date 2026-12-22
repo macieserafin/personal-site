@@ -196,7 +196,7 @@ Punkt wyjścia stanowią [`OsProvider.tsx`](https://github.com/macieserafin/pers
 - [x] Przejrzeć `activity/terrain.ts`, oddzielając czystą geometrię od interakcji i cyklu renderowania canvas, jeśli granice te uproszczą kod. Zachować informację licencyjną towarzyszącą istniejącej implementacji.
 - [x] Uporządkować `components/ui/`. Komponenty takie jak `StatusDot`, `OpenButton` czy `TerminalButton` powinny otrzymywać stan lub akcje przez propsy albo znaleźć się w odpowiadających im modułach.
 - [x] Przejrzeć `CountUp`, `LiveNumber`, `Scramble` i powiązanie ze stanem bootowania. Współdzielić istniejące mechanizmy tylko w miejscach, w których rzeczywiście mają takie same zasady działania.
-- [ ] Przenosić lokalną logikę i hooki bliżej modułu, który jest ich jedynym konsumentem.
+- [x] Przenosić lokalną logikę i hooki bliżej modułu, który jest ich jedynym konsumentem.
 
 **Kryterium ukończenia** – komponenty widoków koordynują składanie interfejsu, a niezależne obliczenia, gesty i mechanizmy stanu mają własne czytelne granice. Podział pozwala wskazać właściwe miejsce zmiany na podstawie jej zakresu. Wielkość pliku pozostaje wskazówką pomocniczą.
 

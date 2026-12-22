@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
-import type { TableBox } from '@/lib/erd/geometry';
-import { groupOf } from '@/lib/erd/groups';
-import type { ErdRel } from '@/lib/erd/parse';
+import type { TableBox } from './geometry';
+import { groupOf } from './groups';
+import type { ErdRel } from './parse';
 import styles from './ErdWindow.module.css';
 
 /** The panel over the canvas with the selected table's columns and relations; empty without a selection. */

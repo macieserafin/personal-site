@@ -52,30 +52,3 @@ export function toActivity(raw: unknown): Activity {
 export function dayAt(index: number, length: number, end: string): Date {
   return new Date(Date.parse(`${end}T00:00:00Z`) - (length - 1 - index) * 86_400_000);
 }
-
-/** Contributions per Monday-to-Sunday week, oldest first. */
-export function weekTotals(days: number[], end: string): number[] {
-  const offset = (dayAt(0, days.length, end).getUTCDay() + 6) % 7;
-  const weeks: number[] = [];
-  days.forEach((n, i) => {
-    const week = Math.floor((i + offset) / 7);
-    weeks[week] = (weeks[week] ?? 0) + n;
-  });
-  return weeks;
-}
-
-export function activityStats(days: number[], end: string) {
-  let total = 0;
-  let activeDays = 0;
-  let best = 0;
-  days.forEach((n, i) => {
-    total += n;
-    if (n > 0) activeDays++;
-    if (n > days[best]!) best = i;
-  });
-  return {
-    total,
-    activeDays,
-    best: { date: dayAt(best, days.length, end).toISOString().slice(0, 10), count: days[best] ?? 0 },
-  };
-}

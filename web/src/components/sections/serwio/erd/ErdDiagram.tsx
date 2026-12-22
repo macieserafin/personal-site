@@ -1,6 +1,6 @@
 import type { CSSProperties, RefObject } from 'react';
-import type { Diagram, TableBox } from '@/lib/erd/geometry';
-import { GROUPS, groupOf, HEADER_HEIGHT, ROW_HEIGHT } from '@/lib/erd/groups';
+import type { Diagram, TableBox } from './geometry';
+import { GROUPS, groupOf, HEADER_HEIGHT, ROW_HEIGHT } from './groups';
 import type { useErdGestures } from './useErdGestures';
 import type { LinkDraw } from './useErdIntro';
 import type { View } from './useErdViewport';

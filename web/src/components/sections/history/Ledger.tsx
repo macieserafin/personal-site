@@ -7,7 +7,6 @@ import { LiveText } from '@/features/live-data/LiveText';
 import { AFTER_NOW, FIRST_YEAR, LEDGER, type LedgerRow } from '@/content/history';
 import { sectionHref } from '@/content/sections';
 import { useWindowActions } from '@/features/windows/WindowsProvider';
-import { yearFraction } from '@/lib/calendar';
 import { onFirstView } from '@/lib/onFirstView';
 import styles from './History.module.css';
 import { KIND_COLOR } from './kindColor';
@@ -20,6 +19,11 @@ type Timeline = {
   ticks: number[];
   scale: number[];
 };
+
+/** Year as a number with month precision, for the history timeline (Nov 2026 → 2026.83). */
+function yearFraction(date: Date): number {
+  return date.getFullYear() + date.getMonth() / 12;
+}
 
 /** The track runs from FIRST_YEAR to a little after today, so "now" moves with the calendar. */
 function timeline(today: Date): Timeline {
