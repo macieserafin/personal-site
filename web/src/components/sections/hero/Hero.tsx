@@ -1,4 +1,4 @@
-import { PROJECTS_BY_ID } from '@/content/projects';
+import { PROJECTS_BY_ID, type ProjectId } from '@/content/projects';
 import type { ReactNode } from 'react';
 import { Scramble } from '@/components/ui/Scramble';
 import { StarIcon } from '@/components/ui/StarIcon';
@@ -129,7 +129,7 @@ function PeekWindow({
   image,
 }: {
   href: string;
-  name: string;
+  name: ProjectId;
   title: string;
   meta: string;
   image?: string;
@@ -147,7 +147,7 @@ function PeekWindow({
       <div
         className={styles.peekImage}
         style={{
-          backgroundImage: `url(${image ?? PROJECTS_BY_ID[name]!.image})`,
+          backgroundImage: `url(${image ?? PROJECTS_BY_ID[name].image})`,
           backgroundPosition: image ? 'center' : undefined,
         }}
       />

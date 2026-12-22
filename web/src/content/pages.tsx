@@ -20,6 +20,7 @@ import {
 } from './game';
 import { README_INTRO, README_SECTIONS, README_TITLE } from './readme';
 import {
+  findProject,
   PROJECT_IMAGE_WINDOW_PREFIX,
   PROJECTS_BY_ID,
   STATUS_COLOR,
@@ -29,7 +30,7 @@ import {
 
 export type WindowPage = { title: string; body: ReactNode; imageRatio?: number; imageControls?: boolean };
 
-const sisyphus = PROJECTS_BY_ID['sisyphus-the-mushroom']!;
+const sisyphus = PROJECTS_BY_ID['sisyphus-the-mushroom'];
 
 // The exported desktop screenshots are 16:10. These originals have different proportions.
 const IMAGE_RATIOS: Partial<Record<string, number>> = {
@@ -173,7 +174,7 @@ export const PAGES: Record<string, WindowPage> = {
   },
 };
 
-function Chips({ items }: { items: string[] }) {
+function Chips({ items }: { items: readonly string[] }) {
   return (
     <div className="chips">
       {items.map((item) => (
@@ -260,7 +261,7 @@ export function resolveWindow(key: string, item?: string): WindowPage | null {
       : null;
   }
   if (key.startsWith(PROJECT_IMAGE_WINDOW_PREFIX)) {
-    const project = PROJECTS_BY_ID[key.slice(PROJECT_IMAGE_WINDOW_PREFIX.length)];
+    const project = findProject(key.slice(PROJECT_IMAGE_WINDOW_PREFIX.length));
     if (!project || project.mediaLayout === 'hidden') return null;
     const screen = projectScreens(project).find((view) => view.src === item);
     if (!screen) return null;
@@ -268,6 +269,6 @@ export function resolveWindow(key: string, item?: string): WindowPage | null {
   }
   const page = PAGES[key];
   if (page) return page;
-  const project = PROJECTS_BY_ID[key];
+  const project = findProject(key);
   return project ? projectPage(project) : null;
 }

@@ -1,7 +1,8 @@
 export type ProjectTag = 'java' | 'web' | 'php' | 'game';
+/** completed = a delivered team project, complete = a finished own project. */
 export type ProjectStatus = 'live' | 'deployed' | 'demo' | 'in progress' | 'completed' | 'complete' | 'v1';
 
-export type Project = {
+type ProjectData = {
   id: string;
   /** Finder name (kebab-case) */
   name: string;
@@ -17,19 +18,22 @@ export type Project = {
   /** opens the game page instead of a generic project window */
   game?: boolean;
   description: string;
-  sections?: { title: string; items: string[] }[];
+  sections?: readonly { title: string; items: readonly string[] }[];
   image: string;
   imageCaption: string;
   imagePreview?: string;
-  views?: { src: string; caption: string }[];
+  views?: readonly { src: string; caption: string }[];
   mediaLayout?: 'wide' | 'compact' | 'hidden';
-  links?: { label: string; href: string }[];
-  tech?: string[];
+  links?: readonly { label: string; href: string }[];
+  tech?: readonly string[];
 };
+
+export type ProjectId = (typeof ALL)[number]['id'];
+export type Project = Omit<ProjectData, 'id'> & { id: ProjectId };
 
 const GH = 'https://github.com/macieserafin/';
 
-const ALL: Project[] = [
+const ALL = [
   {
     id: 'hourforge',
     name: 'hourforge',
@@ -504,10 +508,10 @@ const ALL: Project[] = [
     ],
     tech: ['Java', 'Swing UI', 'Gradle', 'Engine Architecture', 'State Management', 'Runtime Compilation'],
   },
-];
+] as const satisfies readonly ProjectData[];
 
 /** Projects shown first, in this order; the rest keep their order after them. */
-const ORDER = [
+const ORDER: readonly ProjectId[] = [
   'hourforge',
   'serwio',
   'sisyphus-the-mushroom',
@@ -517,27 +521,26 @@ const ORDER = [
   'currency-monitor',
   'text-novel-engine',
 ];
-export const FEATURED = new Set([
+export const FEATURED: ReadonlySet<ProjectId> = new Set([
   'hourforge',
   'serwio',
   'sisyphus-the-mushroom',
   'sllapp-sign-language-learning-game',
 ]);
 
-const rank = (id: string) => {
+const rank = (id: ProjectId) => {
   const i = ORDER.indexOf(id);
   return i < 0 ? 99 : i;
 };
 
-export const PROJECTS: Project[] = [...ALL].sort((a, b) => rank(a.id) - rank(b.id));
+export const PROJECTS: readonly Project[] = [...ALL].sort((a, b) => rank(a.id) - rank(b.id));
 export const MAIN_PROJECTS = PROJECTS.filter((p) => !p.learning);
 export const LEARNING_PROJECTS = PROJECTS.filter((p) => p.learning);
-export const PROJECTS_BY_ID = Object.fromEntries(PROJECTS.map((p) => [p.id, p])) as Record<
-  string,
-  Project
-> & {
-  serwio: Project & { description: string };
+export const PROJECTS_BY_ID = Object.fromEntries(PROJECTS.map((p) => [p.id, p])) as {
+  [P in (typeof ALL)[number] as P['id']]: Project & P;
 };
+/** For keys that are only known at run time. */
+export const findProject = (id: string): Project | undefined => PROJECTS.find((p) => p.id === id);
 
 export const STATUS_COLOR: Record<ProjectStatus, string> = {
   live: 'var(--ok)',
