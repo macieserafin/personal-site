@@ -19,7 +19,6 @@
   border-radius: 6px;
   padding: 18px;
   background: rgba(10, 10, 11, 0.8);
-  transition: border-color 0.3s;
   display: flex;
   flex-direction: column;
   overflow: hidden;
