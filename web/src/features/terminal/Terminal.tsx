@@ -1,129 +1,29 @@
 'use client';
 
-import {
-  Fragment,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  type KeyboardEvent,
-  type ReactNode,
-} from 'react';
+import { useEffect, useRef, type KeyboardEvent } from 'react';
 import { useSpotlight } from '@/features/spotlight/SpotlightProvider';
-import { useWindowActions, useWindows } from '@/features/windows/WindowsProvider';
-import type { Block, Part } from './blocks';
-import { COMMANDS, complete, HELP_GROUPS, runCommand } from './commands';
+import { useWindows } from '@/features/windows/WindowsProvider';
 import { useTerminal, useTerminalActions } from './TerminalProvider';
+import { PromptLabel, TerminalOutput } from './TerminalOutput';
+import { useTerminalSession } from './useTerminalSession';
 import styles from './Terminal.module.css';
-
-type Entry = { id: number; content: ReactNode };
-
-const EFFECT_DELAY_MS = 300;
-const AUTO_TYPE = 'help';
 
 /** Drop-down "quake" terminal with real commands, history (↑ ↓) and Tab completion. */
 export function Terminal() {
-  const { open: terminalOpen, pendingCommand } = useTerminal();
-  const { toggle: toggleTerminal, clearPendingCommand } = useTerminalActions();
+  const { open: terminalOpen } = useTerminal();
+  const { toggle: toggleTerminal } = useTerminalActions();
   const { open: spotlightOpen } = useSpotlight();
   const windows = useWindows();
-  const { open: openWindow } = useWindowActions();
-  const [entries, setEntries] = useState<Entry[]>([]);
-  const [input, setInput] = useState('');
-  const [history, setHistory] = useState<string[]>([]);
-  const [historyIndex, setHistoryIndex] = useState(0);
-  const [started, setStarted] = useState(false);
-  const startedRef = useRef(false);
-  const pendingRef = useRef(pendingCommand);
-  useEffect(() => {
-    pendingRef.current = pendingCommand;
-  }, [pendingCommand]);
-  const nextId = useRef(0);
+  const { entries, started, input, setInput, submit, completeInput, previous, next } = useTerminalSession();
   const outputRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const print = useCallback((content: ReactNode) => {
-    const id = nextId.current++;
-    setEntries((list) => [...list, { id, content }]);
-    return id;
-  }, []);
-  const replace = (id: number, content: ReactNode) =>
-    setEntries((list) => list.map((e) => (e.id === id ? { id, content } : e)));
-
-  const run = useCallback(
-    async (command: string) => {
-      print(<Prompt>{command}</Prompt>);
-      if (!command) return;
-      const result = runCommand(command);
-      if (result.kind === 'clear') return setEntries([]);
-      if (result.kind === 'exit') return toggleTerminal(false);
-      if (result.kind === 'output') {
-        print(<Blocks blocks={result.blocks} />);
-        const effect = result.effect;
-        if (effect)
-          setTimeout(() => {
-            toggleTerminal(false);
-            if (effect.type === 'open') openWindow(effect.key);
-          }, EFFECT_DELAY_MS);
-        return;
-      }
-      const id = print(<Blocks blocks={[result.pending]} />);
-      try {
-        replace(id, <Blocks blocks={await result.run()} />);
-      } catch (e) {
-        const message = e instanceof Error ? e.message : String(e);
-        replace(id, <span className={styles.r}>error: {message} (offline or rate-limited)</span>);
-      }
-    },
-    [openWindow, print, toggleTerminal],
-  );
-
-  // first open: greet, then type "help" by itself; any change among the windows also brings focus back to the
-  // prompt, hence `windows` in the dependencies
+  // the prompt takes focus when the terminal opens, and again after any change among the windows
   useEffect(() => {
     if (!terminalOpen) return;
     const focus = setTimeout(() => inputRef.current?.focus({ preventScroll: true }), 60);
-    if (startedRef.current) return () => clearTimeout(focus);
-    startedRef.current = true;
-    let typed = 0;
-    let timer: ReturnType<typeof setTimeout> = setTimeout(() => {
-      setStarted(true);
-      print(<span className={styles.m}>Last login: {new Date().toDateString()} on ttys001</span>);
-      // a command sent from the dock replaces the self-typed help on first open
-      if (!pendingRef.current) timer = setTimeout(typeNext, 350);
-    }, 0);
-    const typeNext = () => {
-      if (typed < AUTO_TYPE.length) {
-        typed += 1;
-        setInput(AUTO_TYPE.slice(0, typed));
-        timer = setTimeout(typeNext, 45 + Math.random() * 40);
-      } else {
-        timer = setTimeout(() => {
-          setInput('');
-          setHistory((h) => [...h, AUTO_TYPE]);
-          setHistoryIndex((i) => i + 1);
-          void run(AUTO_TYPE);
-        }, 250);
-      }
-    };
-    return () => {
-      clearTimeout(focus);
-      clearTimeout(timer);
-    };
-  }, [terminalOpen, print, run, windows]);
-
-  // run a command queued by the dock once the prompt exists
-  useEffect(() => {
-    if (!terminalOpen || !started || !pendingCommand) return;
-    const command = pendingCommand;
-    const timer = setTimeout(() => {
-      clearPendingCommand();
-      setHistory((h) => [...h, command]);
-      setHistoryIndex((i) => i + 1);
-      void run(command);
-    }, 0);
-    return () => clearTimeout(timer);
-  }, [terminalOpen, started, pendingCommand, clearPendingCommand, run]);
+    return () => clearTimeout(focus);
+  }, [terminalOpen, windows]);
 
   useEffect(() => {
     const out = outputRef.current;
@@ -137,33 +37,14 @@ export function Terminal() {
       toggleTerminal(false);
     } else if (e.key === 'Tab') {
       e.preventDefault();
-      const matches = complete(input);
-      if (matches.length === 1) setInput(matches[0]!);
-      else if (matches.length > 1) print(<span className={styles.m}>{matches.join('   ')}</span>);
+      completeInput();
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
-      if (historyIndex > 0) {
-        setHistoryIndex(historyIndex - 1);
-        setInput(history[historyIndex - 1] ?? '');
-      }
+      previous();
     } else if (e.key === 'ArrowDown') {
       e.preventDefault();
-      if (historyIndex < history.length - 1) {
-        setHistoryIndex(historyIndex + 1);
-        setInput(history[historyIndex + 1] ?? '');
-      } else {
-        setHistoryIndex(history.length);
-        setInput('');
-      }
-    } else if (e.key === 'Enter') {
-      const command = input.trim();
-      setInput('');
-      if (command) {
-        setHistory((h) => [...h, command]);
-        setHistoryIndex(history.length + 1);
-      }
-      void run(command);
-    }
+      next();
+    } else if (e.key === 'Enter') submit();
   };
 
   return (
@@ -194,9 +75,7 @@ export function Terminal() {
         ref={outputRef}
         onClick={() => inputRef.current?.focus({ preventScroll: true })}
       >
-        {entries.map((e) => (
-          <div key={e.id}>{e.content}</div>
-        ))}
+        <TerminalOutput entries={entries} />
         {started && (
           <div>
             <PromptLabel />{' '}
@@ -212,124 +91,6 @@ export function Terminal() {
             />
           </div>
         )}
-      </div>
-    </div>
-  );
-}
-
-function PromptLabel() {
-  return (
-    <>
-      <span className={styles.u}>visitor@serafin-os</span> <span className={styles.p}>~</span>{' '}
-      <span className={styles.m}>%</span>
-    </>
-  );
-}
-
-function Prompt({ children }: { children: string }) {
-  return (
-    <>
-      <PromptLabel /> <span>{children}</span>
-    </>
-  );
-}
-
-function Parts({ parts }: { parts: Part[] }) {
-  return (
-    <>
-      {parts.map((part, i) =>
-        part.tone ? (
-          <span key={i} className={styles[part.tone]}>
-            {part.text}
-          </span>
-        ) : (
-          <span key={i}>{part.text}</span>
-        ),
-      )}
-    </>
-  );
-}
-
-function Blocks({ blocks }: { blocks: Block[] }) {
-  return (
-    <>
-      {blocks.map((block, i) => {
-        switch (block.kind) {
-          case 'line':
-            return (
-              <div key={i}>
-                <Parts parts={block.parts} />
-              </div>
-            );
-          case 'help':
-            return <Help key={i} />;
-          case 'table':
-            return (
-              <div key={i} className={styles.table}>
-                {block.items.map((item, j) => (
-                  <span key={j}>
-                    <Parts parts={item} />
-                  </span>
-                ))}
-              </div>
-            );
-          case 'keyValue':
-            return (
-              <div key={i} className={styles.keyValue}>
-                {block.rows.map(([k, v], j) => (
-                  <span key={j} style={{ display: 'contents' }}>
-                    <span>
-                      <Parts parts={k} />
-                    </span>
-                    <span>
-                      <Parts parts={v} />
-                    </span>
-                  </span>
-                ))}
-              </div>
-            );
-        }
-      })}
-    </>
-  );
-}
-
-function Help() {
-  return (
-    <div className={styles.help}>
-      {HELP_GROUPS.map((group) => (
-        <Fragment key={group}>
-          <div className={styles.group}>{group}</div>
-          {COMMANDS.map(({ name, help }) =>
-            help?.group === group ? (
-              <div key={name} className={styles.helpRow}>
-                <b>
-                  {help.usage ?? name}
-                  {help.args && <em> {help.args}</em>}
-                </b>
-                <span>
-                  {help.text}
-                  {help.example && <span className={styles.w}>{help.example}</span>}
-                </span>
-              </div>
-            ) : null,
-          )}
-        </Fragment>
-      ))}
-      <div className={styles.tips}>
-        <span>
-          <kbd>tab</kbd> autocomplete
-        </span>
-        <span>
-          <kbd>↑</kbd>
-          <kbd>↓</kbd> history
-        </span>
-        <span>
-          <kbd>`</kbd> close
-        </span>
-        <span>
-          <kbd>⌘K</kbd> spotlight
-        </span>
       </div>
     </div>
   );
