@@ -24,6 +24,8 @@ type Props = {
 
 /** One row of the results. */
 export function SpotlightResult({ item, at, selected, answer, onPointerMove, onPick, onShowActions }: Props) {
+  // most items ask nothing: their detail is there from the start
+  const waiting = !!item.ask && answer === item.ask.waiting;
   return (
     <div
       className={styles.item}
@@ -38,7 +40,7 @@ export function SpotlightResult({ item, at, selected, answer, onPointerMove, onP
       </span>
       <span className={styles.meta}>
         {(answer ?? item.detail) && (
-          <small className={styles.detail} data-waiting={answer === item.ask?.waiting || undefined}>
+          <small className={styles.detail} data-waiting={waiting || undefined}>
             {answer ?? item.detail}
           </small>
         )}
