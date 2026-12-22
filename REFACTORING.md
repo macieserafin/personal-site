@@ -282,7 +282,7 @@ Największą wartość przyniosą etapy 1–3. Domykają one zidentyfikowane w a
 - Etap 5: `lib/live/{sources,store,fields,snapshot}.ts` zostają w `lib/`, bo korzystają z nich także skrypt snapshotu i eksport tekstowy. Część przeglądarkowa (odświeżanie, konteksty, liczby i teksty live) jest w `features/live-data/`.
 - Etap 5: pomiar hourforge.pl ma osobny kontekst, więc co 30 s odświeżają się tylko miejsca, które go pokazują. `useLiveData` usunięto na rzecz `useLive(klucz)` i `usePing()`.
 - Etap 5: generator tekstów (`digest.ts`) przeniesiono z `content/` do `components/seo/`, bo jest kodem, a nie treścią.
-- Do decyzji właściciela: w Spotlight opis pozycji „Last CI run” pulsuje jak oczekująca odpowiedź, choć na nic nie czeka. Tak działała wersja sprzed refaktoryzacji.
+- W Spotlight opis pozycji „Last CI run” pulsował jak oczekująca odpowiedź, choć na nic nie czekał. Tak działała też wersja sprzed refaktoryzacji. Poprawiono po jej zakończeniu, decyzją właściciela.
 - Etap 6: okno ERD jest w `sections/serwio/erd/` razem z parserem, geometrią i grupami, bo nikt inny ich nie używa. CSS zostaje w jednym module, ponieważ `postcss/px-to-rem.cjs` rozpoznaje reguły diagramu po nazwie klasy `.svg`.
 - Etap 6: wspólny jest tylko mechanizm „uruchom raz, gdy element pierwszy raz się pojawi” (`lib/onFirstView.ts`). `LiveNumber` i `Scramble` mają różne zasady animacji i pozostają osobne. Nieużywany `CountUp` usunięto.
 - Etap 6: `terrain.LICENSE.txt` jest bez zmian, a oba pliki powstałe z `terrain.ts` mają pełną informację o autorze i licencji.
