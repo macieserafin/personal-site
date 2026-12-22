@@ -112,7 +112,7 @@ web/
 | 4    | Nawigacja, terminal i wyszukiwanie                | Średni    | Średni | 1–3       | Ukończony                             |
 | 5    | Wydzielenie obsługi danych live                   | Średni    | Średni | 1–3       | Ukończony                             |
 | 6    | Podział złożonych komponentów i uporządkowanie UI | Średni    | Duży   | 2–5       | Ukończony                             |
-| 7    | Style, zasoby i dane generowane                   | Niski     | Średni | 6         | Do zrobienia                          |
+| 7    | Style, zasoby i dane generowane                   | Niski     | Średni | 6         | Ukończony                             |
 | 8    | Końcowy przegląd i dokumentacja architektury      | Średni    | Mały   | 1–7       | Do zrobienia                          |
 
 Nakład jest orientacyjny i opisuje względną wielkość zmian w kodzie. Każdy etap powinien zakończyć się działającym, możliwym do osobnego sprawdzenia stanem projektu. W etapie 7 zadania można realizować wybiórczo, zależnie od korzyści dla utrzymania kodu.
@@ -206,7 +206,7 @@ Punkt wyjścia stanowią [`OsProvider.tsx`](https://github.com/macieserafin/pers
 
 - [x] Uporządkować `globals.css` w zakresie tokenów, stylów bazowych i współdzielonych klas. Relacje między stylami wspólnymi a CSS Modules powinny być łatwe do zrozumienia.
 - [x] Przejrzeć powielone breakpointy, style inline i wartości liczbowe. Ustalić spójne zasady dotyczące jednostek w CSS i kodzie TypeScript, uwzględniając plugin `postcss/px-to-rem.cjs` oraz układ diagramu ERD.
-- [ ] Podzielić zasoby `public/` tematycznie, jeżeli uprości to ich lokalizowanie. Sprawdzić ścieżki w JSX, CSS, danych projektów, metadanych i eksportowanych plikach. Zachować publiczne adresy zewnętrznie wykorzystywanych zasobów lub obsłużyć ich migrację świadomie.
+- [x] Podzielić zasoby `public/` tematycznie, jeżeli uprości to ich lokalizowanie. Sprawdzić ścieżki w JSX, CSS, danych projektów, metadanych i eksportowanych plikach. Zachować publiczne adresy zewnętrznie wykorzystywanych zasobów lub obsłużyć ich migrację świadomie. _Pominięte świadomie, zob. dziennik._
 - [x] Oddzielić zapis danych pobieranych przez `scripts/snapshot.ts` od śledzonej kopii awaryjnej. Ustalić jednolity sposób rozwiązywania snapshotu przez build i dev server, zachowując możliwość budowania z ostatnimi poprawnymi danymi.
 - [x] Zweryfikować konfigurację GitHub Actions po reorganizacji ścieżek i procesu snapshotu.
 
@@ -284,3 +284,7 @@ Największą wartość przyniosą etapy 1–3. Domykają one zidentyfikowane w a
 - Etap 6: okno ERD jest w `sections/serwio/erd/` razem z parserem, geometrią i grupami, bo nikt inny ich nie używa. CSS zostaje w jednym module, ponieważ `postcss/px-to-rem.cjs` rozpoznaje reguły diagramu po nazwie klasy `.svg`.
 - Etap 6: wspólny jest tylko mechanizm „uruchom raz, gdy element pierwszy raz się pojawi” (`lib/onFirstView.ts`). `LiveNumber` i `Scramble` mają różne zasady animacji i pozostają osobne. Nieużywany `CountUp` usunięto.
 - Etap 6: `terrain.LICENSE.txt` jest bez zmian, a oba pliki powstałe z `terrain.ts` mają pełną informację o autorze i licencji.
+- Etap 7: style globalne są w `src/styles/` (fonty, tokeny, baza, klasy wspólne). Obowiązuje zasada: klasa z CSS Module nie ustawia właściwości, którą na tym samym elemencie ustawia klasa wspólna. Zasady jednostek i breakpointu opisuje sekcja „Styles” w `web/README.md`.
+- Etap 7: statyczne style inline przeniesiono do modułów. Wyjątkiem jest podpis certyfikatu (12 px), który w arkuszu zostałby przeliczony na rem i zmieniłby wygląd na dużych ekranach. Próg układu kompaktowego w TypeScript jest teraz taki sam jak w CSS (do 1000 px włącznie).
+- Etap 7: `public/` zostaje bez podziału. Zrzuty są już w `shots/`, fonty w `fonts/`, a w katalogu głównym leży kilkanaście plików używanych w kodzie. Przeniesienie zmieniłoby publiczne adresy (np. `/photo.webp` z JSON-LD, `/og.png`, `/ccna.pdf`) bez wyraźnej korzyści.
+- Etap 7: build zapisuje świeże dane do ignorowanego `web/.snapshot/`, a śledzone kopie w `src/content/snapshot/` są zapasem. O wyborze decyduje jedna reguła w `tsconfig.json`. Pull requesty budują odtąd także eksport statyczny.
