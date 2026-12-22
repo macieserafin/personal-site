@@ -38,7 +38,7 @@ export function LiveBar() {
         <span className={styles.item}>
           ping <b>{value(ms !== null ? `${ms} ms` : '-')}</b>
         </span>
-        <em id="livets">{checkedAt ? formatTime(checkedAt) : ''}</em>
+        <em>{checkedAt ? formatTime(checkedAt) : ''}</em>
       </div>
       <div className={`${styles.liverow} ${styles.github}`}>
         <a className={`${styles.ghName} ext`} href={CONTACT.github} target="_blank" rel="noopener">

@@ -167,9 +167,7 @@ export function Portrait() {
       <canvas ref={canvasRef} />
       <figcaption>
         <span>~/me.png</span>
-        <span id="pmode">
-          {dotCount === null ? '' : `rendered from ${dotCount.toLocaleString('en')} dots`}
-        </span>
+        <span>{dotCount === null ? '' : `rendered from ${dotCount.toLocaleString('en')} dots`}</span>
       </figcaption>
     </figure>
   );

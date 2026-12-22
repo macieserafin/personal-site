@@ -13,7 +13,6 @@ export const FIELDS = {
   'hf.playwrightTests': field('hf.tests', (v) => v?.playwright),
   'sll.myCommits': field('sll.commits', (v) => v?.mine),
   'sll.allCommits': field('sll.commits', (v) => v?.total),
-  'sll.people': field('sll.commits', (v) => v?.people),
   'serwio.myCommits': field('serwio.commits', (v) => v?.mine),
   'serwio.allCommits': field('serwio.commits', (v) => v?.total),
 };

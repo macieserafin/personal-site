@@ -70,7 +70,7 @@ export function HourForgeStatus() {
   return (
     <div className={styles.status} data-testid="hf-status" data-stale={ci.stale || undefined}>
       <div className={styles.statusRow} data-testid="hf-ci">
-        <span className={styles.statusKey}>ci · main</span>
+        <span>ci · main</span>
         {run && state ? (
           <a href={run.url} target="_blank" rel="noopener" className={styles.statusValue}>
             <b className={styles[state.tone]}>
@@ -88,12 +88,7 @@ export function HourForgeStatus() {
         )}
       </div>
       <div className={styles.statusRow} data-testid="hf-ping">
-        <a
-          className={`${styles.statusKey} ext`}
-          href={PROJECTS_BY_ID.hourforge.href}
-          target="_blank"
-          rel="noopener"
-        >
+        <a className="ext" href={PROJECTS_BY_ID.hourforge.href} target="_blank" rel="noopener">
           hourforge.pl
         </a>
         <span className={styles.statusValue}>

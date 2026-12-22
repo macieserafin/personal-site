@@ -6,17 +6,15 @@ const STAR_PATH = 'M12 2.6l2.75 5.95 6.5.72-4.85 4.4 1.36 6.4L12 16.8l-5.76 3.27
 export function StarIcon({
   label,
   twinkle = false,
-  className = '',
   style,
 }: {
   label?: string;
   twinkle?: boolean;
-  className?: string;
   style?: CSSProperties;
 }) {
   return (
     <svg
-      className={`star${twinkle ? ' tw' : ''} ${className}`.trim()}
+      className={`star${twinkle ? ' tw' : ''}`}
       viewBox="0 0 24 24"
       style={style}
       aria-label={label}

@@ -16,17 +16,7 @@ const easeOutQuart = (q: number) => 1 - Math.pow(1 - q, 4);
  * changes (a refresh brought new data) it rolls from the old value to the new one. Tabular figures keep the width
  * steady. `value` undefined renders a dash (no data yet, never a made-up number).
  */
-export function LiveNumber({
-  value,
-  suffix = '',
-  as: Tag = 'b',
-  className,
-}: {
-  value: number | undefined;
-  suffix?: string;
-  as?: 'b' | 'span';
-  className?: string;
-}) {
+export function LiveNumber({ value, as: Tag = 'b' }: { value: number | undefined; as?: 'b' | 'span' }) {
   const ref = useRef<HTMLElement>(null);
   const { ready } = useBoot();
   const shown = useRef<number | null>(null); // what is on screen now (null = not revealed yet)
@@ -42,7 +32,7 @@ export function LiveNumber({
     if (!el) return;
     cancelAnimationFrame(raf.current);
     if (matchMedia('(prefers-reduced-motion: reduce)').matches || from === to) {
-      el.textContent = format(to) + suffix;
+      el.textContent = format(to);
       shown.current = to;
       return;
     }
@@ -50,7 +40,7 @@ export function LiveNumber({
     const step = (t: number) => {
       const q = Math.min(1, (t - start) / ms);
       const current = from + (to - from) * easeOutQuart(q);
-      el.textContent = format(current) + (q === 1 ? suffix : '');
+      el.textContent = format(current);
       shown.current = current;
       if (q < 1) raf.current = requestAnimationFrame(step);
     };
@@ -71,14 +61,13 @@ export function LiveNumber({
   useEffect(() => {
     if (value === undefined || shown.current === null) return;
     animate(shown.current, value, CHANGE_MS);
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- animate only depends on refs and suffix
   }, [value]);
 
   useEffect(() => () => cancelAnimationFrame(raf.current), []);
 
   return (
-    <Tag ref={ref as never} className={className} style={{ fontVariantNumeric: 'tabular-nums' }}>
-      {value === undefined ? '-' : format(value) + suffix}
+    <Tag ref={ref as never} style={{ fontVariantNumeric: 'tabular-nums' }}>
+      {value === undefined ? '-' : format(value)}
     </Tag>
   );
 }

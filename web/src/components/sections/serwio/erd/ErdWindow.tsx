@@ -154,7 +154,7 @@ export function ErdWindow({ description }: { description: string }) {
           <span>
             PostgreSQL · {model.tables.length} tables · {model.rels.length} relations
           </span>
-          <span id="erd-commits" hidden={!commits}>
+          <span hidden={!commits}>
             {commits && (
               <>
                 · <LiveNumber as="span" value={commits.mine} />/<LiveNumber as="span" value={commits.total} />{' '}

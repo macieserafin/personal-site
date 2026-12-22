@@ -53,7 +53,7 @@ export function BootScreen() {
 
   return (
     <div className={`${styles.boot} ${ready ? styles.done : ''}`} data-testid="boot" onClick={finishBoot}>
-      <div id="bootlog">
+      <div>
         {BOOT_LINES.slice(0, shown).map((line, i) => (
           <Fragment key={i}>
             {i > 0 && <br />}

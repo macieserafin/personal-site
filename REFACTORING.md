@@ -217,7 +217,7 @@ Punkt wyjścia stanowią [`OsProvider.tsx`](https://github.com/macieserafin/pers
 ### Etap 8 — Końcowy przegląd i dokumentacja
 
 - [ ] Przejrzeć zależności między modułami po zmianach, zwłaszcza importy `content/` i komponentów `ui/`.
-- [ ] Usunąć przeniesione lub nieużywane eksporty, duplikaty oraz osierocone pliki.
+- [x] Usunąć przeniesione lub nieużywane eksporty, duplikaty oraz osierocone pliki.
 - [ ] Zaktualizować [`web/README.md`](web/README.md) o aktualną strukturę, sposób dodania projektu, sekcji, okna i źródła danych. Dopasować opis procesu budowania oraz CI.
 - [ ] Wykonać końcową kontrolę kodu, statycznego eksportu i kluczowych interakcji.
 - [ ] Oznaczyć zakończone zadania i odnotować w roadmapie decyzje wpływające na dalsze utrzymanie projektu.
