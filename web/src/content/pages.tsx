@@ -2,6 +2,7 @@ import { Fragment, type ReactNode } from 'react';
 import styles from '@/components/os/Window.module.css';
 import { ActivityPanel } from '@/components/sections/activity/ActivityPanel';
 import { ProjectScreens } from '@/components/sections/projects/ProjectScreens';
+import { STATUS_COLOR } from '@/components/sections/projects/statusColor';
 import { SllappGalleryWindow } from '@/components/sections/club/SllappGallery';
 import { SllappWalkthrough } from '@/components/sections/club/SllappWalkthrough';
 import { SisyphusTools } from '@/components/sections/game/SisyphusTools';
@@ -23,7 +24,6 @@ import {
   findProject,
   PROJECT_IMAGE_WINDOW_PREFIX,
   PROJECTS_BY_ID,
-  STATUS_COLOR,
   projectScreens,
   type Project,
 } from './projects';

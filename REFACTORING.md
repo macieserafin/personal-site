@@ -127,7 +127,7 @@ Główne pliki to [`content/site.ts`](web/src/content/site.ts), [`content/projec
 - [ ] Zastąpić powtarzające się adresy repozytoriów, linki do aplikacji i zasobów odwołaniami do istniejących danych projektów.
 - [ ] Przenieść wspólne fragmenty opisów sekcji i `digest.ts` do deklaratywnych danych. Tam, gdzie JSX wymaga linków lub wyróżnień, zastosować prostą reprezentację umożliwiającą zarówno renderowanie, jak i zapis tekstowy.
 - [x] Ujednolicić rejestr projektów i powiązania z `project-pages.ts`. Uporządkować identyfikatory projektów i statusy oraz typy kluczy powiązanych zasobów.
-- [ ] Rozdzielić właściwości danych projektów od kolorów CSS i innych informacji używanych wyłącznie do prezentacji.
+- [x] Rozdzielić właściwości danych projektów od kolorów CSS i innych informacji używanych wyłącznie do prezentacji.
 - [ ] W razie wzrostu katalogu projektów podzielić deklaracje na grupy, zachowując jeden publiczny rejestr i istniejące funkcje dostępu.
 
 **Kryterium ukończenia** – główna sekcja projektu, okna, terminal, wyszukiwanie, routing oraz generatory SEO czerpią wspólne informacje z jednego modelu. Metadane, sitemap i eksport tekstowy zachowują dotychczasowe adresy i treść.

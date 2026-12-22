@@ -542,16 +542,6 @@ export const PROJECTS_BY_ID = Object.fromEntries(PROJECTS.map((p) => [p.id, p]))
 /** For keys that are only known at run time. */
 export const findProject = (id: string): Project | undefined => PROJECTS.find((p) => p.id === id);
 
-export const STATUS_COLOR: Record<ProjectStatus, string> = {
-  live: 'var(--ok)',
-  deployed: 'var(--ok)',
-  demo: 'var(--blue)',
-  'in progress': 'var(--warn)',
-  completed: 'var(--ok)',
-  complete: 'var(--dim)',
-  v1: 'var(--dim)',
-};
-
 /** The window key a project opens (the game has its own page). */
 export const windowKeyFor = (p: Project) => (p.game ? 'sisyphus-game' : p.id);
 

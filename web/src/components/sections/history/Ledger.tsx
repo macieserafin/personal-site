@@ -4,9 +4,10 @@ import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } f
 import { useOs } from '@/components/os/OsProvider';
 import { useToday } from '@/components/os/useToday';
 import { LiveText } from '@/components/ui/LiveText';
-import { AFTER_NOW, FIRST_YEAR, KIND_COLOR, LEDGER, type LedgerRow } from '@/content/history';
+import { AFTER_NOW, FIRST_YEAR, LEDGER, type LedgerRow } from '@/content/history';
 import { yearFraction } from '@/lib/calendar';
 import styles from './History.module.css';
+import { KIND_COLOR } from './kindColor';
 
 type Timeline = {
   now: number;
