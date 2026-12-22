@@ -75,7 +75,7 @@ flowchart LR
     browser -. ping .-> hf[hourforge.pl]
 ```
 
-- **One source of content.** Pages, project windows, the terminal and search all read from [`web/src/content`](web/src/content).
+- **One source of content.** Pages, project windows, the terminal and search all read project data and shared texts from [`web/src/content`](web/src/content).
 - **Readable by machines too.** The build writes `sitemap.xml`, `robots.txt`, schema.org data, and `llms.txt` with `llms-full.txt` for AI assistants.
 - **A page per project.** Each featured project has its own address, title and description.
 

@@ -19,7 +19,9 @@ Kryterium poprawności wszystkich etapów stanowi zachowanie obecnych treści, w
 - Po uproszczeniu pozostało 35 testów jednostkowych w czterech plikach. Obejmują dane live, cache, parser i geometrię ERD oraz fuzzy search.
 - `npm run check` oraz statyczny build z zapisanymi danymi zakończyły się pomyślnie. CI sprawdza pull requesty, a wdrożenie wykonuje dodatkowo pełny build ze snapshotem.
 
-## 2. Stan obecny i obszary do poprawy
+## 2. Stan przed refaktoryzacją i obszary do poprawy
+
+Opis dotyczy tagu `pre-refactoring`. Aktualną strukturę opisuje [`web/README.md`](web/README.md).
 
 ```text
 web/

@@ -83,7 +83,7 @@ export function Kanban() {
                 .slice(-VISIBLE_CARDS)
                 .reverse()
                 .map((issue) => (
-                  // keyed by step so every card re-enters, as the prototype redraws the whole board each step
+                  // keyed by step, so every card enters again on each step
                   <div
                     key={`${step}-${issue.number}`}
                     className={`${styles.card} ${issue.mine ? styles.mine : ''}`}

@@ -1,20 +1,77 @@
 # serafin-os - personal site (Next.js)
 
-The Mono OS portfolio, ported 1:1 from `../prototype/index.html` to Next.js. The live site
-(`../index.html`) is untouched; this app is not deployed yet.
+The site at https://macieserafin.pl: a portfolio that behaves like a small desktop. Next.js App Router, exported to
+static files and published on GitHub Pages.
 
 ## Commands
 
-|                 |                                                |
-| --------------- | ---------------------------------------------- |
-| `npm run dev`   | dev server on http://localhost:3000            |
-| `npm run build` | live-data snapshot and static export to `out/` |
-| `npm run check` | typecheck, lint, formatting and unit tests     |
-| `npm test`      | unit tests for live data, ERD and fuzzy search |
+|                    |                                                         |
+| ------------------ | ------------------------------------------------------- |
+| `npm run dev`      | dev server on http://localhost:3000                     |
+| `npm run build`    | live-data snapshot and static export to `out/`          |
+| `npm run snapshot` | only the snapshot (see [Snapshot data](#snapshot-data)) |
+| `npm run check`    | typecheck, lint, formatting and unit tests              |
+| `npm test`         | unit tests for live data, ERD and fuzzy search          |
 
-Unit tests cover live-data caching and API responses, ERD parsing and layout, and fuzzy search.
-CI runs the checks and builds from saved data on pull requests; before deployment it takes a fresh snapshot and
-builds.
+`npm --ignore-scripts run build` builds from the saved data without fetching anything.
+
+CI ([`deploy.yml`](../.github/workflows/deploy.yml)) runs the checks and that offline build on pull requests. A push
+to `master`, and once a day a schedule, runs the checks, takes a fresh snapshot, builds and deploys.
+
+## Layout
+
+```
+app/                      routes: home, projects/[slug], sitemap, robots, llms.txt, llms-full.txt; the layout
+scripts/                  snapshot of live data before a build
+postcss/                  px to rem conversion of the stylesheets
+public/                   static files, served from the root
+src/content/              data and shared texts: profile, projects, sections, stack, club, history...; no JSX or CSS
+src/content/snapshot/     tracked fallback of the live data
+src/lib/                  logic shared by several modules: live sources and cache, formatting, rich text, dates
+src/hooks/                generic hooks: compact layout, today's date
+src/styles/               global CSS: fonts, tokens, base, classes shared by modules
+src/components/ui/        presentational pieces that know nothing about the app's state
+src/components/sections/  one folder per page section, with the windows that belong to it
+src/components/seo/       JSON-LD, hidden full text, generator of the llms*.txt files
+src/features/             modules used across sections, each with its state and UI:
+  boot/                   boot screen, reveal on scroll, text that decodes itself
+  windows/                window keys, metadata, content, state, dragging and resizing
+  dock/  terminal/  spotlight/
+  desktop/                menubar, menus, island, navigation, shared actions, shortcuts, composition of providers
+  live-data/              refreshing, ping, numbers and texts that show live values
+tests/unit/               focused unit tests
+```
+
+Imports go one way: `app` → `sections`, `seo` → `features` → `ui`, `hooks` → `lib` → `content`. The one exception is
+`features/windows/WindowContent.tsx`, the registry of window views, which imports them from the sections.
+
+State and actions have separate hooks (`useWindows` / `useWindowActions`, `useTerminal` / `useTerminalActions`...).
+Actions never change, so a component that only opens things does not re-render. `features/desktop/useActiveLayer.ts`
+says which layer is on top; shortcuts, inert background and the phone keyboard follow it.
+
+## How to add
+
+**A project.** An entry in `src/content/projects.ts` and its pictures in `public/shots/`. The Finder, its window,
+the terminal, search, JSON-LD and the text export pick it up.
+
+- Order and star: `ORDER` and `FEATURED` in the same file.
+- A picture that is not 16:10: its ratio in `IMAGE_RATIOS` (`features/windows/metadata.ts`).
+- An address of its own: `src/content/project-pages.ts`, then the section to show in `app/projects/[slug]/page.tsx`.
+
+**A page section.** Its id and label in `src/content/sections.ts`, a folder in `src/components/sections/` and a line in
+`app/page.tsx`. Then choose where it is listed: `features/desktop/menu.ts`, `features/dock/items.tsx`,
+`features/spotlight/useSpotlightItems.ts`. Add its text to `components/seo/digest.ts`.
+
+**A window that is not a project card.** Its key in `features/windows/keys.ts`. TypeScript then asks for a title in
+`metadata.ts` and a view in `WindowContent.tsx`. Open it with `<OpenButton window="...">` or
+`useWindowActions().open(...)`.
+
+**A terminal command.** One entry in `features/terminal/commands.ts`: what it runs, its row in `help` and what Tab
+offers. Commands that call GitHub live in `github.ts`.
+
+**A live value.** A source in `src/lib/live/sources.ts` (mind the hourly request budget described there), read with
+`useLive(key)`. To quote it in a text as `{{token}}`, add it to `src/lib/live/fields.ts`. Run `npm run snapshot` so
+the first paint has a value.
 
 ## Snapshot data
 
@@ -25,8 +82,8 @@ The static page starts from saved live values and the contribution calendar, in 
 - `src/content/snapshot/{live,activity}.json`: the tracked fallback.
 
 Code imports `@snapshot/live.json` and `@snapshot/activity.json`; the paths in `tsconfig.json` take the fresh file
-if it exists and the tracked one otherwise. `npm --ignore-scripts run build` builds from whatever is saved, without
-fetching. The snapshot script keeps the newest saved value of every source it cannot fetch.
+if it exists and the tracked one otherwise. The snapshot script keeps the newest saved value of every source it cannot
+fetch, so a build never fails because a service is down.
 
 An old `.snapshot/` hides a newer tracked copy, for example after a pull. Rerun `npm run snapshot` or delete the
 folder.
@@ -37,42 +94,22 @@ To refresh the tracked fallback on purpose, run `npm run snapshot`, copy the fil
 cp .snapshot/*.json src/content/snapshot/
 ```
 
-## Layout
-
-```
-app/                 layout (providers, desktop chrome), page (sections in order)
-src/styles/          global CSS: fonts, tokens, base (elements, page layers), classes shared by modules
-src/components/ui/   small presentational pieces: Chips, Menu, RichText, StarIcon, WindowLights
-src/components/sections/  one folder per page section, each with its CSS Module, window views and own logic
-src/components/seo/  search engines and LLMs: JSON-LD, hidden text digest, llms*.txt generator
-src/features/        modules used across sections, each with its state and UI:
-                     boot, windows, dock, terminal, spotlight, desktop (menubar, menus, shortcuts, layers),
-                     live-data
-src/hooks/           generic hooks: compact layout, today's date
-src/content/         all copy and data (profile, projects, stack, club, history, Serwio ERD source)
-src/lib/             shared logic: live sources and cache, contribution calendar, rich text, dates and formatting
-tests/unit           focused unit tests
-```
-
-Content changes go in `src/content/`; components only render it.
-
 ## Styles
 
 - Global CSS is in `src/styles/`: fonts, tokens (custom properties), base (elements and page layers) and the
-  classes shared by several modules. Everything else is a CSS Module next to its component. A module class
-  never sets a property that a shared class on the same element sets, unless a more specific selector overrides
-  it on purpose.
+  classes shared by several modules. Everything else is a CSS Module next to its component.
+- A module class never sets a property that a shared class on the same element sets, unless a more specific selector
+  overrides it on purpose. Otherwise the result would depend on the order of the stylesheets in the build.
 - The compact layout starts at `max-width: 1000px`. In TypeScript use `isCompact()` or `useCompactLayout()`
   from `src/hooks/useCompactLayout.ts`.
 - Write px in CSS files: the build turns them into rem (`postcss/px-to-rem.cjs`; 1px and less stays px).
-- Inline styles bypass that, so write rem there.
+- Inline styles bypass that, so a size there is written in rem.
 - Canvas drawing and pointer maths multiply design px by `uiScale()` (`src/lib/ui-scale.ts`).
 - `.svg …` rules, drawn inside the ERD, stay px: there a px is one unit of the diagram.
 
 ## Notes
 
-- Fonts are self-hosted (`public/fonts`, `src/styles/fonts.css`): the exact Geist files the prototype used.
-- Browser-only state (boot screen, clock, live data) renders after mount; an inline script in `<head>`
-  decides before first paint whether the boot screen shows.
-- Known deviation: the dim secondary text keeps the prototype's low contrast (fails WCAG AA); to be decided
-  in a design pass.
+- Fonts are self-hosted (`public/fonts`, `src/styles/fonts.css`).
+- The static HTML shows snapshot values; the browser replaces them after mount. An inline script in `<head>` decides
+  before first paint whether the boot screen shows.
+- Known deviation: the dim secondary text has low contrast (fails WCAG AA); to be decided in a design pass.
