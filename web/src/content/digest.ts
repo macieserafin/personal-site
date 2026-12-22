@@ -1,15 +1,14 @@
 import snapshot from '@/content/live-snapshot.json';
+import { CONTACT, SITE_URL } from '@/content/profile';
 import { fillTokens } from '@/lib/live/fields';
 import type { LiveValues } from '@/lib/live/sources';
 import { CLUB_EVENTS, SLLAPP_PIPELINE, SLLAPP_WALKTHROUGH } from './club';
 import { CERT_TEXT, SISYPHUS_FEATURES, SISYPHUS_INTRO, TOOLS, TOOLS_INTRO, TOOLS_NOTE } from './game';
 import { LEDGER } from './history';
 import { LEARNING_PROJECTS, MAIN_PROJECTS, type Project } from './projects';
-import { CONTACT, README_INTRO, README_SECTIONS } from './readme';
+import { README_INTRO, README_SECTIONS } from './readme';
 import { ABOUT_TRAITS, GAME_SCALE, HOURFORGE_CAPABILITIES, SERWIO_SUMMARY } from './site';
 import { STACK } from './stack';
-
-export const SITE_URL = 'https://macieserafin.pl';
 
 /**
  * Prose that the page sections write inline (with links and bold), repeated here as plain text.

@@ -1,3 +1,4 @@
+import { PROFILE } from './profile';
 import { PROJECTS_BY_ID } from './projects';
 
 /** Projects that also get a page of their own (/projects/<slug>), so each can show up in search results. */
@@ -12,5 +13,5 @@ export type ProjectPageSlug = (typeof PROJECT_PAGES)[number]['slug'];
 
 export function projectPageMeta(slug: ProjectPageSlug) {
   const page = PROJECT_PAGES.find((p) => p.slug === slug)!;
-  return { title: `${page.name} · Maciej Serafin`, description: PROJECTS_BY_ID[page.project]!.description };
+  return { title: `${page.name} · ${PROFILE.name}`, description: PROJECTS_BY_ID[page.project]!.description };
 }

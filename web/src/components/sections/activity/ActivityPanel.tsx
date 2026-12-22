@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { CONTACT } from '@/content/profile';
 import { MONTHS } from '@/lib/activity';
 import { day, days, end, endDate, plural, startDate, stats } from './data';
 import { createTerrain, type Cell, type Terrain } from './terrain';
@@ -58,7 +59,7 @@ export function ActivityPanel() {
       />
       <div className={styles.status}>
         <span aria-live="polite">{active ? `${plural(active.count)} · ${day(active.date)}` : SUMMARY}</span>
-        <a href="https://github.com/macieserafin" target="_blank" rel="noopener">
+        <a href={CONTACT.github} target="_blank" rel="noopener">
           GitHub ↗
         </a>
       </div>

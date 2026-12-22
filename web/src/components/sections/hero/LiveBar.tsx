@@ -3,7 +3,7 @@
 import { useLiveData } from '@/components/os/LiveDataProvider';
 import { ActivityChip } from '@/components/sections/activity/ActivityChip';
 import { StatusDot } from '@/components/ui/StatusDot';
-import { CONTACT } from '@/content/readme';
+import { CONTACT } from '@/content/profile';
 import { formatAgo, formatTime } from '@/lib/format';
 import styles from './Hero.module.css';
 

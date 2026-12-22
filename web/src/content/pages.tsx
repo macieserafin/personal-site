@@ -7,6 +7,7 @@ import { SllappWalkthrough } from '@/components/sections/club/SllappWalkthrough'
 import { SisyphusTools } from '@/components/sections/game/SisyphusTools';
 import { LiveText } from '@/components/ui/LiveText';
 import { OpenButton } from '@/components/ui/OpenButton';
+import { CONTACT } from '@/content/profile';
 import { SLLAPP_GALLERY_WINDOW, SLLAPP_MEDIA, SLLAPP_WALKTHROUGH_WINDOW } from './club';
 import {
   CERT_TEXT,
@@ -17,7 +18,7 @@ import {
   TOOL_IMAGE_WINDOW,
   TOOLS,
 } from './game';
-import { CONTACT, README_INTRO, README_SECTIONS, README_TITLE } from './readme';
+import { README_INTRO, README_SECTIONS, README_TITLE } from './readme';
 import {
   PROJECT_IMAGE_WINDOW_PREFIX,
   PROJECTS_BY_ID,

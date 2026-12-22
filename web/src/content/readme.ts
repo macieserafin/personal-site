@@ -61,9 +61,3 @@ export const README_SECTIONS: ReadmeSection[] = [
     paragraphs: ["I'm looking for an ambitious team that puts heart and effort into what it builds."],
   },
 ];
-
-export const CONTACT = {
-  email: 'macieserafin@gmail.com',
-  github: 'https://github.com/macieserafin',
-  linkedin: 'https://www.linkedin.com/in/maciej-serafin-4b2739174/',
-};

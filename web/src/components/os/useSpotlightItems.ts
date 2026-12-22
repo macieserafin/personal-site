@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo } from 'react';
+import { CONTACT } from '@/content/profile';
 import { FEATURED, PROJECTS, windowKeyFor, type Project } from '@/content/projects';
 import { goToSection } from '@/lib/goToSection';
 import { copyText } from '@/lib/island';
@@ -22,8 +23,6 @@ export type SpotlightItem = {
   /** the item's own page of actions (→) */
   actions?: SpotlightItem[];
 };
-
-const EMAIL = 'macieserafin@gmail.com';
 
 const openUrl = (url: string) => () => window.open(url, '_blank', 'noopener');
 const scrollTo = (selector: string) => () => goToSection(selector);
@@ -92,7 +91,7 @@ export function useSpotlightItems(): SpotlightItem[] {
       { title: 'GitHub activity', kind: 'file', run: () => openWindow('activity') },
       PING,
       { title: 'Open terminal', kind: 'action', run: () => toggleTerminal(true) },
-      { title: 'Copy email address', kind: 'action', run: () => copyText(EMAIL, 'email copied') },
+      { title: 'Copy email address', kind: 'action', run: () => copyText(CONTACT.email, 'email copied') },
       {
         title: 'Sign in to panel',
         kind: 'action',

@@ -5,6 +5,7 @@ import { Contact, Footer } from '@/components/sections/contact/Contact';
 import { Game } from '@/components/sections/game/Game';
 import { HourForge } from '@/components/sections/hourforge/HourForge';
 import { Serwio } from '@/components/sections/serwio/Serwio';
+import { PROFILE } from '@/content/profile';
 import { PROJECT_PAGES, projectPageMeta, type ProjectPageSlug } from '@/content/project-pages';
 
 export const dynamicParams = false;
@@ -31,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     alternates: { canonical: url },
-    openGraph: { type: 'website', url, siteName: 'Maciej Serafin', title, description, images: ['/og.png'] },
+    openGraph: { type: 'website', url, siteName: PROFILE.name, title, description, images: ['/og.png'] },
   };
 }
 

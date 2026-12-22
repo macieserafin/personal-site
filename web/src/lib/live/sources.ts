@@ -3,8 +3,9 @@
  * the build-time snapshot stays small. Used both in the browser (LiveProvider) and by `scripts/snapshot.ts`.
  */
 
+import { GITHUB_LOGIN as ME } from '@/content/profile';
+
 const GITHUB = 'https://api.github.com';
-const ME = 'macieserafin';
 const HOURFORGE = `${ME}/hour-forge`;
 const SLLAPP = 'PJATK-AI/SLLAPP-ScienceCom-2026';
 const SERWIO = 'serwio-team/serwio';

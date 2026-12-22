@@ -9,6 +9,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { GITHUB_LOGIN } from '../src/content/profile';
 import { ACTIVITY_QUERY, toActivity, windowStart } from '../src/lib/activity';
 import { fetchSource, SOURCES, type LiveValues, type SourceKey } from '../src/lib/live/sources';
 
@@ -40,11 +41,10 @@ console.log(`snapshot: ${Object.keys(next.values).length}/${Object.keys(SOURCES)
 /* ---------- contribution calendar (content/activity.json) ---------- */
 
 const ACTIVITY_FILE = fileURLToPath(new URL('../src/content/activity.json', import.meta.url));
-const LOGIN = 'macieserafin';
 
 async function askGitHub(): Promise<unknown> {
   const now = new Date();
-  const variables = { login: LOGIN, from: windowStart(now).toISOString(), to: now.toISOString() };
+  const variables = { login: GITHUB_LOGIN, from: windowStart(now).toISOString(), to: now.toISOString() };
   if (!token) {
     const args = ['api', 'graphql', '-f', `query=${ACTIVITY_QUERY}`];
     for (const [name, value] of Object.entries(variables)) args.push('-f', `${name}=${value}`);
