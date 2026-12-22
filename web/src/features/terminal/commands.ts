@@ -9,8 +9,8 @@ import {
   type ProjectTag,
 } from '@/content/projects';
 import { windowKeyFor, type PlainWindow } from '@/features/windows/keys';
-import { formatAgo } from './format';
-import { githubJson } from './live-data';
+import { formatAgo } from '@/lib/format';
+import { githubJson } from '@/lib/live-data';
 
 /** Colours of the quake terminal (u = user/green, p = path/blue, m = muted, w = white, y, r, v, o). */
 export type Tone = 'u' | 'p' | 'm' | 'w' | 'y' | 'r' | 'v' | 'o';

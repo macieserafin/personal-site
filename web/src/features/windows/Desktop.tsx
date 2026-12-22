@@ -8,7 +8,8 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from 'react';
 import { WindowLights } from '@/components/ui/WindowLights';
-import { useOs } from '@/components/os/OsProvider';
+import { useSpotlight } from '@/features/spotlight/SpotlightProvider';
+import { useTerminal } from '@/features/terminal/TerminalProvider';
 import { windowMeta } from './metadata';
 import styles from './Window.module.css';
 import { WindowContent } from './WindowContent';
@@ -24,7 +25,8 @@ const CLOSE_MS = 300;
 /** Every floating window: project details, README, certificate, game page. */
 export function Desktop() {
   const { windows } = useWindows();
-  const { terminalOpen, spotlightOpen } = useOs();
+  const { open: terminalOpen } = useTerminal();
+  const { open: spotlightOpen } = useSpotlight();
   const top = frontWindow(windows);
   const compact = useCompactLayout();
 

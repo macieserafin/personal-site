@@ -5,8 +5,9 @@ import { PROJECTS_BY_ID } from '@/content/projects';
 import { copyText } from '@/lib/island';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Menu, type MenuEntry } from '@/components/ui/Menu';
+import { useSpotlightActions } from '@/features/spotlight/SpotlightProvider';
+import { useTerminalActions } from '@/features/terminal/TerminalProvider';
 import { useWindowActions, useWindows } from '@/features/windows/WindowsProvider';
-import { useOs } from './OsProvider';
 
 const SOURCE = PROJECTS_BY_ID['personal-site'].github;
 const EDGE = 8;
@@ -37,9 +38,10 @@ function keepNativeMenu(e: MouseEvent): boolean {
 
 /** Right click anywhere on the page: a small macOS-style menu that knows what it was opened on. */
 export function DesktopMenu() {
-  const os = useOs();
   const { windows } = useWindows();
   const windowActions = useWindowActions();
+  const { toggle: toggleTerminal } = useTerminalActions();
+  const { setOpen: setSpotlightOpen } = useSpotlightActions();
   const [open, setOpen] = useState<Open>(null);
   const ref = useRef<HTMLDivElement>(null);
   const close = useCallback(() => setOpen(null), []);
@@ -96,8 +98,8 @@ export function DesktopMenu() {
     });
   }
   entries.push(
-    { label: 'Open terminal', hint: '`', run: () => os.toggleTerminal(true) },
-    { label: 'Search...', hint: '⌘K', run: () => os.setSpotlightOpen(true) },
+    { label: 'Open terminal', hint: '`', run: () => toggleTerminal(true) },
+    { label: 'Search...', hint: '⌘K', run: () => setSpotlightOpen(true) },
     { label: 'Back to top', run: () => scrollTo({ top: 0, behavior: 'smooth' }) },
     'separator',
     { label: 'Copy e-mail', run: () => copyText(CONTACT.email, 'email copied') },

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { search } from '@/lib/fuzzy';
-import { useOs } from './OsProvider';
+import { useSpotlight, useSpotlightActions } from './SpotlightProvider';
 import { useSpotlightItems, type SpotlightItem } from './useSpotlightItems';
 import styles from './Spotlight.module.css';
 
@@ -18,7 +18,8 @@ function Title({ text, at }: { text: string; at: number[] }) {
  * own page of actions, ⌫ goes back, and actions that ask something answer in their row.
  */
 export function Spotlight() {
-  const { spotlightOpen, setSpotlightOpen } = useOs();
+  const { open: spotlightOpen } = useSpotlight();
+  const { setOpen: setSpotlightOpen } = useSpotlightActions();
   const items = useSpotlightItems();
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState(0);

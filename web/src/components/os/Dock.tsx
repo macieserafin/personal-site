@@ -18,12 +18,12 @@ import { windowMeta } from '@/features/windows/metadata';
 import { CONTACT } from '@/content/profile';
 import { PROJECTS_BY_ID } from '@/content/projects';
 import { SISYPHUS_DEMO } from '@/content/game';
+import { useTerminal, useTerminalActions } from '@/features/terminal/TerminalProvider';
 import { frontWindow } from '@/features/windows/state';
 import { useWindowActions, useWindows } from '@/features/windows/WindowsProvider';
 import { uiScale } from '@/lib/ui-scale';
 import { DockMenu, type DockMenuItem } from './DockMenu';
 import { useLiveData } from './LiveDataProvider';
-import { useOs } from './OsProvider';
 import styles from './Dock.module.css';
 
 type DockItem = { label: string; href?: string; icon: ReactNode };
@@ -144,8 +144,8 @@ type MenuState = { id: string; left: number; items: DockMenuItem[]; trigger: HTM
  * menus (right click, long press, or the menu key / Shift+F10).
  */
 export function Dock() {
-  const os = useOs();
-  const { toggleTerminal, terminalOpen } = os;
+  const { open: terminalOpen } = useTerminal();
+  const { toggle: toggleTerminal, runCommand } = useTerminalActions();
   const { windows, minimisedSections } = useWindows();
   const windowActions = useWindowActions();
   const { restoreSection } = windowActions;
@@ -331,8 +331,8 @@ export function Dock() {
       case 'Terminal':
         return [
           { label: 'Open terminal', run: () => toggleTerminal(true) },
-          { label: 'Run help', run: () => os.runInTerminal('help') },
-          { label: 'Run ping hourforge.pl', run: () => os.runInTerminal('ping hourforge.pl') },
+          { label: 'Run help', run: () => runCommand('help') },
+          { label: 'Run ping hourforge.pl', run: () => runCommand('ping hourforge.pl') },
         ];
       default:
         return [go, link];

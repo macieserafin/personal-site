@@ -9,9 +9,10 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from 'react';
+import { useSpotlight } from '@/features/spotlight/SpotlightProvider';
 import { useWindowActions, useWindows } from '@/features/windows/WindowsProvider';
-import { complete, runCommand, type Block, type Part } from '@/lib/terminal';
-import { useOs } from './OsProvider';
+import { complete, runCommand, type Block, type Part } from './commands';
+import { useTerminal, useTerminalActions } from './TerminalProvider';
 import styles from './Terminal.module.css';
 
 type Entry = { id: number; content: ReactNode };
@@ -21,7 +22,9 @@ const AUTO_TYPE = 'help';
 
 /** Drop-down "quake" terminal with real commands, history (↑ ↓) and Tab completion. */
 export function Terminal() {
-  const { terminalOpen, spotlightOpen, toggleTerminal, pendingCommand, clearPendingCommand } = useOs();
+  const { open: terminalOpen, pendingCommand } = useTerminal();
+  const { toggle: toggleTerminal, clearPendingCommand } = useTerminalActions();
+  const { open: spotlightOpen } = useSpotlight();
   const { windows } = useWindows();
   const { open: openWindow } = useWindowActions();
   const [entries, setEntries] = useState<Entry[]>([]);

@@ -3,11 +3,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { StatusDot } from '@/components/ui/StatusDot';
 import { useCompactLayout } from '@/hooks/useCompactLayout';
+import { useSpotlightActions } from '@/features/spotlight/SpotlightProvider';
+import { useTerminalActions } from '@/features/terminal/TerminalProvider';
 import { windowMeta } from '@/features/windows/metadata';
 import { useWindowActions, useWindows } from '@/features/windows/WindowsProvider';
 import { PROJECTS_BY_ID } from '@/content/projects';
 import { monthWeeks } from '@/lib/calendar';
-import { useOs } from './OsProvider';
 import styles from './Menubar.module.css';
 
 const SECTIONS = [
@@ -22,7 +23,8 @@ const SECTIONS = [
 
 /** macOS-style top bar: section links, live status, terminal and Spotlight shortcuts, clock. */
 export function Menubar() {
-  const { toggleTerminal, setSpotlightOpen } = useOs();
+  const { toggle: toggleTerminal } = useTerminalActions();
+  const { setOpen: setSpotlightOpen } = useSpotlightActions();
   return (
     <>
       <header className={styles.menubar} data-testid="menubar">
@@ -79,7 +81,8 @@ export function Menubar() {
 }
 
 function MobileNav() {
-  const { setSpotlightOpen, toggleTerminal } = useOs();
+  const { toggle: toggleTerminal } = useTerminalActions();
+  const { setOpen: setSpotlightOpen } = useSpotlightActions();
   const { windows } = useWindows();
   const { restore } = useWindowActions();
   const menu = useRef<HTMLDivElement>(null);
