@@ -109,7 +109,7 @@ web/
 | 1    | Centralizacja danych                              | Wysoki    | Średni | 0         | Ukończony                             |
 | 2    | Rejestr i widoki okien                            | Wysoki    | Średni | 1         | Ukończony                             |
 | 3    | Podział stanu aplikacji i wspólna obsługa okien   | Wysoki    | Duży   | 2         | Ukończony                             |
-| 4    | Nawigacja, terminal i wyszukiwanie                | Średni    | Średni | 1–3       | Do zrobienia                          |
+| 4    | Nawigacja, terminal i wyszukiwanie                | Średni    | Średni | 1–3       | Ukończony                             |
 | 5    | Wydzielenie obsługi danych live                   | Średni    | Średni | 1–3       | Do zrobienia                          |
 | 6    | Podział złożonych komponentów i uporządkowanie UI | Średni    | Duży   | 2–5       | Do zrobienia                          |
 | 7    | Style, zasoby i dane generowane                   | Niski     | Średni | 6         | Do zrobienia                          |
@@ -274,3 +274,5 @@ Największą wartość przyniosą etapy 1–3. Domykają one zidentyfikowane w a
 - Do decyzji właściciela: przycisk „Explore schema” w oknie ERD na desktopie jest niewidoczny (ucięty przez ramkę), ale nadal dostępny z klawiatury. Tak działa opublikowana strona, więc refaktoryzacja tego nie zmienia.
 - Etap 3: `OsProvider` zastąpiły `BootProvider`, `WindowsProvider`, `TerminalProvider` i `SpotlightProvider`, złożone w `features/desktop/DesktopProviders.tsx`. Stan i akcje mają osobne konteksty, więc przyciski otwierające okna lub terminal nie renderują się przy zmianach stanu.
 - Etap 3: kolejność warstw (Spotlight, terminal, okno) jest zapisana w jednym miejscu, `useActiveLayer.ts`, i korzystają z niej skróty, `inert` oraz viewport.
+- Etap 4: komendy terminala mają jeden rejestr (`features/terminal/commands.ts`), z którego powstają pomoc i autouzupełnianie. Dwie zamierzone różnice: `constructor` i podobne nazwy dają „command not found” zamiast błędu JavaScript, a Tab przy pustym polu wypisuje `skills` przed `cat readme`.
+- Etap 4: pierwsze powitanie terminala i przywracanie fokusu to dziś dwa osobne efekty, więc zmiana okna w trakcie samoczynnego wpisywania `help` już go nie przerywa.

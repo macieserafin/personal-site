@@ -19,11 +19,10 @@ CI runs the checks on pull requests, then checks and builds the site before depl
 
 ```
 app/                 layout (providers, desktop chrome), page (sections in order), globals.css (tokens), fonts.css
-src/components/os/   menubar, dock, island, dot grid, desktop menu, live data (moving to features/)
 src/components/ui/   small shared pieces: Chips, Menu, RichText, Scramble, StarIcon, WindowLights
 src/components/sections/  one folder per page section, each with its CSS Module and window views
 src/features/        modules used across sections, each with its state and UI:
-                     boot, windows, terminal, spotlight, desktop (composition, shortcuts, layers)
+                     boot, windows, dock, terminal, spotlight, desktop (menubar, menus, shortcuts, layers)
 src/content/         all copy and data (profile, projects, stack, club, history, Serwio ERD source)
 src/lib/             shared logic: ERD parse/layout/geometry, live sources and cache, search, formatting
 tests/unit           focused unit tests
