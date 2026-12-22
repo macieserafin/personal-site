@@ -119,13 +119,15 @@ const BOUNCE_MS = 1000;
 
 const { hourforge, 'sisyphus-the-mushroom': sisyphus } = PROJECTS_BY_ID;
 
-/** Thumbnails for windows that have a picture; the rest get a glyph with their first letter. */
+/**
+ * Thumbnails for windows that have a picture; the rest get a glyph with their first letter. Looked up by any
+ * dock icon (also minimised sections), but only window keys can be listed.
+ */
 const THUMBNAILS: Partial<Record<string, string>> = {
   hourforge: hourforge.cover,
   'sisyphus-game': sisyphus.image,
   cert: CERTIFICATE.image,
   readme: '/photo.webp',
-  // looked up by any dock icon (also minimised sections), but only window keys can be listed
 } satisfies Partial<Record<WindowKey, string>>;
 
 const openUrl = (url: string) => window.open(url, '_blank', 'noopener');
