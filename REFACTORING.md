@@ -115,7 +115,7 @@ web/
 | 5    | Wydzielenie obsługi danych live                   | Średni    | Średni | 1–3       | Ukończony                             |
 | 6    | Podział złożonych komponentów i uporządkowanie UI | Średni    | Duży   | 2–5       | Ukończony                             |
 | 7    | Style, zasoby i dane generowane                   | Niski     | Średni | 6         | Ukończony                             |
-| 8    | Końcowy przegląd i dokumentacja architektury      | Średni    | Mały   | 1–7       | Do zrobienia                          |
+| 8    | Końcowy przegląd i dokumentacja architektury      | Średni    | Mały   | 1–7       | Ukończony                             |
 
 Nakład jest orientacyjny i opisuje względną wielkość zmian w kodzie. Każdy etap powinien zakończyć się działającym, możliwym do osobnego sprawdzenia stanem projektu. W etapie 7 zadania można realizować wybiórczo, zależnie od korzyści dla utrzymania kodu.
 
@@ -219,8 +219,8 @@ Punkt wyjścia stanowią [`OsProvider.tsx`](https://github.com/macieserafin/pers
 - [x] Przejrzeć zależności między modułami po zmianach, zwłaszcza importy `content/` i komponentów `ui/`.
 - [x] Usunąć przeniesione lub nieużywane eksporty, duplikaty oraz osierocone pliki.
 - [x] Zaktualizować [`web/README.md`](web/README.md) o aktualną strukturę, sposób dodania projektu, sekcji, okna i źródła danych. Dopasować opis procesu budowania oraz CI.
-- [ ] Wykonać końcową kontrolę kodu, statycznego eksportu i kluczowych interakcji.
-- [ ] Oznaczyć zakończone zadania i odnotować w roadmapie decyzje wpływające na dalsze utrzymanie projektu.
+- [x] Wykonać końcową kontrolę kodu, statycznego eksportu i kluczowych interakcji.
+- [x] Oznaczyć zakończone zadania i odnotować w roadmapie decyzje wpływające na dalsze utrzymanie projektu.
 
 **Kryterium ukończenia** – dokumentacja opisuje faktyczną architekturę, a nowe elementy mają jasne miejsce w strukturze projektu i jednoznacznego właściciela odpowiedzialności.
 
@@ -290,3 +290,12 @@ Największą wartość przyniosą etapy 1–3. Domykają one zidentyfikowane w a
 - Etap 7: statyczne style układu przeniesiono z inline do modułów. Zostały pojedyncze deklaracje w `Scramble`, `LiveNumber` i `StarIcon` oraz podpis certyfikatu (12 px), który w arkuszu zostałby przeliczony na rem i zmieniłby wygląd na dużych ekranach. Próg układu kompaktowego w TypeScript jest teraz taki sam jak w CSS (do 1000 px włącznie).
 - Etap 7: `public/` zostaje bez podziału. Zrzuty są już w `shots/`, fonty w `fonts/`, a w katalogu głównym leży kilkanaście plików używanych w kodzie. Przeniesienie zmieniłoby publiczne adresy (np. `/photo.webp` z JSON-LD, `/og.png`, `/ccna.pdf`) bez wyraźnej korzyści.
 - Etap 7: build zapisuje świeże dane do ignorowanego `web/.snapshot/`, a śledzone kopie w `src/content/snapshot/` są zapasem. O wyborze decyduje jedna reguła w `tsconfig.json`. Pull requesty budują odtąd także eksport statyczny.
+- Do decyzji właściciela: w oknie ERD po geście pinch, gdy zostaje jeden palec, diagram może przeskoczyć (wniosek z czytania kodu, tak samo przed refaktoryzacją).
+
+### Stan końcowy
+
+- Kierunek zależności: `app` → `sections`, `seo` → `features` → `ui`, `hooks` → `lib` → `content`. Audyt importów (164 pliki) nie wykazał cykli. Jedyny świadomy wyjątek to `features/windows/WindowContent.tsx`, rejestr widoków okien, który importuje je z sekcji.
+- Eksport porównany ze stanem początkowym: teksty, metadane, JSON-LD, linki, sitemap i pliki `llms*.txt` są identyczne. W znacznikach różnią się tylko klasy, które zastąpiły style inline, oraz usunięte nieużywane id i klasy.
+- Zrzuty ekranu i 17 scenariuszy w przeglądarce (desktop i telefon) są zgodne ze stanem początkowym poza różnicami opisanymi w etapie 4.
+- Nie sprawdzano: Firefoksa, Safari i fizycznych urządzeń.
+- Powrót do stanu sprzed prac: tag `pre-refactoring` lub branch `backup/pre-refactoring`. Pojedynczy etap wycofuje `git revert -m 1 <commit scalający PR>`, zaczynając od najnowszych, bo etapy zależą od siebie.
