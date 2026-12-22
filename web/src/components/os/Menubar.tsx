@@ -9,6 +9,7 @@ import { windowMeta } from '@/features/windows/metadata';
 import { useWindowActions, useWindows } from '@/features/windows/WindowsProvider';
 import { PROJECTS_BY_ID } from '@/content/projects';
 import { SECTION_LABELS, sectionHref, type SectionId } from '@/content/sections';
+import { LANGUAGE_PANEL, SIGN_IN_PANEL } from '@/features/desktop/panels';
 import { monthWeeks } from '@/lib/calendar';
 import styles from './Menubar.module.css';
 
@@ -147,9 +148,6 @@ function MobileNav() {
   );
 }
 
-/** Id of the language panel; Spotlight opens it too. */
-export const LANGUAGE_PANEL = 'menubar-language';
-
 /** The language picker: English is the only language for now. */
 function LanguagePanel() {
   return (
@@ -165,9 +163,6 @@ function LanguagePanel() {
     </div>
   );
 }
-
-/** Id of the Sign in panel; Spotlight opens it too. */
-export const SIGN_IN_PANEL = 'menubar-signin';
 
 /** What Sign in opens for now: the panel is still being built. */
 function SignInPanel() {

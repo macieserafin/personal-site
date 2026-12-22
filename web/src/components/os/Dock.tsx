@@ -11,7 +11,7 @@ import {
   type ReactNode,
 } from 'react';
 import { goToSection } from '@/features/desktop/navigation';
-import { copyText } from '@/lib/island';
+import { copyEmail, copySectionLink, openExternal } from '@/features/desktop/actions';
 import { CERTIFICATE } from '@/content/certificate';
 import type { WindowKey } from '@/features/windows/keys';
 import { windowMeta } from '@/features/windows/metadata';
@@ -114,10 +114,6 @@ const THUMBNAILS: Partial<Record<string, string>> = {
   cert: CERTIFICATE.image,
   readme: '/photo.webp',
 } satisfies Partial<Record<WindowKey, string>>;
-
-const openUrl = (url: string) => window.open(url, '_blank', 'noopener');
-const sectionLink = (href: string) => () =>
-  copyText(`${location.origin}${location.pathname}${href}`, 'link copied');
 
 type MenuState = { id: string; left: number; items: DockMenuItem[]; trigger: HTMLElement } | null;
 
@@ -281,22 +277,21 @@ export function Dock() {
 
   /* ---------- context menus ---------- */
   const sectionMenu = (item: DockItem): DockMenuItem[] => {
-    const href = item.href ?? '';
     const go = { label: `Go to ${item.label}`, run: () => item.id && goToSection(item.id) };
-    const link = { label: 'Copy link', run: sectionLink(href) };
+    const link = { label: 'Copy link', run: () => item.id && copySectionLink(item.id) };
     switch (item.label) {
       case 'Work':
         return [
-          { label: 'Open hourforge.pl ↗', run: () => openUrl(hourforge.href) },
-          { label: 'GitHub ↗', run: () => openUrl(hourforge.github) },
+          { label: 'Open hourforge.pl ↗', run: () => openExternal(hourforge.href) },
+          { label: 'GitHub ↗', run: () => openExternal(hourforge.github) },
           { label: 'Details', run: () => windowActions.open('hourforge') },
           go,
           link,
         ];
       case 'Game':
         return [
-          { label: 'Download demo', run: () => openUrl(SISYPHUS_DEMO) },
-          { label: 'GitHub ↗', run: () => openUrl(sisyphus.github) },
+          { label: 'Download demo', run: () => openExternal(SISYPHUS_DEMO) },
+          { label: 'GitHub ↗', run: () => openExternal(sisyphus.github) },
           { label: "How it's built", run: () => windowActions.open('sisyphus-game') },
           go,
         ];
@@ -304,12 +299,12 @@ export function Dock() {
         return [{ label: 'Read the README', run: () => windowActions.open('readme') }, go, link];
       case 'Contact':
         return [
-          { label: 'Copy e-mail', run: () => copyText(CONTACT.email, 'email copied') },
+          { label: 'Copy e-mail', run: copyEmail },
           {
             label: 'LinkedIn ↗',
-            run: () => openUrl(CONTACT.linkedin),
+            run: () => openExternal(CONTACT.linkedin),
           },
-          { label: 'GitHub ↗', run: () => openUrl(CONTACT.github) },
+          { label: 'GitHub ↗', run: () => openExternal(CONTACT.github) },
           go,
         ];
       case 'Terminal':

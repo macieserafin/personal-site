@@ -167,7 +167,7 @@ Punkt wyjścia stanowią [`OsProvider.tsx`](https://github.com/macieserafin/pers
 
 - [x] Zdefiniować wspólny rejestr sekcji strony i ich identyfikatorów. Menubar, Dock i Spotlight mogą wybierać z niego właściwe pozycje i zachowywać własny sposób prezentacji.
 - [x] Ujednolicić logikę nawigacji między stroną główną i podstronami projektów, obecnie obecną w `goToSection.ts` i `SectionLinks.tsx`.
-- [ ] Wydzielić akcje współdzielone przez menu i wyszukiwanie, np. otwieranie okna, przejście do sekcji czy kopiowanie kontaktu.
+- [x] Wydzielić akcje współdzielone przez menu i wyszukiwanie, np. otwieranie okna, przejście do sekcji czy kopiowanie kontaktu.
 - [ ] Zbudować jeden rejestr komend terminala, z którego wynikają implementacja komendy, argumenty, pomoc i autouzupełnianie.
 - [ ] Rozdzielić w `Terminal.tsx` obsługę sesji i historii poleceń od renderowania wyników oraz pola wejściowego. Rozważyć przechowywanie wyników jako istniejących struktur `Block`, tam gdzie upraszcza to stan sesji.
 - [ ] W `Dock.tsx` oddzielić zmianę aktywnej sekcji, animację ikon, obsługę menu i renderowanie pozycji docka.

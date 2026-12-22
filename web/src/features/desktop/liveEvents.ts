@@ -1,22 +1,8 @@
-/**
- * What the pill in the menubar (the "dynamic island") can say: something changed on GitHub while the visitor was
- * here, a click was done, or hourforge.pl stopped answering.
- */
+/** The news the island brings by itself: something changed on GitHub while the visitor was here. */
 import { PROJECTS_BY_ID } from '@/content/projects';
-import { formatDuration } from './format';
-import type { LiveValues } from './live/sources';
-
-export type IslandMessage = {
-  /** a newer message with the same key replaces the older one */
-  key: string;
-  icon: '✓' | '✕' | '●' | '○' | '⧉';
-  tone: 'ok' | 'bad' | 'info';
-  text: string;
-  /** opened when the pill is clicked */
-  href?: string;
-  /** an answer to the visitor's own click: shown before waiting messages */
-  urgent?: boolean;
-};
+import { formatDuration } from '@/lib/format';
+import type { LiveValues } from '@/lib/live/sources';
+import type { IslandMessage } from './island';
 
 type Seen<T> = { value: T | undefined; updatedAt: Date | null };
 export type Watched = {
@@ -91,35 +77,4 @@ export function liveEvents(before: Watched, after: Watched, since: number): Isla
     }
   }
   return events;
-}
-
-const EVENT = 'island';
-
-/** Shows a message in the island, from anywhere. */
-export function announce(message: IslandMessage): void {
-  dispatchEvent(new CustomEvent<IslandMessage>(EVENT, { detail: message }));
-}
-
-/** Calls `show` for every announced message; returns the unsubscribe function. */
-export function onAnnounce(show: (message: IslandMessage) => void): () => void {
-  const listener = (e: Event) => show((e as CustomEvent<IslandMessage>).detail);
-  addEventListener(EVENT, listener);
-  return () => removeEventListener(EVENT, listener);
-}
-
-/** Copies to the clipboard and says so (or says that it could not). */
-export function copyText(text: string, done: string): void {
-  const say = (ok: boolean) =>
-    announce({
-      key: 'copy',
-      icon: ok ? '⧉' : '✕',
-      tone: ok ? 'info' : 'bad',
-      text: ok ? done : 'could not copy',
-      urgent: true,
-    });
-  if (!navigator.clipboard) return say(false);
-  navigator.clipboard.writeText(text).then(
-    () => say(true),
-    () => say(false),
-  );
 }
