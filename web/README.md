@@ -53,6 +53,18 @@ tests/unit           focused unit tests
 
 Content changes go in `src/content/`; components only render it.
 
+## Styles
+
+- Global CSS is in `src/styles/`: fonts, tokens (custom properties), base (elements and page layers) and the
+  classes shared by several modules. Everything else is a CSS Module next to its component. A module class
+  never sets a property that a shared class on the same element sets.
+- The compact layout starts at `max-width: 1000px`. In TypeScript use `isCompact()` or `useCompactLayout()`
+  from `src/hooks/useCompactLayout.ts`.
+- Write px in CSS files: the build turns them into rem (`postcss/px-to-rem.cjs`; 1px and less stays px).
+- Inline styles bypass that, so write rem there.
+- Canvas drawing and pointer maths multiply design px by `uiScale()` (`src/lib/ui-scale.ts`).
+- `.svg …` rules, drawn inside the ERD, stay px: there a px is one unit of the diagram.
+
 ## Notes
 
 - Fonts are self-hosted (`public/fonts`, `src/styles/fonts.css`): the exact Geist files the prototype used.

@@ -88,7 +88,7 @@ function Blocks({ blocks }: { blocks: Block[] }) {
             return (
               <div key={i} className={styles.keyValue}>
                 {block.rows.map(([k, v], j) => (
-                  <span key={j} style={{ display: 'contents' }}>
+                  <span key={j}>
                     <span>
                       <Parts parts={k} />
                     </span>

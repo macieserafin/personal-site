@@ -11,9 +11,7 @@ export function Contact() {
       <h2 className="rv">
         <Scramble text="Get in touch." />
       </h2>
-      <p className="p rv" style={{ marginTop: '1.375rem' }}>
-        {CONTACT_TEXT}
-      </p>
+      <p className={`p ${styles.intro} rv`}>{CONTACT_TEXT}</p>
       <a className={`${styles.mail} rv`} href={`mailto:${CONTACT.email}`}>
         {CONTACT.email}
       </a>

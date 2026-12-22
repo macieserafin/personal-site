@@ -2,6 +2,7 @@
 
 import { uiScale } from '@/lib/ui-scale';
 import { useEffect, useRef } from 'react';
+import styles from './DotGrid.module.css';
 
 const GAP = 22;
 const CURSOR_REACH = 260;
@@ -96,12 +97,5 @@ export function DotGrid() {
     };
   }, []);
 
-  return (
-    <canvas
-      ref={canvasRef}
-      aria-hidden="true"
-      style={{ position: 'fixed', inset: 0, zIndex: 0 }}
-      data-testid="dot-grid"
-    />
-  );
+  return <canvas ref={canvasRef} aria-hidden="true" className={styles.grid} data-testid="dot-grid" />;
 }

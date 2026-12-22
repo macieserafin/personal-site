@@ -1,5 +1,6 @@
 'use client';
 
+import { isCompact } from '@/hooks/useCompactLayout';
 import { uiScale } from '@/lib/ui-scale';
 import { useEffect, useRef, useState } from 'react';
 import styles from './Hero.module.css';
@@ -42,7 +43,7 @@ export function Portrait() {
       if (disposed || !img.complete || !img.naturalWidth) return;
       const rect = figure.getBoundingClientRect();
       scale = uiScale();
-      const step = innerWidth <= 1000 ? Math.min(4, Math.max(1.5, rect.width / 52)) : 4.5 * scale;
+      const step = isCompact() ? Math.min(4, Math.max(1.5, rect.width / 52)) : 4.5 * scale;
       const cols = Math.floor(rect.width / step);
       const rows = Math.floor(rect.height / step);
       if (cols < 1 || rows < 1) return;

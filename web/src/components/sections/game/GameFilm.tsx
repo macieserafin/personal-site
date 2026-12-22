@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { useCompactLayout } from '@/hooks/useCompactLayout';
+import { isCompact, useCompactLayout } from '@/hooks/useCompactLayout';
 import styles from './Game.module.css';
 
 export function GameFilm() {
@@ -10,7 +10,7 @@ export function GameFilm() {
   useEffect(() => {
     const element = video.current;
     if (!element) return;
-    if (compact || matchMedia('(max-width: 1000px)').matches) element.pause();
+    if (compact || isCompact()) element.pause();
     else void element.play().catch(() => {});
   }, [compact]);
   return (

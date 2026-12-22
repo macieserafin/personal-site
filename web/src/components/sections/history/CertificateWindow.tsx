@@ -9,11 +9,11 @@ export function CertificateWindow() {
       <p>{CERTIFICATE.text}</p>
       {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
       <img
-        className={styles.fullImage}
+        className={`${styles.fullImage} ${styles.certificate}`}
         src={CERTIFICATE.image}
         alt={`${CERTIFICATE.title} certificate`}
-        style={{ background: '#fff' }}
       />
+      {/* stays inline: in a stylesheet the 12px would become rem and grow with the page */}
       <p style={{ font: '400 12px var(--mono)', color: 'var(--dim)' }}>
         {`Instructor: ${CERTIFICATE.instructor} · Cert ID: ${CERTIFICATE.id}`}
       </p>

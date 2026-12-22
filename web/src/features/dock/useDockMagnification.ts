@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, type RefObject } from 'react';
+import { isCompact } from '@/hooks/useCompactLayout';
 import { uiScale } from '@/lib/ui-scale';
 import styles from './Dock.module.css';
 
@@ -27,7 +28,7 @@ export function useDockMagnification(
     // no magnification for touch screens or reduced motion
     if (matchMedia('(pointer: coarse), (prefers-reduced-motion: reduce)').matches) return;
     const scale = uiScale();
-    const base = (innerWidth < 1000 ? 32 : 46) * scale;
+    const base = (isCompact() ? 32 : 46) * scale;
     const max = base * MAGNIFY;
     const sizes = new Map<HTMLElement, number>();
     let pointerX: number | null = null;
