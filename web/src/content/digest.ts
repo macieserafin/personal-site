@@ -1,5 +1,5 @@
 import snapshot from '@/content/live-snapshot.json';
-import { CONTACT, SITE_URL } from '@/content/profile';
+import { CONTACT, PROFILE, SITE_URL } from '@/content/profile';
 import { fillTokens } from '@/lib/live/fields';
 import { plainText } from '@/lib/rich-text';
 import type { LiveValues } from '@/lib/live/sources';
@@ -53,7 +53,7 @@ export function siteMarkdown(
   const featured = MAIN_PROJECTS.filter((p) => !p.game);
   const sisyphus = MAIN_PROJECTS.find((p) => p.game);
   const parts = [
-    '# Maciej Serafin · Software Developer',
+    `# ${PROFILE.name} · ${PROFILE.role}`,
     `Gdańsk, Poland · ${SITE_URL}`,
     '',
     'Open to an internship or first backend role in Java & Spring. Available right away.',
@@ -147,7 +147,7 @@ export function siteMarkdown(
 /** The short profile for `/llms.txt`: who, what, where to read more. */
 export function llmsTxt(): string {
   return [
-    '# Maciej Serafin',
+    `# ${PROFILE.name}`,
     '',
     '> Software developer from Gdańsk, Poland. Most of my experience is in Java & Spring. Open to an internship or first backend role, available right away.',
     '',

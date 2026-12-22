@@ -104,7 +104,7 @@ export function Hero() {
           name="serwio"
           title="Serwio"
           meta="ERD · backend"
-          image={PROJECTS_BY_ID.serwio.views[1].src}
+          image={PROJECTS_BY_ID.serwio.cover}
         />
         <PeekWindow
           href="#game"

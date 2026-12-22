@@ -264,6 +264,6 @@ Największą wartość przyniosą etapy 1–3. Domykają one zidentyfikowane w a
 ### Decyzje i problemy
 
 - PR-y są mergowane lokalnie (`git merge --no-ff`) po przejściu CI, a następnie publikowane. Dzięki temu commity scalające mają właściwego autora i committera, a historia atomowych commitów pozostaje pełna.
-- Etap 1: katalog projektów liczy 17 pozycji i nie urósł, więc podział na pliki dodałby warstwę bez korzyści. Jeden typowany rejestr w `content/projects.ts` zostaje.
+- Etap 1: katalog projektów liczy 15 pozycji i nie urósł, więc podział na pliki dodałby warstwę bez korzyści. Jeden typowany rejestr w `content/projects.ts` zostaje.
 - Etap 1: statusy `completed` (oddany projekt zespołowy) i `complete` (skończony projekt własny) zostają oba, bo są widoczne na stronie i mają różne kolory.
 - Etap 1: terminal pokazuje `linkedin.com/in/maciej-serafin`, a pozostałe linki prowadzą do `maciej-serafin-4b2739174`. Refaktoryzacja nie zmienia treści, dlatego tekst został bez zmian i czeka na decyzję właściciela.

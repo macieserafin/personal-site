@@ -1,6 +1,7 @@
 /**
  * Short texts shown in the page sections, shared with the full-text version for AI readers.
- * Some carry links and bold as `[text](href)` and `**bold**` (see `lib/rich-text.ts`).
+ * HERO_LEAD, HOURFORGE_TEXT[0] and SLLAPP_TEAM are drawn with <RichText>, so only they may use `[text](href)` and
+ * `**bold**`; ABOUT_TEXT[0] is drawn with <LiveText>, so it may use `{{tokens}}`.
  */
 import { PROJECTS_BY_ID } from './projects';
 

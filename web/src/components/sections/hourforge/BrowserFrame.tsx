@@ -9,9 +9,9 @@ const hourforge = PROJECTS_BY_ID.hourforge;
 /** Screens of HourForge with demo data, shown in turn; the address bar follows them. */
 const SCREENS = [
   { src: hourforge.cover, path: '', alt: 'HourForge sign-in screen' },
-  { src: hourforge.image, path: '/app/work', alt: "My work: today's time entries" },
-  { src: hourforge.views[0].src, path: '/app/reports', alt: 'Report: time by day and by project' },
-  { src: hourforge.views[1].src, path: '/app/teams', alt: 'A team with its members and roles' },
+  { src: '/shots/hf-work.webp', path: '/app/work', alt: "My work: today's time entries" },
+  { src: '/shots/hf-reports.webp', path: '/app/reports', alt: 'Report: time by day and by project' },
+  { src: '/shots/hf-team.webp', path: '/app/teams', alt: 'A team with its members and roles' },
   { src: '/shots/hf-projects.webp', path: '/app/projects', alt: 'Projects of a team' },
 ];
 const EVERY_MS = 3200;

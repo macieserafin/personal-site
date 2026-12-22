@@ -112,6 +112,7 @@ const ALL = [
     stack: 'Spring Boot 4 · React · Scrum',
     status: 'in progress',
     github: 'https://github.com/serwio-team/serwio',
+    cover: '/shots/serwio-login.webp',
     image: '/shots/serwio-asset.webp',
     imageCaption: 'Service asset and its location',
     views: [
