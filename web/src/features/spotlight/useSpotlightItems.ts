@@ -2,14 +2,14 @@
 
 import { useMemo } from 'react';
 import { useLive } from '@/components/os/LiveDataProvider';
-import { LANGUAGE_PANEL, SIGN_IN_PANEL } from '@/components/os/Menubar';
-import { CONTACT } from '@/content/profile';
 import { FEATURED, PROJECTS, type Project } from '@/content/projects';
+import { SECTION_LABELS, type SectionId } from '@/content/sections';
 import { useTerminalActions } from '@/features/terminal/TerminalProvider';
 import { windowKeyFor } from '@/features/windows/keys';
 import { useWindowActions } from '@/features/windows/WindowsProvider';
-import { goToSection } from '@/lib/goToSection';
-import { copyText } from '@/lib/island';
+import { copyEmail, copyLink, openExternal, openPanel } from '@/features/desktop/actions';
+import { goToSection } from '@/features/desktop/navigation';
+import { LANGUAGE_PANEL, SIGN_IN_PANEL } from '@/features/desktop/panels';
 import { pingHourForge } from '@/lib/live-data';
 
 export type SpotlightItem = {
@@ -26,8 +26,12 @@ export type SpotlightItem = {
   actions?: SpotlightItem[];
 };
 
-const openUrl = (url: string) => () => window.open(url, '_blank', 'noopener');
-const scrollTo = (selector: string) => () => goToSection(selector);
+const openUrl = (url: string) => () => openExternal(url);
+const section = (id: SectionId, title: string = SECTION_LABELS[id]): SpotlightItem => ({
+  title,
+  kind: 'section',
+  run: () => goToSection(id),
+});
 
 const PING: SpotlightItem = {
   title: 'Ping hourforge.pl',
@@ -54,7 +58,7 @@ export function useSpotlightItems(): SpotlightItem[] {
       if (p.href) actions.push({ title: 'Open app', kind: 'link', run: openUrl(p.href) });
       actions.push(
         { title: 'Open on GitHub', kind: 'link', run: openUrl(p.github) },
-        { title: 'Copy GitHub link', kind: 'action', run: () => copyText(p.github, 'link copied') },
+        { title: 'Copy GitHub link', kind: 'action', run: () => copyLink(p.github) },
         ...(p.links ?? []).map((l) => ({
           title: l.label.replace(/\s*↗$/, ''),
           kind: 'link',
@@ -83,29 +87,20 @@ export function useSpotlightItems(): SpotlightItem[] {
 
     return [
       ...PROJECTS.map(project),
-      { title: 'Game', kind: 'section', run: scrollTo('#game') },
-      { title: 'Tech stack', kind: 'section', run: scrollTo('#stack') },
-      { title: 'About', kind: 'section', run: scrollTo('#about') },
-      { title: 'PJATK{AI}', kind: 'section', run: scrollTo('#club') },
-      { title: 'History', kind: 'section', run: scrollTo('#history') },
-      { title: 'Contact', kind: 'section', run: scrollTo('#contact') },
+      section('game'),
+      section('stack', 'Tech stack'),
+      section('about'),
+      section('club', 'PJATK{AI}'),
+      section('history'),
+      section('contact'),
       { title: 'README.md', kind: 'file', run: () => openWindow('readme') },
       { title: 'CCNA ITN certificate', kind: 'file', run: () => openWindow('cert') },
       { title: 'GitHub activity', kind: 'file', run: () => openWindow('activity') },
       PING,
       { title: 'Open terminal', kind: 'action', run: () => toggleTerminal(true) },
-      { title: 'Copy email address', kind: 'action', run: () => copyText(CONTACT.email, 'email copied') },
-      {
-        title: 'Sign in to panel',
-        kind: 'action',
-        // after Spotlight closes, so its own close doesn't dismiss the panel
-        run: () => setTimeout(() => document.getElementById(SIGN_IN_PANEL)?.showPopover()),
-      },
-      {
-        title: 'Language',
-        kind: 'language',
-        run: () => setTimeout(() => document.getElementById(LANGUAGE_PANEL)?.showPopover()),
-      },
+      { title: 'Copy email address', kind: 'action', run: copyEmail },
+      { title: 'Sign in to panel', kind: 'action', run: () => openPanel(SIGN_IN_PANEL) },
+      { title: 'Language', kind: 'language', run: () => openPanel(LANGUAGE_PANEL) },
     ];
   }, [openWindow, toggleTerminal, ci]);
 }

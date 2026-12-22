@@ -109,7 +109,7 @@ web/
 | 1    | Centralizacja danych                              | Wysoki    | Średni | 0         | Ukończony                             |
 | 2    | Rejestr i widoki okien                            | Wysoki    | Średni | 1         | Ukończony                             |
 | 3    | Podział stanu aplikacji i wspólna obsługa okien   | Wysoki    | Duży   | 2         | Ukończony                             |
-| 4    | Nawigacja, terminal i wyszukiwanie                | Średni    | Średni | 1–3       | Do zrobienia                          |
+| 4    | Nawigacja, terminal i wyszukiwanie                | Średni    | Średni | 1–3       | Ukończony                             |
 | 5    | Wydzielenie obsługi danych live                   | Średni    | Średni | 1–3       | Do zrobienia                          |
 | 6    | Podział złożonych komponentów i uporządkowanie UI | Średni    | Duży   | 2–5       | Do zrobienia                          |
 | 7    | Style, zasoby i dane generowane                   | Niski     | Średni | 6         | Do zrobienia                          |
@@ -165,12 +165,12 @@ Punkt wyjścia stanowią [`OsProvider.tsx`](https://github.com/macieserafin/pers
 
 **Cel** – ograniczyć ręczne synchronizowanie konfiguracji pomiędzy punktami wejścia do tych samych funkcji.
 
-- [ ] Zdefiniować wspólny rejestr sekcji strony i ich identyfikatorów. Menubar, Dock i Spotlight mogą wybierać z niego właściwe pozycje i zachowywać własny sposób prezentacji.
-- [ ] Ujednolicić logikę nawigacji między stroną główną i podstronami projektów, obecnie obecną w `goToSection.ts` i `SectionLinks.tsx`.
-- [ ] Wydzielić akcje współdzielone przez menu i wyszukiwanie, np. otwieranie okna, przejście do sekcji czy kopiowanie kontaktu.
-- [ ] Zbudować jeden rejestr komend terminala, z którego wynikają implementacja komendy, argumenty, pomoc i autouzupełnianie.
-- [ ] Rozdzielić w `Terminal.tsx` obsługę sesji i historii poleceń od renderowania wyników oraz pola wejściowego. Rozważyć przechowywanie wyników jako istniejących struktur `Block`, tam gdzie upraszcza to stan sesji.
-- [ ] W `Dock.tsx` oddzielić zmianę aktywnej sekcji, animację ikon, obsługę menu i renderowanie pozycji docka.
+- [x] Zdefiniować wspólny rejestr sekcji strony i ich identyfikatorów. Menubar, Dock i Spotlight mogą wybierać z niego właściwe pozycje i zachowywać własny sposób prezentacji.
+- [x] Ujednolicić logikę nawigacji między stroną główną i podstronami projektów, obecnie obecną w `goToSection.ts` i `SectionLinks.tsx`.
+- [x] Wydzielić akcje współdzielone przez menu i wyszukiwanie, np. otwieranie okna, przejście do sekcji czy kopiowanie kontaktu.
+- [x] Zbudować jeden rejestr komend terminala, z którego wynikają implementacja komendy, argumenty, pomoc i autouzupełnianie.
+- [x] Rozdzielić w `Terminal.tsx` obsługę sesji i historii poleceń od renderowania wyników oraz pola wejściowego. Rozważyć przechowywanie wyników jako istniejących struktur `Block`, tam gdzie upraszcza to stan sesji.
+- [x] W `Dock.tsx` oddzielić zmianę aktywnej sekcji, animację ikon, obsługę menu i renderowanie pozycji docka.
 
 **Kryterium ukończenia** – sekcje, wspólne akcje i komendy są definiowane centralnie w odpowiednich modułach. Dodanie komendy terminala bierze pod uwagę autouzupełnianie i pomoc za pośrednictwem jednego rejestru.
 
@@ -274,3 +274,6 @@ Największą wartość przyniosą etapy 1–3. Domykają one zidentyfikowane w a
 - Do decyzji właściciela: przycisk „Explore schema” w oknie ERD na desktopie jest niewidoczny (ucięty przez ramkę), ale nadal dostępny z klawiatury. Tak działa opublikowana strona, więc refaktoryzacja tego nie zmienia.
 - Etap 3: `OsProvider` zastąpiły `BootProvider`, `WindowsProvider`, `TerminalProvider` i `SpotlightProvider`, złożone w `features/desktop/DesktopProviders.tsx`. Stan i akcje mają osobne konteksty, więc przyciski otwierające okna lub terminal nie renderują się przy zmianach stanu.
 - Etap 3: kolejność warstw (Spotlight, terminal, okno) jest zapisana w jednym miejscu, `useActiveLayer.ts`, i korzystają z niej skróty, `inert` oraz viewport.
+- Etap 4: komendy terminala mają jeden rejestr (`features/terminal/commands.ts`), z którego powstają pomoc i autouzupełnianie. Dwie zamierzone różnice: `constructor` i podobne nazwy dają „command not found” zamiast błędu JavaScript, a Tab przy pustym polu wypisuje `skills` przed `cat readme`.
+- Zauważone, bez zmian (tak działa wersja sprzed refaktoryzacji): `ls constructor` wypisuje „total 0” zamiast błędu, a okno otwarte mniej niż sekundę przed kolejnym może nie podskoczyć w docku przy następnym przywróceniu.
+- Etap 4: pierwsze powitanie terminala i przywracanie fokusu to dziś dwa osobne efekty, więc zmiana okna w trakcie samoczynnego wpisywania `help` już go nie przerywa.

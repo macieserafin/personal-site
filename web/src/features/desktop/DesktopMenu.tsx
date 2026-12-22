@@ -1,10 +1,9 @@
 'use client';
 
-import { CONTACT } from '@/content/profile';
 import { PROJECTS_BY_ID } from '@/content/projects';
-import { copyText } from '@/lib/island';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Menu, type MenuEntry } from '@/components/ui/Menu';
+import { copyEmail, copyLink, copySectionLink, openExternal } from '@/features/desktop/actions';
 import { useSpotlightActions } from '@/features/spotlight/SpotlightProvider';
 import { useTerminalActions } from '@/features/terminal/TerminalProvider';
 import { useWindowActions, useWindows } from '@/features/windows/WindowsProvider';
@@ -80,8 +79,8 @@ export function DesktopMenu() {
   const entries: MenuEntry[] = [];
   if (link) {
     entries.push(
-      { label: 'Open link', run: () => window.open(link, '_blank', 'noopener') },
-      { label: 'Copy link address', run: () => copyText(link, 'link copied') },
+      { label: 'Open link', run: () => openExternal(link) },
+      { label: 'Copy link address', run: () => copyLink(link) },
       'separator',
     );
   }
@@ -94,7 +93,7 @@ export function DesktopMenu() {
   } else if (section) {
     entries.push({
       label: 'Copy link to this section',
-      run: () => copyText(`${location.origin}${location.pathname}#${section}`, 'link copied'),
+      run: () => copySectionLink(section),
     });
   }
   entries.push(
@@ -102,8 +101,8 @@ export function DesktopMenu() {
     { label: 'Search...', hint: '⌘K', run: () => setSpotlightOpen(true) },
     { label: 'Back to top', run: () => scrollTo({ top: 0, behavior: 'smooth' }) },
     'separator',
-    { label: 'Copy e-mail', run: () => copyText(CONTACT.email, 'email copied') },
-    { label: 'View page source on GitHub', run: () => window.open(SOURCE, '_blank', 'noopener') },
+    { label: 'Copy e-mail', run: copyEmail },
+    { label: 'View page source on GitHub', run: () => openExternal(SOURCE) },
   );
   if (liveWindows.length > 0) {
     entries.push('separator', {

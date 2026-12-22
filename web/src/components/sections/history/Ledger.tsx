@@ -1,10 +1,11 @@
 'use client';
 
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
-import { useToday } from '@/components/os/useToday';
+import { useToday } from '@/hooks/useToday';
 import { Chips } from '@/components/ui/Chips';
 import { LiveText } from '@/components/ui/LiveText';
 import { AFTER_NOW, FIRST_YEAR, LEDGER, type LedgerRow } from '@/content/history';
+import { sectionHref } from '@/content/sections';
 import { useWindowActions } from '@/features/windows/WindowsProvider';
 import { yearFraction } from '@/lib/calendar';
 import styles from './History.module.css';
@@ -169,7 +170,7 @@ function Row({
               {row.tags && <Chips items={row.tags} />}
               {link &&
                 ('section' in link ? (
-                  <a href={`#${link.section}`}>{link.label}</a>
+                  <a href={sectionHref(link.section)}>{link.label}</a>
                 ) : (
                   <button
                     type="button"
