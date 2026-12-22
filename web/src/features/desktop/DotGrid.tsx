@@ -1,7 +1,7 @@
 'use client';
 
-import { uiScale } from '@/lib/ui-scale';
 import { useEffect, useRef } from 'react';
+import { uiScale } from '@/lib/ui-scale';
 import styles from './DotGrid.module.css';
 
 const GAP = 22;

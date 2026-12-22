@@ -32,8 +32,7 @@ export function Footer() {
   return (
     <footer className={styles.footer}>
       <span>
-        © <LiveText text="{{year}}" />
-        {` ${PROFILE.name}`}
+        © <LiveText text="{{year}}" /> {PROFILE.name}
       </span>
       <span>` terminal · ⌘K search</span>
     </footer>

@@ -8,8 +8,8 @@ import { AFTER_NOW, FIRST_YEAR, LEDGER, type LedgerRow } from '@/content/history
 import { sectionHref } from '@/content/sections';
 import { useWindowActions } from '@/features/windows/WindowsProvider';
 import { onFirstView } from '@/lib/onFirstView';
-import styles from './History.module.css';
 import { KIND_COLOR } from './kindColor';
+import styles from './History.module.css';
 
 type Timeline = {
   now: number;

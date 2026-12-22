@@ -1,12 +1,12 @@
 import { OpenButton } from '@/features/windows/OpenButton';
 import { RichText } from '@/components/ui/RichText';
 import { StatusDot } from '@/features/live-data/StatusDot';
+import { PROJECTS_BY_ID } from '@/content/projects';
+import { HOURFORGE_CAPABILITIES, HOURFORGE_TEXT } from '@/content/site';
 import { BrowserFrame } from './BrowserFrame';
 import { HourForgeNumbers } from './HourForgeNumbers';
 import { HourForgeStatus } from './HourForgeStatus';
 import styles from './HourForge.module.css';
-import { PROJECTS_BY_ID } from '@/content/projects';
-import { HOURFORGE_CAPABILITIES, HOURFORGE_TEXT } from '@/content/site';
 
 const hourforge = PROJECTS_BY_ID.hourforge;
 

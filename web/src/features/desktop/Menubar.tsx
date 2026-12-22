@@ -6,11 +6,11 @@ import { useTerminalActions } from '@/features/terminal/TerminalProvider';
 import { PROFILE } from '@/content/profile';
 import { PROJECTS_BY_ID } from '@/content/projects';
 import { SECTION_LABELS, sectionHref } from '@/content/sections';
-import { LANGUAGE_PANEL, SIGN_IN_PANEL } from '@/features/desktop/panels';
 import { Clock } from './Clock';
 import { MENU } from './menu';
 import { LanguagePanel, SignInPanel } from './MenubarPanels';
 import { MobileNav } from './MobileNav';
+import { LANGUAGE_PANEL, SIGN_IN_PANEL } from './panels';
 import styles from './Menubar.module.css';
 
 /** macOS-style top bar: section links, live status, terminal and Spotlight shortcuts, clock. */

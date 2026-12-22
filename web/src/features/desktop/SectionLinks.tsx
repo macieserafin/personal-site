@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { followHashLink } from '@/features/desktop/navigation';
+import { followHashLink } from './navigation';
 
 /** On a project page, menu links like #contact or #stack lead to the home page section they name. */
 export function SectionLinks() {

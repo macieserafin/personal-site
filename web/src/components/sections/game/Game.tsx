@@ -1,9 +1,9 @@
 import { OpenButton } from '@/features/windows/OpenButton';
-import { GameFilm } from './GameFilm';
-import styles from './Game.module.css';
 import { GAME_ORIGIN, GAME_SCALE, GAME_TAGLINE, GAME_TEXT } from '@/content/site';
 import { SISYPHUS_DEMO } from '@/content/game';
 import { PROJECTS_BY_ID, projectScreens } from '@/content/projects';
+import { GameFilm } from './GameFilm';
+import styles from './Game.module.css';
 
 const sisyphus = PROJECTS_BY_ID['sisyphus-the-mushroom'];
 const THUMBS = projectScreens(sisyphus);

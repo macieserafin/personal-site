@@ -1,8 +1,8 @@
+import type { ReactNode } from 'react';
 import { PROFILE } from '@/content/profile';
 import { PROJECTS_BY_ID, type ProjectId } from '@/content/projects';
 import { sectionHref, type SectionId } from '@/content/sections';
 import { HERO_LEAD } from '@/content/site';
-import type { ReactNode } from 'react';
 import { RichText } from '@/components/ui/RichText';
 import { Scramble } from '@/features/boot/Scramble';
 import { StarIcon } from '@/components/ui/StarIcon';

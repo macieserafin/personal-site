@@ -1,9 +1,9 @@
 import { Chips } from '@/components/ui/Chips';
 import { LiveText } from '@/features/live-data/LiveText';
 import type { Project } from '@/content/projects';
-import styles from '@/features/windows/Window.module.css';
 import { ProjectScreens } from './ProjectScreens';
 import { STATUS_COLOR } from './statusColor';
+import styles from '@/features/windows/Window.module.css';
 
 /** Generic window for a project: status, description, screenshot, sections, tech and links. */
 export function ProjectWindow({ project: p }: { project: Project }) {

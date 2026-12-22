@@ -1,8 +1,8 @@
 'use client';
 
+import { useEffect, useRef, useState } from 'react';
 import { isCompact } from '@/hooks/useCompactLayout';
 import { uiScale } from '@/lib/ui-scale';
-import { useEffect, useRef, useState } from 'react';
 import styles from './Hero.module.css';
 
 type Dot = { tx: number; ty: number; x: number; y: number; b: number; ph: number; rmax: number };
