@@ -2,6 +2,7 @@
  * What the pill in the menubar (the "dynamic island") can say: something changed on GitHub while the visitor was
  * here, a click was done, or hourforge.pl stopped answering.
  */
+import { PROJECTS_BY_ID } from '@/content/projects';
 import { formatDuration } from './format';
 import type { LiveValues } from './live/sources';
 
@@ -24,8 +25,8 @@ export type Watched = {
   issues: Seen<LiveValues['sll.issues']>;
 };
 
-const REPO = 'https://github.com/macieserafin/hour-forge';
-const SLLAPP = 'https://github.com/PJATK-AI/SLLAPP-ScienceCom-2026';
+const REPO = PROJECTS_BY_ID.hourforge.github;
+const SLLAPP = PROJECTS_BY_ID['sllapp-sign-language-learning-game'].github;
 
 /**
  * The news between two states of the live data. Only values the browser fetched during this visit are compared:

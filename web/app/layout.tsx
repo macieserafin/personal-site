@@ -13,6 +13,7 @@ import { SectionLinks } from '@/components/os/SectionLinks';
 import { Spotlight } from '@/components/os/Spotlight';
 import { Terminal } from '@/components/os/Terminal';
 import { StarGradient } from '@/components/ui/StarIcon';
+import { PROFILE, SITE_URL } from '@/content/profile';
 import './fonts.css';
 import './globals.css';
 
@@ -20,8 +21,8 @@ const DESCRIPTION =
   'Maciej Serafin, software developer from Gdańsk. Java & Spring backend, plus React, Docker and CI/CD.';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://macieserafin.pl'),
-  title: 'Maciej Serafin · Software Developer',
+  metadataBase: new URL(SITE_URL),
+  title: `${PROFILE.name} · ${PROFILE.role}`,
   description: DESCRIPTION,
   alternates: {
     canonical: '/',
@@ -32,10 +33,10 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     url: '/',
-    siteName: 'Maciej Serafin',
-    title: 'Maciej Serafin · Software Developer',
+    siteName: PROFILE.name,
+    title: `${PROFILE.name} · ${PROFILE.role}`,
     description: DESCRIPTION,
-    images: [{ url: '/og.png', width: 1200, height: 630, alt: 'Maciej Serafin, Software Developer' }],
+    images: [{ url: '/og.png', width: 1200, height: 630, alt: `${PROFILE.name}, ${PROFILE.role}` }],
   },
   twitter: { card: 'summary_large_image', images: ['/og.png'] },
 };

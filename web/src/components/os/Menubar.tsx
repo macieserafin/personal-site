@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { StatusDot } from '@/components/ui/StatusDot';
 import { useCompactLayout } from '@/hooks/useCompactLayout';
 import { resolveWindow } from '@/content/pages';
+import { PROJECTS_BY_ID } from '@/content/projects';
 import { monthWeeks } from '@/lib/calendar';
 import { useOs } from './OsProvider';
 import styles from './Menubar.module.css';
@@ -36,7 +37,12 @@ export function Menubar() {
           ))}
         </nav>
         <div className={styles.right}>
-          <a className={`${styles.status} ext`} href="https://hourforge.pl" target="_blank" rel="noopener">
+          <a
+            className={`${styles.status} ext`}
+            href={PROJECTS_BY_ID.hourforge.href}
+            target="_blank"
+            rel="noopener"
+          >
             <StatusDot />
             <span className={styles.statusLabel}>hourforge.pl</span>
           </a>

@@ -1,8 +1,11 @@
+import { CONTACT, GITHUB_LOGIN } from '@/content/profile';
 import {
   FEATURED,
   LEARNING_PROJECTS,
   MAIN_PROJECTS,
   PROJECTS,
+  PROJECTS_BY_ID,
+  repoName,
   windowKeyFor,
   type ProjectTag,
 } from '@/content/projects';
@@ -66,7 +69,10 @@ async function ping(): Promise<Block[]> {
   const times: number[] = [];
   for (let i = 0; i < 3; i++) {
     const started = performance.now();
-    await fetch(`https://hourforge.pl/?p=${Date.now()}${i}`, { mode: 'no-cors', cache: 'no-store' });
+    await fetch(`${PROJECTS_BY_ID.hourforge.href}/?p=${Date.now()}${i}`, {
+      mode: 'no-cors',
+      cache: 'no-store',
+    });
     times.push(Math.round(performance.now() - started));
   }
   const avg = Math.round(times.reduce((a, b) => a + b) / 3);
@@ -84,8 +90,9 @@ async function hourforgeStats(): Promise<Block[]> {
     created_at: string;
     stargazers_count: number;
   };
-  const repo = await githubJson<Repo>('/repos/macieserafin/hour-forge');
-  const langs = await githubJson<Record<string, number>>('/repos/macieserafin/hour-forge/languages');
+  const path = `/repos/${repoName(PROJECTS_BY_ID.hourforge)}`;
+  const repo = await githubJson<Repo>(path);
+  const langs = await githubJson<Record<string, number>>(`${path}/languages`);
   const total = Object.values(langs).reduce((a, b) => a + b, 0);
   const languages = Object.entries(langs)
     .slice(0, 5)
@@ -113,12 +120,12 @@ async function hourforgeStats(): Promise<Block[]> {
 async function gitLog(): Promise<Block[]> {
   type Commit = { sha: string; commit: { message: string; author: { date: string } } };
   const repos = (
-    await githubJson<{ name: string }[]>('/users/macieserafin/repos?sort=pushed&per_page=3')
+    await githubJson<{ name: string }[]>(`/users/${GITHUB_LOGIN}/repos?sort=pushed&per_page=3`)
   ).map((r) => r.name);
   const commits = (
     await Promise.all(
       repos.map((repo) =>
-        githubJson<Commit[]>(`/repos/macieserafin/${repo}/commits?per_page=4`).then((list) =>
+        githubJson<Commit[]>(`/repos/${GITHUB_LOGIN}/${repo}/commits?per_page=4`).then((list) =>
           list.map((c) => ({
             repo,
             sha: c.sha.slice(0, 7),
@@ -187,8 +194,8 @@ const COMMANDS: Record<string, (arg: string) => CommandResult> = {
     out({
       kind: 'keyValue',
       rows: [
-        [[p('email', 'w')], [p('macieserafin@gmail.com')]],
-        [[p('github', 'w')], [p('github.com/macieserafin')]],
+        [[p('email', 'w')], [p(CONTACT.email)]],
+        [[p('github', 'w')], [p(CONTACT.github.replace('https://', ''))]],
         [[p('linkedin', 'w')], [p('linkedin.com/in/maciej-serafin')]],
       ],
     }),

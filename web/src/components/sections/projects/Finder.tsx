@@ -11,12 +11,12 @@ import {
   LEARNING_PROJECTS,
   MAIN_PROJECTS,
   PROJECTS,
-  STATUS_COLOR,
   windowKeyFor,
   type Project,
 } from '@/content/projects';
 import { useSectionWindow } from '@/hooks/useSectionWindow';
 import styles from './Finder.module.css';
+import { STATUS_COLOR } from './statusColor';
 
 const TITLE = 'projects · Finder';
 

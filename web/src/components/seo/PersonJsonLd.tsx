@@ -1,7 +1,7 @@
 import { CERT_TEXT } from '@/content/game';
+import { CONTACT, PROFILE, SITE_URL } from '@/content/profile';
 import { MAIN_PROJECTS } from '@/content/projects';
-import { CONTACT, README_INTRO } from '@/content/readme';
-import { SITE_URL } from '@/content/digest';
+import { README_INTRO } from '@/content/readme';
 import { STACK } from '@/content/stack';
 
 /** schema.org description of the person and the projects, read by search engines and AI assistants. */
@@ -9,10 +9,10 @@ export function PersonJsonLd() {
   const person = {
     '@type': 'Person',
     '@id': `${SITE_URL}/#person`,
-    name: 'Maciej Serafin',
+    name: PROFILE.name,
     url: SITE_URL,
     image: `${SITE_URL}/photo.webp`,
-    jobTitle: 'Software Developer',
+    jobTitle: PROFILE.role,
     description: `${README_INTRO} Open to an internship or first backend role, available right away.`,
     email: `mailto:${CONTACT.email}`,
     address: { '@type': 'PostalAddress', addressLocality: 'Gdańsk', addressCountry: 'PL' },
@@ -52,7 +52,7 @@ export function PersonJsonLd() {
         '@type': 'ProfilePage',
         '@id': `${SITE_URL}/#page`,
         url: SITE_URL,
-        name: 'Maciej Serafin · Software Developer',
+        name: `${PROFILE.name} · ${PROFILE.role}`,
         mainEntity: { '@id': `${SITE_URL}/#person` },
       },
       person,

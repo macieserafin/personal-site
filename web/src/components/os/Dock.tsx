@@ -13,6 +13,9 @@ import {
 import { goToSection } from '@/lib/goToSection';
 import { copyText } from '@/lib/island';
 import { resolveWindow } from '@/content/pages';
+import { CONTACT } from '@/content/profile';
+import { PROJECTS_BY_ID } from '@/content/projects';
+import { SISYPHUS_DEMO } from '@/content/game';
 import { frontWindow } from '@/lib/windows';
 import { uiScale } from '@/lib/ui-scale';
 import { DockMenu, type DockMenuItem } from './DockMenu';
@@ -111,13 +114,13 @@ const EASE_SECONDS = 0.06;
 
 const LONG_PRESS_MS = 500;
 const BOUNCE_MS = 1000;
-const GITHUB = 'https://github.com/macieserafin';
-const EMAIL = 'macieserafin@gmail.com';
+
+const { hourforge, 'sisyphus-the-mushroom': sisyphus } = PROJECTS_BY_ID;
 
 /** Thumbnails for windows that have a picture; the rest get a glyph with their first letter. */
 const THUMBNAILS: Record<string, string> = {
-  hourforge: '/hourforge.jpg',
-  'sisyphus-game': '/village-night.webp',
+  hourforge: hourforge.cover,
+  'sisyphus-game': sisyphus.image,
   cert: '/ccna.png',
   readme: '/photo.webp',
 };
@@ -291,22 +294,16 @@ export function Dock() {
     switch (item.label) {
       case 'Work':
         return [
-          { label: 'Open hourforge.pl ↗', run: () => openUrl('https://hourforge.pl') },
-          { label: 'GitHub ↗', run: () => openUrl(`${GITHUB}/hour-forge`) },
+          { label: 'Open hourforge.pl ↗', run: () => openUrl(hourforge.href) },
+          { label: 'GitHub ↗', run: () => openUrl(hourforge.github) },
           { label: 'Details', run: () => os.openWindow('hourforge') },
           go,
           link,
         ];
       case 'Game':
         return [
-          {
-            label: 'Download demo',
-            run: () =>
-              openUrl(
-                `${GITHUB}/sisyphus-the-mushroom-game/releases/latest/download/SisyphusTheMushroom-Demo.jar`,
-              ),
-          },
-          { label: 'GitHub ↗', run: () => openUrl(`${GITHUB}/sisyphus-the-mushroom-game`) },
+          { label: 'Download demo', run: () => openUrl(SISYPHUS_DEMO) },
+          { label: 'GitHub ↗', run: () => openUrl(sisyphus.github) },
           { label: "How it's built", run: () => os.openWindow('sisyphus-game') },
           go,
         ];
@@ -314,12 +311,12 @@ export function Dock() {
         return [{ label: 'Read the README', run: () => os.openWindow('readme') }, go, link];
       case 'Contact':
         return [
-          { label: 'Copy e-mail', run: () => copyText(EMAIL, 'email copied') },
+          { label: 'Copy e-mail', run: () => copyText(CONTACT.email, 'email copied') },
           {
             label: 'LinkedIn ↗',
-            run: () => openUrl('https://www.linkedin.com/in/maciej-serafin-4b2739174/'),
+            run: () => openUrl(CONTACT.linkedin),
           },
-          { label: 'GitHub ↗', run: () => openUrl(GITHUB) },
+          { label: 'GitHub ↗', run: () => openUrl(CONTACT.github) },
           go,
         ];
       case 'Terminal':

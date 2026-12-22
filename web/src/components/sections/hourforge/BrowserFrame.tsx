@@ -1,11 +1,14 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { PROJECTS_BY_ID } from '@/content/projects';
 import styles from './HourForge.module.css';
+
+const hourforge = PROJECTS_BY_ID.hourforge;
 
 /** Screens of HourForge with demo data, shown in turn; the address bar follows them. */
 const SCREENS = [
-  { src: '/hourforge.jpg', path: '', alt: 'HourForge sign-in screen' },
+  { src: hourforge.cover, path: '', alt: 'HourForge sign-in screen' },
   { src: '/shots/hf-work.webp', path: '/app/work', alt: "My work: today's time entries" },
   { src: '/shots/hf-reports.webp', path: '/app/reports', alt: 'Report: time by day and by project' },
   { src: '/shots/hf-team.webp', path: '/app/teams', alt: 'A team with its members and roles' },
@@ -66,7 +69,7 @@ export function BrowserFrame() {
           <i />
           <i />
         </div>
-        <a className={`${styles.url} ext`} href="https://hourforge.pl" target="_blank" rel="noopener">
+        <a className={`${styles.url} ext`} href={hourforge.href} target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <rect x="5" y="11" width="14" height="9" rx="2" />
             <path d="M8 11V8a4 4 0 0 1 8 0v3" />

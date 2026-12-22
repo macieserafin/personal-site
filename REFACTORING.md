@@ -1,0 +1,269 @@
+# Plan refaktoryzacji personal-site
+
+## 1. Kontekst i cel
+
+`personal-site` to aplikacja Next.js 16 z React 19 i TypeScript, eksportowana do statycznych plików i publikowana na GitHub Pages. Oprócz stron i sekcji portfolio kod zawiera wspólną powłokę interfejsu z zarządzaniem oknami, dockiem, terminalem, wyszukiwaniem oraz danymi odświeżanymi w przeglądarce.
+
+Dotychczasowa struktura jest przejrzysta jak na wielkość projektu. Routing, sekcje, dane i podstawowa logika mają osobne katalogi. Istnieją modele TypeScript, wydzielony reducer okien, parser ERD oraz moduły do obsługi cache i źródeł danych. Te elementy stanowią fundament dalszych prac.
+
+Wraz z rozwojem strony niektóre komponenty i providery zaczęły przejmować dodatkowe odpowiedzialności. Dane i konfiguracje częściowo się powielają, a zależności między warstwami utrudniają lokalizowanie właściwego miejsca do wprowadzenia zmiany.
+
+**Celem refaktoryzacji jest uproszczenie kodu i przygotowanie projektu do dalszego rozwoju przy możliwie małym koszcie utrzymania.** Dotyczy to organizacji plików, granic odpowiedzialności, modelu danych, zależności i spójności implementacji.
+
+Kryterium poprawności wszystkich etapów stanowi zachowanie obecnych treści, wyglądu, tras, interakcji i sposobu publikowania strony.
+
+### Punkt wyjścia
+
+- Audyt architektury stanu repozytorium z commita `e91a995` obejmował 110 plików `.ts` i `.tsx` oraz 242 lokalne zależności. Analiza statycznych importów nie wykazała cykli.
+- Commit `08cb189` na gałęzi `simplify-test-suite` upraszcza zestaw testów i konfigurację CI. Roadmapa uwzględnia ten stan jako podstawę kolejnych prac.
+- Po uproszczeniu pozostało 35 testów jednostkowych w czterech plikach. Obejmują dane live, cache, parser i geometrię ERD oraz fuzzy search.
+- `npm run check` oraz statyczny build z zapisanymi danymi zakończyły się pomyślnie. CI sprawdza pull requesty, a wdrożenie wykonuje dodatkowo pełny build ze snapshotem.
+
+## 2. Stan obecny i obszary do poprawy
+
+```text
+web/
+├── app/                 # Routing, kompozycja strony, metadane
+├── public/              # Zasoby statyczne
+├── scripts/             # Snapshot danych przed buildem
+├── postcss/             # Konfiguracja przeliczania jednostek CSS
+├── src/
+│   ├── components/
+│   │   ├── os/          # Powłoka interfejsu i stan aplikacji
+│   │   ├── sections/    # Sekcje portfolio
+│   │   ├── seo/         # Reprezentacje dla wyszukiwarek
+│   │   └── ui/          # Współdzielone komponenty
+│   ├── content/         # Dane, teksty i część implementacji okien
+│   ├── hooks/           # Hooki współdzielone
+│   └── lib/             # Logika aplikacji i operacje przeglądarkowe
+└── tests/unit/          # Celowo ograniczony zestaw testów
+```
+
+| Problem                             | Przykłady                                                                       | Konsekwencja                                                                       |
+| ----------------------------------- | ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Powielanie danych                   | `Hero.tsx`, `Game.tsx`, `digest.ts`, dane kontaktowe w wielu modułach           | Synchronizowanie kilku plików przy jednej aktualizacji                             |
+| Mieszanie danych i renderowania     | `content/pages.tsx`, kolory CSS i klucze okien w `projects.ts`                  | Zależności warstwy danych od komponentów i mechanizmów UI                          |
+| Rozbudowany kontekst aplikacji      | `OsProvider.tsx`                                                                | Wspólny cykl aktualizacji stanu okien, bootowania, terminala i wyszukiwania        |
+| Rozproszona konfiguracja            | `Dock.tsx`, `Menubar.tsx`, `useSpotlightItems.ts`, terminal i routing projektów | Kilka miejsc wymagających aktualizacji po dodaniu sekcji, projektu lub komendy     |
+| Niespójne zarządzanie oknami        | `Finder` używa `useSectionWindow`, ERD implementuje podobną logikę samodzielnie | Dublowanie zachowań i obsługi zdarzeń                                              |
+| Duże komponenty                     | `ErdWindow.tsx`, `Dock.tsx`, `Terminal.tsx`                                     | Wiele niezależnych odpowiedzialności w jednym pliku                                |
+| Zależności współdzielonego UI       | `OpenButton`, `StatusDot`, `CountUp`, `LiveText`                                | Komponenty prezentacyjne znają stan konkretnych modułów                            |
+| Rozproszone zasady stylów i zasobów | `globals.css`, CSS Modules, style inline, `public/`                             | Utrudniona orientacja w tym, który moduł jest właścicielem danego stylu lub zasobu |
+| Dane generowane podczas budowania   | `scripts/snapshot.ts` zapisuje pliki w `src/content/`                           | Build może zmieniać pliki przechowywane w Git                                      |
+
+## 3. Zasady architektury docelowej
+
+- `app/` pozostaje punktem wejścia Next.js i odpowiada za routing, layout, metadane i kompozycję widoków.
+- Komponenty sekcji pozostają pogrupowane tematycznie. Części złożonych sekcji można wydzielać lokalnie w ich katalogach.
+- `content/` przechowuje deklaratywne dane i ich modele, dostępne także dla generatorów SEO oraz terminala.
+- `features/` grupuje większe moduły współdzielone przez różne sekcje, np. zarządzanie oknami i dane live. Każdy moduł przechowuje zależne od siebie komponenty, hooki, stan i logikę.
+- `components/ui/` zawiera komponenty prezentacyjne z jasno zdefiniowanymi propsami. Integracje z konkretnym stanem należą do odpowiedniego modułu.
+- `lib/` zawiera wspólną, niezależną logikę. Logika używana wyłącznie przez konkretny moduł może być utrzymywana w tym module.
+- Wspólne modele i identyfikatory mają jedno źródło prawdy. Różne prezentacje tych samych danych korzystają z tych modeli.
+- Każdy komponent kliencki ma uzasadnioną granicę `use client`. Kod i dane wykorzystywane przez statyczny build pozostają dostępne również poza przeglądarką.
+
+### Przykładowa struktura docelowa
+
+Drzewo przedstawia kierunek reorganizacji. Katalogi mają powstawać wraz z wydzielaniem rzeczywistych odpowiedzialności opisanych w roadmapie.
+
+```text
+web/
+├── app/
+├── public/
+├── scripts/
+├── postcss/
+├── src/
+│   ├── components/
+│   │   ├── sections/
+│   │   │   ├── hero/
+│   │   │   ├── projects/
+│   │   │   ├── serwio/
+│   │   │   │   └── erd/
+│   │   │   └── ...
+│   │   ├── seo/
+│   │   └── ui/
+│   ├── features/
+│   │   ├── desktop/
+│   │   ├── boot/
+│   │   ├── windows/
+│   │   ├── dock/
+│   │   ├── terminal/
+│   │   ├── spotlight/
+│   │   └── live-data/
+│   ├── content/
+│   │   ├── profile.ts
+│   │   ├── projects.ts
+│   │   ├── site.ts
+│   │   └── ...
+│   ├── hooks/
+│   ├── lib/
+│   └── styles/
+└── tests/unit/
+```
+
+## 4. Roadmapa
+
+| Etap | Zakres                                            | Priorytet | Nakład | Zależność | Status                                |
+| ---- | ------------------------------------------------- | --------- | ------ | --------- | ------------------------------------- |
+| 0    | Audyt, uproszczenie testów i przygotowanie bazy   | Wysoki    | Mały   | —         | Ukończony (PR 1, `43cc235`)           |
+| 1    | Centralizacja danych                              | Wysoki    | Średni | 0         | Ukończony                             |
+| 2    | Rejestr i widoki okien                            | Wysoki    | Średni | 1         | Do zrobienia                          |
+| 3    | Podział stanu aplikacji i wspólna obsługa okien   | Wysoki    | Duży   | 2         | Do zrobienia                          |
+| 4    | Nawigacja, terminal i wyszukiwanie                | Średni    | Średni | 1–3       | Do zrobienia                          |
+| 5    | Wydzielenie obsługi danych live                   | Średni    | Średni | 1–3       | Do zrobienia                          |
+| 6    | Podział złożonych komponentów i uporządkowanie UI | Średni    | Duży   | 2–5       | Do zrobienia                          |
+| 7    | Style, zasoby i dane generowane                   | Niski     | Średni | 6         | Do zrobienia                          |
+| 8    | Końcowy przegląd i dokumentacja architektury      | Średni    | Mały   | 1–7       | Do zrobienia                          |
+
+Nakład jest orientacyjny i opisuje względną wielkość zmian w kodzie. Każdy etap powinien zakończyć się działającym, możliwym do osobnego sprawdzenia stanem projektu. W etapie 7 zadania można realizować wybiórczo, zależnie od korzyści dla utrzymania kodu.
+
+### Etap 1 — Centralizacja danych
+
+**Cel** – jedna aktualizacja danych powinna mieć jedno wiarygodne miejsce w kodzie.
+
+Główne pliki to [`content/site.ts`](web/src/content/site.ts), [`content/projects.ts`](web/src/content/projects.ts), [`content/readme.ts`](web/src/content/readme.ts), [`content/digest.ts`](web/src/content/digest.ts), komponenty sekcji, `app/layout.tsx` i moduł SEO.
+
+- [x] Wydzielić wspólne dane profilu, kontaktu i adresu strony, korzystając z istniejącej definicji `CONTACT`.
+- [x] Zastąpić powtarzające się adresy repozytoriów, linki do aplikacji i zasobów odwołaniami do istniejących danych projektów.
+- [x] Przenieść wspólne fragmenty opisów sekcji i `digest.ts` do deklaratywnych danych. Tam, gdzie JSX wymaga linków lub wyróżnień, zastosować prostą reprezentację umożliwiającą zarówno renderowanie, jak i zapis tekstowy.
+- [x] Ujednolicić rejestr projektów i powiązania z `project-pages.ts`. Uporządkować identyfikatory projektów i statusy oraz typy kluczy powiązanych zasobów.
+- [x] Rozdzielić właściwości danych projektów od kolorów CSS i innych informacji używanych wyłącznie do prezentacji.
+- [x] W razie wzrostu katalogu projektów podzielić deklaracje na grupy, zachowując jeden publiczny rejestr i istniejące funkcje dostępu. _Pominięte świadomie, zob. dziennik._
+
+**Kryterium ukończenia** – główna sekcja projektu, okna, terminal, wyszukiwanie, routing oraz generatory SEO czerpią wspólne informacje z jednego modelu. Metadane, sitemap i eksport tekstowy zachowują dotychczasowe adresy i treść.
+
+### Etap 2 — Rejestr i widoki okien
+
+**Cel** – oddzielić definicje danych od kodu odpowiedzialnego za otwieranie i renderowanie okien.
+
+Głównym punktem wyjścia jest [`content/pages.tsx`](web/src/content/pages.tsx). Moduł zawiera `PAGES`, `projectPage()`, `imageWindow()` i `resolveWindow()`, a jego funkcje są wykorzystywane przez Desktop, Dock i Menubar.
+
+- [ ] Utworzyć moduł `features/windows/` i przenieść tam rejestr oraz logikę rozwiązywania kluczy okien.
+- [ ] Wydzielić wspólną prezentację okna projektu i okna obrazu. Widoki dedykowane, np. README, certyfikat czy narzędzia Sisyphus, umieścić w komponencie odpowiadającym za dany widok.
+- [ ] Rozdzielić metadane okna potrzebne w docku i menubarze od renderowania jego zawartości.
+- [ ] Wprowadzić typowane identyfikatory okien na podstawie projektów, okien specjalnych i istniejących prefiksów. Uwzględnić dodatkowy argument `item` dla galerii i kolekcji.
+- [ ] Ujednolicić użycie identyfikatorów w `OpenButton`, Docku, terminalu, Spotlight i komponentach sekcji.
+
+**Kryterium ukończenia** – warstwa `content/` ma deklaratywny charakter. Widoki są utrzymywane w modułach prezentacyjnych, a dodanie standardowego projektu wymaga aktualizacji przede wszystkim katalogu projektów. Niepoprawny statyczny klucz okna jest wykrywany przez TypeScript.
+
+### Etap 3 — Podział stanu aplikacji i obsługa okien
+
+**Cel** – ograniczyć odpowiedzialności globalnego stanu i ujednolicić mechanizmy okien.
+
+Punkt wyjścia stanowią [`OsProvider.tsx`](web/src/components/os/OsProvider.tsx), [`lib/windows.ts`](web/src/lib/windows.ts), [`Desktop.tsx`](web/src/components/os/Desktop.tsx), [`WindowResize.tsx`](web/src/components/os/WindowResize.tsx) oraz [`useSectionWindow.ts`](web/src/hooks/useSectionWindow.ts).
+
+- [ ] Wydzielić stan okien, opierając się na istniejącym `windowsReducer`, oraz logicznie pogrupowane akcje zarządzania oknami.
+- [ ] Wydzielić stan uruchomienia strony i efekty związane z bootowaniem oraz obserwacją elementów podczas przewijania.
+- [ ] Ograniczyć stan terminala i Spotlight do modułów za nie odpowiedzialnych, zachowując wspólne reguły koordynacji aktywnej warstwy.
+- [ ] Przenieść obsługę globalnych skrótów, focusu, `inert` i viewportu do hooków o jasno określonej odpowiedzialności. Zachować jedną regułę pierwszeństwa aktywnych warstw i obsługi Escape.
+- [ ] Ustabilizować współdzielone akcje stanu i ograniczyć aktualizacje konsumentów do potrzebnych im obszarów.
+- [ ] Ujednolicić minimalizację i pełny ekran `Finder` oraz `ErdWindow` przy użyciu wspólnego `useSectionWindow`. Zachować dodatkowe kroki po zmianie trybu ERD, np. dopasowanie diagramu i czyszczenie zaznaczenia.
+
+**Kryterium ukończenia** – stan bootowania, okien oraz paneli interfejsu ma odrębne granice, a wspólne zachowania okien są implementowane w jednym miejscu. Otwieranie, zamykanie, przeciąganie, zmiana rozmiaru, minimalizowanie, przywracanie i skróty klawiaturowe działają tak samo jak przed zmianą.
+
+### Etap 4 — Nawigacja, terminal i wyszukiwanie
+
+**Cel** – ograniczyć ręczne synchronizowanie konfiguracji pomiędzy punktami wejścia do tych samych funkcji.
+
+- [ ] Zdefiniować wspólny rejestr sekcji strony i ich identyfikatorów. Menubar, Dock i Spotlight mogą wybierać z niego właściwe pozycje i zachowywać własny sposób prezentacji.
+- [ ] Ujednolicić logikę nawigacji między stroną główną i podstronami projektów, obecnie obecną w `goToSection.ts` i `SectionLinks.tsx`.
+- [ ] Wydzielić akcje współdzielone przez menu i wyszukiwanie, np. otwieranie okna, przejście do sekcji czy kopiowanie kontaktu.
+- [ ] Zbudować jeden rejestr komend terminala, z którego wynikają implementacja komendy, argumenty, pomoc i autouzupełnianie.
+- [ ] Rozdzielić w `Terminal.tsx` obsługę sesji i historii poleceń od renderowania wyników oraz pola wejściowego. Rozważyć przechowywanie wyników jako istniejących struktur `Block`, tam gdzie upraszcza to stan sesji.
+- [ ] W `Dock.tsx` oddzielić zmianę aktywnej sekcji, animację ikon, obsługę menu i renderowanie pozycji docka.
+
+**Kryterium ukończenia** – sekcje, wspólne akcje i komendy są definiowane centralnie w odpowiednich modułach. Dodanie komendy terminala bierze pod uwagę autouzupełnianie i pomoc za pośrednictwem jednego rejestru.
+
+### Etap 5 — Wydzielenie obsługi danych live
+
+**Cel** – uczynić mechanizm danych wspólną usługą aplikacji, niezależną od powłoki desktopowej.
+
+- [ ] Przenieść `LiveDataProvider` wraz z publicznymi hookami do `features/live-data/`.
+- [ ] Wykorzystać istniejące [`lib/live/sources.ts`](web/src/lib/live/sources.ts) i [`lib/live/store.ts`](web/src/lib/live/store.ts) jako podstawę mechanizmu pobierania danych, cache, limitów API i świeżości.
+- [ ] Wydzielić z providera podejmowanie decyzji dotyczących odświeżania, obsługi wyników i synchronizacji cache. Provider powinien głównie udostępniać stan oraz zarządzać cyklem życia odświeżania.
+- [ ] Oddzielić stan pomiaru dostępności HourForge od źródeł danych GitHub, jeśli ograniczy to zależności konsumentów kontekstu.
+- [ ] Uprościć publiczne API hooków `useLive`, `usePing` i `useLiveData` oraz uporządkować ich miejsca użycia.
+- [ ] Współdzielić typ snapshotu pomiędzy skryptem budowania, providerem i generatorem `digest.ts`.
+
+**Kryterium ukończenia** – sekcje strony, terminal i powłoka korzystają z uporządkowanego modułu danych live. Zachowane są dotychczasowe zasady cache, limitowanie zapytań, wstrzymywanie odpytywania w ukrytej karcie i używanie ostatnich poprawnych danych przy niedostępności usług.
+
+### Etap 6 — Podział dużych komponentów i uporządkowanie UI
+
+**Cel** – umożliwić pracę nad konkretną odpowiedzialnością bez przeglądania całej implementacji interaktywnego widoku.
+
+- [ ] Podzielić [`ErdWindow.tsx`](web/src/components/sections/serwio/ErdWindow.tsx) na koordynację widoku, obsługę viewportu i gestów, zaznaczenie, renderowanie diagramu oraz inspektor. Istniejący parser i geometria pozostają podstawą modułu.
+- [ ] Dokończyć podział Docka, Terminala, Menubar i Spotlight według odpowiedzialności ujawnionych w etapie 4.
+- [ ] Przejrzeć `activity/terrain.ts`, oddzielając czystą geometrię od interakcji i cyklu renderowania canvas, jeśli granice te uproszczą kod. Zachować informację licencyjną towarzyszącą istniejącej implementacji.
+- [ ] Uporządkować `components/ui/`. Komponenty takie jak `StatusDot`, `OpenButton` czy `TerminalButton` powinny otrzymywać stan lub akcje przez propsy albo znaleźć się w odpowiadających im modułach.
+- [ ] Przejrzeć `CountUp`, `LiveNumber`, `Scramble` i powiązanie ze stanem bootowania. Współdzielić istniejące mechanizmy tylko w miejscach, w których rzeczywiście mają takie same zasady działania.
+- [ ] Przenosić lokalną logikę i hooki bliżej modułu, który jest ich jedynym konsumentem.
+
+**Kryterium ukończenia** – komponenty widoków koordynują składanie interfejsu, a niezależne obliczenia, gesty i mechanizmy stanu mają własne czytelne granice. Podział pozwala wskazać właściwe miejsce zmiany na podstawie jej zakresu. Wielkość pliku pozostaje wskazówką pomocniczą.
+
+### Etap 7 — Style, zasoby i dane generowane
+
+**Cel** – uspójnić zasady pracy z plikami statycznymi oraz konfiguracją budowania.
+
+- [ ] Uporządkować `globals.css` w zakresie tokenów, stylów bazowych i współdzielonych klas. Relacje między stylami wspólnymi a CSS Modules powinny być łatwe do zrozumienia.
+- [ ] Przejrzeć powielone breakpointy, style inline i wartości liczbowe. Ustalić spójne zasady dotyczące jednostek w CSS i kodzie TypeScript, uwzględniając plugin `postcss/px-to-rem.cjs` oraz układ diagramu ERD.
+- [ ] Podzielić zasoby `public/` tematycznie, jeżeli uprości to ich lokalizowanie. Sprawdzić ścieżki w JSX, CSS, danych projektów, metadanych i eksportowanych plikach. Zachować publiczne adresy zewnętrznie wykorzystywanych zasobów lub obsłużyć ich migrację świadomie.
+- [ ] Oddzielić zapis danych pobieranych przez `scripts/snapshot.ts` od śledzonej kopii awaryjnej. Ustalić jednolity sposób rozwiązywania snapshotu przez build i dev server, zachowując możliwość budowania z ostatnimi poprawnymi danymi.
+- [ ] Zweryfikować konfigurację GitHub Actions po reorganizacji ścieżek i procesu snapshotu.
+
+**Kryterium ukończenia** – zasady stylowania i lokalizacja zasobów są spójne. Build działa zgodnie z mechanizmem snapshotu oraz eksportu statycznego i nie wprowadza przypadkowych modyfikacji śledzonych plików.
+
+### Etap 8 — Końcowy przegląd i dokumentacja
+
+- [ ] Przejrzeć zależności między modułami po zmianach, zwłaszcza importy `content/` i komponentów `ui/`.
+- [ ] Usunąć przeniesione lub nieużywane eksporty, duplikaty oraz osierocone pliki.
+- [ ] Zaktualizować [`web/README.md`](web/README.md) o aktualną strukturę, sposób dodania projektu, sekcji, okna i źródła danych. Dopasować opis procesu budowania oraz CI.
+- [ ] Wykonać końcową kontrolę kodu, statycznego eksportu i kluczowych interakcji.
+- [ ] Oznaczyć zakończone zadania i odnotować w roadmapie decyzje wpływające na dalsze utrzymanie projektu.
+
+**Kryterium ukończenia** – dokumentacja opisuje faktyczną architekturę, a nowe elementy mają jasne miejsce w strukturze projektu i jednoznacznego właściciela odpowiedzialności.
+
+## 5. Weryfikacja zmian
+
+Refaktoryzacja będzie prowadzona w małych etapach. Dla każdej zakończonej zmiany podstawą weryfikacji są obecne szybkie kontrole, kompilacja oraz krótka kontrola obszaru, którego dotyczyła zmiana.
+
+Oba polecenia należy uruchomić z katalogu `web/`.
+
+```sh
+npm run check
+npm --ignore-scripts run build
+```
+
+`npm run check` wykonuje TypeScript, ESLint, Prettier i zachowany zestaw Vitest. Drugie polecenie sprawdza eksport statyczny, korzystając z zapisanych danych bez uruchamiania `prebuild`. Pełne `npm run build` warto wykonywać w trakcie pracy nad mechanizmem snapshotu i przed weryfikacją procesu wdrożenia.
+
+Krótka kontrola ręczna po etapach zmieniających interakcje powinna obejmować adekwatne scenariusze.
+
+- Otworzenie strony głównej i podstrony każdego projektu.
+- Nawigacja z docka, menubara i podstron oraz wyszukiwanie w Spotlight.
+- Terminal, autouzupełnianie i otwarcie projektu z komendy.
+- Otworzenie okna, minimalizacja, przywrócenie, przeciągnięcie i zmiana rozmiaru.
+- Okna osadzone Finder i ERD, w tym zachowania na wąskim ekranie.
+- Poprawne wyświetlenie danych live, obsługa danych zapisanych podczas budowania i zachowanie w trybie offline.
+
+Zakres kontroli ręcznej wynika z konkretnego etapu. Istniejący zestaw testów pozostaje mały. Nowy test jest zasadny wtedy, gdy zabezpiecza konkretną regresję istotnej logiki.
+
+## 6. Oczekiwany rezultat
+
+Po ukończeniu refaktoryzacji dodanie projektu, sekcji czy komendy powinno sprowadzać się do aktualizacji właściwego modelu lub rejestru i przygotowania potrzebnej prezentacji. Każdy stan i każda interakcja powinny mieć jasno określony moduł odpowiedzialny za ich obsługę.
+
+Największą wartość przyniosą etapy 1–3. Domykają one zidentyfikowane w audycie problemy związane z powielaniem danych, zacieraniem granicy między warstwami i rozszerzaniem centralnego stanu aplikacji. Kolejne etapy porządkują obszary zależne od tych fundamentów.
+
+## 7. Dziennik realizacji
+
+### Stan początkowy
+
+- Commit początkowy: `43cc2352d70c7abab5c2b12c880ce648750c5fbb` (merge PR 1 do `master`, etap 0 ukończony).
+- Kopia zapasowa: branch `backup/pre-refactoring` i tag `pre-refactoring`, oba lokalnie i w `origin`, wskazują ten commit.
+- Stan bazowy: TypeScript, ESLint, Prettier, 35 testów i build statyczny bez błędów.
+- Zmiany są porównywane ze stanem bazowym poza repozytorium: treść i metadane eksportu, reguły CSS, zrzuty ekranu oraz zapis interakcji w przeglądarce (desktop i telefon).
+
+### Decyzje i problemy
+
+- PR-y są mergowane lokalnie (`git merge --no-ff`) po przejściu CI, a następnie publikowane. Dzięki temu commity scalające mają właściwego autora i committera, a historia atomowych commitów pozostaje pełna.
+- Etap 1: katalog projektów liczy 15 pozycji i nie urósł, więc podział na pliki dodałby warstwę bez korzyści. Jeden typowany rejestr w `content/projects.ts` zostaje.
+- Etap 1: statusy `completed` (oddany projekt zespołowy) i `complete` (skończony projekt własny) zostają oba, bo są widoczne na stronie i mają różne kolory.
+- Etap 1: terminal pokazuje `linkedin.com/in/maciej-serafin`, a pozostałe linki prowadzą do `maciej-serafin-4b2739174`. Refaktoryzacja nie zmienia treści, dlatego tekst został bez zmian i czeka na decyzję właściciela.

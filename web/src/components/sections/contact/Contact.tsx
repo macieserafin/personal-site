@@ -1,5 +1,7 @@
 import { LiveText } from '@/components/ui/LiveText';
 import { Scramble } from '@/components/ui/Scramble';
+import { CONTACT } from '@/content/profile';
+import { CONTACT_TEXT } from '@/content/site';
 import styles from './Contact.module.css';
 
 /** Closing call to action. */
@@ -10,21 +12,16 @@ export function Contact() {
         <Scramble text="Get in touch." />
       </h2>
       <p className="p rv" style={{ marginTop: '1.375rem' }}>
-        I&apos;m looking for an internship or my first backend role.
+        {CONTACT_TEXT}
       </p>
-      <a className={`${styles.mail} rv`} href="mailto:macieserafin@gmail.com">
-        macieserafin@gmail.com
+      <a className={`${styles.mail} rv`} href={`mailto:${CONTACT.email}`}>
+        {CONTACT.email}
       </a>
       <div className={`row ${styles.actions} rv`}>
-        <a className="btn" href="https://github.com/macieserafin" target="_blank" rel="noopener">
+        <a className="btn" href={CONTACT.github} target="_blank" rel="noopener">
           GitHub ↗
         </a>
-        <a
-          className="btn"
-          href="https://www.linkedin.com/in/maciej-serafin-4b2739174/"
-          target="_blank"
-          rel="noopener"
-        >
+        <a className="btn" href={CONTACT.linkedin} target="_blank" rel="noopener">
           LinkedIn ↗
         </a>
       </div>

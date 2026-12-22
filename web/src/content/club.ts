@@ -1,20 +1,29 @@
-const INSTAGRAM = 'https://www.instagram.com/pjaitk/';
+export const CLUB_LINKS = {
+  instagram: 'https://www.instagram.com/pjaitk/',
+  linkedin: 'https://www.linkedin.com/company/pjatk-ai/',
+  board: 'https://github.com/orgs/PJATK-AI/projects/1',
+};
 
 export const CLUB_EVENTS = [
   {
     date: '12 Nov 2026',
     title: 'Claude Community Trójmiasto #2',
     image: '/meetup-claude-community.jpg',
-    href: INSTAGRAM,
+    href: CLUB_LINKS.instagram,
   },
   {
     date: '11 Nov 2026',
     title: 'Trip to PyData Trójmiasto',
     image: '/pydata-trojmiasto.jpg',
-    href: INSTAGRAM,
+    href: CLUB_LINKS.instagram,
   },
-  { date: '10 Nov 2026', title: 'The club team for 2026/27', image: '/team-2026.jpg', href: INSTAGRAM },
-  { date: '10 Nov 2026', title: 'PJATK{AI} in 6 slides', image: '/welcome.jpg', href: INSTAGRAM },
+  {
+    date: '10 Nov 2026',
+    title: 'The club team for 2026/27',
+    image: '/team-2026.jpg',
+    href: CLUB_LINKS.instagram,
+  },
+  { date: '10 Nov 2026', title: 'PJATK{AI} in 6 slides', image: '/welcome.jpg', href: CLUB_LINKS.instagram },
 ];
 
 export const SLLAPP_GALLERY_WINDOW = 'sllapp-gallery';

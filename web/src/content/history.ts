@@ -1,11 +1,5 @@
 export type HistoryKind = 'edu' | 'work' | 'comm';
 
-export const KIND_COLOR: Record<HistoryKind, string> = {
-  edu: 'var(--blue)',
-  work: 'var(--warn)',
-  comm: 'var(--purple)',
-};
-
 /** Timeline starts here; "now" (and the end of the track) comes from today's date. */
 export const FIRST_YEAR = 2019;
 /** room after "now" at the right end of the track */

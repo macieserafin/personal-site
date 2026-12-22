@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { PROJECTS_BY_ID } from '@/content/projects';
 import { announce, liveEvents, onAnnounce, type IslandMessage, type Watched } from '@/lib/island';
 import { useLive, usePing } from './LiveDataProvider';
 import styles from './Island.module.css';
@@ -37,7 +38,7 @@ function useLiveNews() {
         icon: '○',
         tone: 'bad',
         text: 'hourforge.pl not answering',
-        href: 'https://hourforge.pl',
+        href: PROJECTS_BY_ID.hourforge.href,
       });
     } else if (wasUp.current === false) {
       announce({
@@ -45,7 +46,7 @@ function useLiveNews() {
         icon: '✓',
         tone: 'ok',
         text: 'hourforge.pl is back',
-        href: 'https://hourforge.pl',
+        href: PROJECTS_BY_ID.hourforge.href,
       });
     }
     wasUp.current = up;

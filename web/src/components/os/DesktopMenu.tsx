@@ -1,12 +1,13 @@
 'use client';
 
+import { CONTACT } from '@/content/profile';
+import { PROJECTS_BY_ID } from '@/content/projects';
 import { copyText } from '@/lib/island';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Menu, type MenuEntry } from '@/components/ui/Menu';
 import { useOs } from './OsProvider';
 
-const EMAIL = 'macieserafin@gmail.com';
-const SOURCE = 'https://github.com/macieserafin/personal-site';
+const SOURCE = PROJECTS_BY_ID['personal-site'].github;
 const EDGE = 8;
 
 type Context = { link: string | null; windowId: number | null; section: string | null };
@@ -97,7 +98,7 @@ export function DesktopMenu() {
     { label: 'Search...', hint: '⌘K', run: () => os.setSpotlightOpen(true) },
     { label: 'Back to top', run: () => scrollTo({ top: 0, behavior: 'smooth' }) },
     'separator',
-    { label: 'Copy e-mail', run: () => copyText(EMAIL, 'email copied') },
+    { label: 'Copy e-mail', run: () => copyText(CONTACT.email, 'email copied') },
     { label: 'View page source on GitHub', run: () => window.open(SOURCE, '_blank', 'noopener') },
   );
   if (liveWindows.length > 0) {

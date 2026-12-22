@@ -3,7 +3,8 @@
 import { useLiveData } from '@/components/os/LiveDataProvider';
 import { ActivityChip } from '@/components/sections/activity/ActivityChip';
 import { StatusDot } from '@/components/ui/StatusDot';
-import { CONTACT } from '@/content/readme';
+import { CONTACT } from '@/content/profile';
+import { PROJECTS_BY_ID } from '@/content/projects';
 import { formatAgo, formatTime } from '@/lib/format';
 import styles from './Hero.module.css';
 
@@ -20,7 +21,7 @@ export function LiveBar() {
         <span className={styles.item}>
           <StatusDot />
           {/* the green dot says it is up; words only when it is not */}
-          <a className="ext" href="https://hourforge.pl" target="_blank" rel="noopener">
+          <a className="ext" href={PROJECTS_BY_ID.hourforge.href} target="_blank" rel="noopener">
             hourforge.pl
           </a>{' '}
           {loaded && !up && <b>unreachable</b>}

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useLive, usePing } from '@/components/os/LiveDataProvider';
+import { PROJECTS_BY_ID } from '@/content/projects';
 import { formatAgo, formatDuration } from '@/lib/format';
 import type { CiRun } from '@/lib/live/sources';
 import styles from './HourForge.module.css';
@@ -86,7 +87,12 @@ export function HourForgeStatus() {
         )}
       </div>
       <div className={styles.statusRow} data-testid="hf-ping">
-        <a className={`${styles.statusKey} ext`} href="https://hourforge.pl" target="_blank" rel="noopener">
+        <a
+          className={`${styles.statusKey} ext`}
+          href={PROJECTS_BY_ID.hourforge.href}
+          target="_blank"
+          rel="noopener"
+        >
           hourforge.pl
         </a>
         <span className={styles.statusValue}>

@@ -3,6 +3,7 @@
 import { useLive } from '@/components/os/LiveDataProvider';
 import { LiveNumber } from '@/components/ui/LiveNumber';
 import { LiveStamp } from '@/components/ui/LiveStamp';
+import { PROJECTS_BY_ID, repoName } from '@/content/projects';
 import { combine } from '@/lib/live/store';
 import styles from './Club.module.css';
 
@@ -53,7 +54,7 @@ export function SllappStats() {
       <LiveStamp
         className={styles.stamp}
         entry={freshness}
-        source="github.com/PJATK-AI/SLLAPP-ScienceCom-2026"
+        source={`github.com/${repoName(PROJECTS_BY_ID['sllapp-sign-language-learning-game'])}`}
       />
     </>
   );
