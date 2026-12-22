@@ -208,7 +208,7 @@ Punkt wyjścia stanowią [`OsProvider.tsx`](https://github.com/macieserafin/pers
 - [ ] Przejrzeć powielone breakpointy, style inline i wartości liczbowe. Ustalić spójne zasady dotyczące jednostek w CSS i kodzie TypeScript, uwzględniając plugin `postcss/px-to-rem.cjs` oraz układ diagramu ERD.
 - [ ] Podzielić zasoby `public/` tematycznie, jeżeli uprości to ich lokalizowanie. Sprawdzić ścieżki w JSX, CSS, danych projektów, metadanych i eksportowanych plikach. Zachować publiczne adresy zewnętrznie wykorzystywanych zasobów lub obsłużyć ich migrację świadomie.
 - [x] Oddzielić zapis danych pobieranych przez `scripts/snapshot.ts` od śledzonej kopii awaryjnej. Ustalić jednolity sposób rozwiązywania snapshotu przez build i dev server, zachowując możliwość budowania z ostatnimi poprawnymi danymi.
-- [ ] Zweryfikować konfigurację GitHub Actions po reorganizacji ścieżek i procesu snapshotu.
+- [x] Zweryfikować konfigurację GitHub Actions po reorganizacji ścieżek i procesu snapshotu.
 
 **Kryterium ukończenia** – zasady stylowania i lokalizacja zasobów są spójne. Build działa zgodnie z mechanizmem snapshotu oraz eksportu statycznego i nie wprowadza przypadkowych modyfikacji śledzonych plików.
 

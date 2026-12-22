@@ -95,7 +95,7 @@ npm run dev      # local preview on http://localhost:3000
 | `npm test` | unit tests for live data, ERD and fuzzy search |
 | `npm run build` | takes the data snapshot and writes the static site to `web/out` |
 
-Pull requests to `master` run `npm run check`. Every push to `master` checks and builds `web/` and publishes `web/out` to GitHub Pages ([`deploy.yml`](.github/workflows/deploy.yml)).
+Pull requests to `master` run `npm run check` and a build from the saved data. Every push to `master` checks and builds `web/` and publishes `web/out` to GitHub Pages ([`deploy.yml`](.github/workflows/deploy.yml)).
 
 <br>
 
