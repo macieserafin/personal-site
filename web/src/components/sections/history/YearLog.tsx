@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { LiveText } from '@/components/ui/LiveText';
-import { OpenButton } from '@/components/ui/OpenButton';
+import { OpenButton } from '@/features/windows/OpenButton';
 import { YEAR_LOG, type YearItem } from '@/content/history';
 import styles from './History.module.css';
 import { KIND_COLOR } from './kindColor';

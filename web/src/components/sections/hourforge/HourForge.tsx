@@ -1,4 +1,4 @@
-import { OpenButton } from '@/components/ui/OpenButton';
+import { OpenButton } from '@/features/windows/OpenButton';
 import { RichText } from '@/components/ui/RichText';
 import { StatusDot } from '@/components/ui/StatusDot';
 import { BrowserFrame } from './BrowserFrame';

@@ -1,4 +1,4 @@
-import { OpenButton } from '@/components/ui/OpenButton';
+import { OpenButton } from '@/features/windows/OpenButton';
 import { GameFilm } from './GameFilm';
 import styles from './Game.module.css';
 import { GAME_ORIGIN, GAME_SCALE, GAME_TAGLINE, GAME_TEXT } from '@/content/site';

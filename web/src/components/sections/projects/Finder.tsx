@@ -1,14 +1,14 @@
 'use client';
 
 import { useRef, useState, type ReactNode } from 'react';
-import { SectionPlaceholder } from '@/components/ui/SectionPlaceholder';
+import { SectionPlaceholder } from '@/features/windows/SectionPlaceholder';
 import { StarIcon } from '@/components/ui/StarIcon';
 import { WindowLights } from '@/components/ui/WindowLights';
 import { FEATURED, LEARNING_PROJECTS, MAIN_PROJECTS, PROJECTS, type Project } from '@/content/projects';
 import { windowKeyFor } from '@/features/windows/keys';
 import { WindowResize, useEmbeddedWindowSize } from '@/features/windows/WindowResize';
+import { useSectionWindow } from '@/features/windows/useSectionWindow';
 import { useWindowActions } from '@/features/windows/WindowsProvider';
-import { useSectionWindow } from '@/hooks/useSectionWindow';
 import styles from './Finder.module.css';
 import { STATUS_COLOR } from './statusColor';
 

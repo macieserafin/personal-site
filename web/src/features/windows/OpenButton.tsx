@@ -1,8 +1,8 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import type { PlainWindow } from '@/features/windows/keys';
-import { useWindowActions } from '@/features/windows/WindowsProvider';
+import type { PlainWindow } from './keys';
+import { useWindowActions } from './WindowsProvider';
 
 /** Opens a window (project details or a page such as the README); the window grows from this button. */
 export function OpenButton({

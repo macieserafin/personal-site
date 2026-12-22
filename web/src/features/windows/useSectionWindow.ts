@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { useMinimisedSections, useWindowActions } from '@/features/windows/WindowsProvider';
+import { useMinimisedSections, useWindowActions } from './WindowsProvider';
 
 /**
  * Minimise and full-screen state for an in-page window (Finder, ERD). Full screen lifts <main> above

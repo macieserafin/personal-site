@@ -157,7 +157,7 @@ Punkt wyjścia stanowią [`OsProvider.tsx`](https://github.com/macieserafin/pers
 - [x] Ograniczyć stan terminala i Spotlight do modułów za nie odpowiedzialnych, zachowując wspólne reguły koordynacji aktywnej warstwy.
 - [x] Przenieść obsługę globalnych skrótów, focusu, `inert` i viewportu do hooków o jasno określonej odpowiedzialności. Zachować jedną regułę pierwszeństwa aktywnych warstw i obsługi Escape.
 - [x] Ustabilizować współdzielone akcje stanu i ograniczyć aktualizacje konsumentów do potrzebnych im obszarów.
-- [ ] Ujednolicić minimalizację i pełny ekran `Finder` oraz `ErdWindow` przy użyciu wspólnego `useSectionWindow`. Zachować dodatkowe kroki po zmianie trybu ERD, np. dopasowanie diagramu i czyszczenie zaznaczenia.
+- [x] Ujednolicić minimalizację i pełny ekran `Finder` oraz `ErdWindow` przy użyciu wspólnego `useSectionWindow`. Zachować dodatkowe kroki po zmianie trybu ERD, np. dopasowanie diagramu i czyszczenie zaznaczenia.
 
 **Kryterium ukończenia** – stan bootowania, okien oraz paneli interfejsu ma odrębne granice, a wspólne zachowania okien są implementowane w jednym miejscu. Otwieranie, zamykanie, przeciąganie, zmiana rozmiaru, minimalizowanie, przywracanie i skróty klawiaturowe działają tak samo jak przed zmianą.
 
