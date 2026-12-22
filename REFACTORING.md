@@ -191,7 +191,7 @@ Punkt wyjścia stanowią [`OsProvider.tsx`](https://github.com/macieserafin/pers
 
 **Cel** – umożliwić pracę nad konkretną odpowiedzialnością bez przeglądania całej implementacji interaktywnego widoku.
 
-- [ ] Podzielić [`ErdWindow.tsx`](https://github.com/macieserafin/personal-site/blob/pre-refactoring/web/src/components/sections/serwio/ErdWindow.tsx) na koordynację widoku, obsługę viewportu i gestów, zaznaczenie, renderowanie diagramu oraz inspektor. Istniejący parser i geometria pozostają podstawą modułu.
+- [x] Podzielić [`ErdWindow.tsx`](https://github.com/macieserafin/personal-site/blob/pre-refactoring/web/src/components/sections/serwio/ErdWindow.tsx) na koordynację widoku, obsługę viewportu i gestów, zaznaczenie, renderowanie diagramu oraz inspektor. Istniejący parser i geometria pozostają podstawą modułu.
 - [ ] Dokończyć podział Docka, Terminala, Menubar i Spotlight według odpowiedzialności ujawnionych w etapie 4.
 - [ ] Przejrzeć `activity/terrain.ts`, oddzielając czystą geometrię od interakcji i cyklu renderowania canvas, jeśli granice te uproszczą kod. Zachować informację licencyjną towarzyszącą istniejącej implementacji.
 - [ ] Uporządkować `components/ui/`. Komponenty takie jak `StatusDot`, `OpenButton` czy `TerminalButton` powinny otrzymywać stan lub akcje przez propsy albo znaleźć się w odpowiadających im modułach.

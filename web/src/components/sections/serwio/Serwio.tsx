@@ -1,4 +1,4 @@
-import { ErdWindow } from './ErdWindow';
+import { ErdWindow } from './erd/ErdWindow';
 import { SERWIO_SUMMARY } from '@/content/site';
 
 /** Serwio: the data model behind a team-built service-order platform, shown as a live ERD. */
