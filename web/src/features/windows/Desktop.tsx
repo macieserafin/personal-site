@@ -1,6 +1,7 @@
 'use client';
 
 import {
+  memo,
   useEffect,
   useRef,
   useState,
@@ -44,7 +45,10 @@ export function Desktop() {
   );
 }
 
-function DesktopWindow({ window: w, isTop, phone }: { window: WindowState; isTop: boolean; phone: boolean }) {
+type DesktopWindowProps = { window: WindowState; isTop: boolean; phone: boolean };
+
+/** Memoised: the terminal and Spotlight opening, or another window moving, leave a window as it is. */
+const DesktopWindow = memo(function DesktopWindow({ window: w, isTop, phone }: DesktopWindowProps) {
   const { close, remove, focus, minimise, toggleFull, move, resize } = useWindowActions();
   const ref = useRef<HTMLDivElement>(null);
   const meta = windowMeta(w.key, w.item);
@@ -181,4 +185,4 @@ function DesktopWindow({ window: w, isTop, phone }: { window: WindowState; isTop
       )}
     </div>
   );
-}
+});

@@ -37,11 +37,19 @@ type WindowActions = {
 
 const WindowsContext = createContext<Windows | null>(null);
 const WindowActionsContext = createContext<WindowActions | null>(null);
+const MinimisedSectionsContext = createContext<MinimisedSection[] | null>(null);
 
 export function useWindows(): Windows {
   const windows = useContext(WindowsContext);
   if (!windows) throw new Error('useWindows must be used inside <WindowsProvider>');
   return windows;
+}
+
+/** Only the minimised in-page windows: they need not re-render while floating windows move. */
+export function useMinimisedSections(): MinimisedSection[] {
+  const sections = useContext(MinimisedSectionsContext);
+  if (!sections) throw new Error('useMinimisedSections must be used inside <WindowsProvider>');
+  return sections;
 }
 
 /** The actions never change, so using them alone does not re-render when windows do. */
@@ -91,7 +99,9 @@ export function WindowsProvider({ children }: { children: ReactNode }) {
 
   return (
     <WindowActionsContext.Provider value={actions}>
-      <WindowsContext.Provider value={state}>{children}</WindowsContext.Provider>
+      <MinimisedSectionsContext.Provider value={minimisedSections}>
+        <WindowsContext.Provider value={state}>{children}</WindowsContext.Provider>
+      </MinimisedSectionsContext.Provider>
     </WindowActionsContext.Provider>
   );
 }

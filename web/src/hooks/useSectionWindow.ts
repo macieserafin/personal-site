@@ -1,14 +1,14 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { useWindowActions, useWindows } from '@/features/windows/WindowsProvider';
+import { useMinimisedSections, useWindowActions } from '@/features/windows/WindowsProvider';
 
 /**
  * Minimise and full-screen state for an in-page window (Finder, ERD). Full screen lifts <main> above
  * the dock, stops the page scrolling and ends with Escape.
  */
 export function useSectionWindow(name: string, title: string) {
-  const { minimisedSections } = useWindows();
+  const minimisedSections = useMinimisedSections();
   const { minimiseSection } = useWindowActions();
   const [full, setFull] = useState(false);
   const minimised = minimisedSections.some((s) => s.name === name);
