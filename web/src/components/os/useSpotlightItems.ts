@@ -4,6 +4,7 @@ import { useMemo } from 'react';
 import { CONTACT } from '@/content/profile';
 import { FEATURED, PROJECTS, type Project } from '@/content/projects';
 import { windowKeyFor } from '@/features/windows/keys';
+import { useWindowActions } from '@/features/windows/WindowsProvider';
 import { goToSection } from '@/lib/goToSection';
 import { copyText } from '@/lib/island';
 import { pingHourForge } from '@/lib/live-data';
@@ -42,7 +43,8 @@ const PING: SpotlightItem = {
 
 /** Everything Spotlight can find; each project has its own page of actions. */
 export function useSpotlightItems(): SpotlightItem[] {
-  const { openWindow, toggleTerminal } = useOs();
+  const { open: openWindow } = useWindowActions();
+  const { toggleTerminal } = useOs();
   const ci = useLive('hf.ci').value;
 
   return useMemo(() => {

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { StatusDot } from '@/components/ui/StatusDot';
 import { useCompactLayout } from '@/hooks/useCompactLayout';
 import { windowMeta } from '@/features/windows/metadata';
+import { useWindowActions, useWindows } from '@/features/windows/WindowsProvider';
 import { PROJECTS_BY_ID } from '@/content/projects';
 import { monthWeeks } from '@/lib/calendar';
 import { useOs } from './OsProvider';
@@ -78,7 +79,9 @@ export function Menubar() {
 }
 
 function MobileNav() {
-  const { setSpotlightOpen, toggleTerminal, windows, restoreWindow } = useOs();
+  const { setSpotlightOpen, toggleTerminal } = useOs();
+  const { windows } = useWindows();
+  const { restore } = useWindowActions();
   const menu = useRef<HTMLDivElement>(null);
   const compact = useCompactLayout();
   useEffect(() => {
@@ -134,7 +137,7 @@ function MobileNav() {
         {windows
           .filter((w) => w.minimised && !w.closing)
           .map((w) => (
-            <button type="button" key={w.id} onClick={() => restoreWindow(w.id)}>
+            <button type="button" key={w.id} onClick={() => restore(w.id)}>
               Restore {windowMeta(w.key, w.item)?.title ?? w.key}
             </button>
           ))}

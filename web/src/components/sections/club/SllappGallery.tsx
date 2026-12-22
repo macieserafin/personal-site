@@ -1,7 +1,6 @@
 'use client';
 
 import Image from 'next/image';
-import { useOs } from '@/components/os/OsProvider';
 import {
   SLLAPP_BOOTH,
   SLLAPP_MEDIA,
@@ -9,10 +8,11 @@ import {
   SLLAPP_SCREENS,
   type SllappMedia,
 } from '@/content/club';
+import { useWindowActions } from '@/features/windows/WindowsProvider';
 import styles from './SllappGallery.module.css';
 
 function Thumbnails({ images }: { images: readonly SllappMedia[] }) {
-  const { openWindow } = useOs();
+  const { open: openWindow } = useWindowActions();
 
   return images.map(({ id, src, label, caption, width, height, video }) => (
     <button
@@ -77,7 +77,7 @@ export function SllappGallery() {
 }
 
 export function SllappGalleryWindow({ index }: { index: number }) {
-  const { openWindow } = useOs();
+  const { open: openWindow } = useWindowActions();
   const media = SLLAPP_MEDIA[index]!;
 
   const browse = (step: number) => {

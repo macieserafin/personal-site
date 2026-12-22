@@ -1,12 +1,12 @@
 'use client';
 
-import { useOs } from '@/components/os/OsProvider';
 import { TOOLS, TOOLS_INTRO, TOOLS_NOTE } from '@/content/game';
+import { useWindowActions } from '@/features/windows/WindowsProvider';
 import styles from './SisyphusTools.module.css';
 
 /** The private tools behind Sisyphus the Mushroom, with real screenshots. */
 export function SisyphusTools() {
-  const { openWindow } = useOs();
+  const { open: openWindow } = useWindowActions();
   return (
     <>
       <div className={styles.category}>~/projects/sisyphus-the-mushroom/tools</div>

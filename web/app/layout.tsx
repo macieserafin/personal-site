@@ -1,14 +1,14 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { BOOT_GATE_SCRIPT, BootScreen } from '@/components/os/BootScreen';
-import { Desktop } from '@/components/os/Desktop';
+import { Desktop } from '@/features/windows/Desktop';
 import { DesktopMenu } from '@/components/os/DesktopMenu';
 import { Dock } from '@/components/os/Dock';
 import { DotGrid } from '@/components/os/DotGrid';
 import { Island } from '@/components/os/Island';
 import { LiveDataProvider } from '@/components/os/LiveDataProvider';
 import { Menubar } from '@/components/os/Menubar';
-import { OsProvider } from '@/components/os/OsProvider';
+import { DesktopProviders } from '@/features/desktop/DesktopProviders';
 import { SectionLinks } from '@/components/os/SectionLinks';
 import { Spotlight } from '@/components/os/Spotlight';
 import { Terminal } from '@/components/os/Terminal';
@@ -50,7 +50,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: BOOT_GATE_SCRIPT }} />
       </head>
       <body>
-        <OsProvider>
+        <DesktopProviders>
           <LiveDataProvider>
             <BootScreen />
             <StarGradient />
@@ -65,7 +65,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <Spotlight />
             <SectionLinks />
           </LiveDataProvider>
-        </OsProvider>
+        </DesktopProviders>
       </body>
     </html>
   );

@@ -8,21 +8,23 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from 'react';
 import { WindowLights } from '@/components/ui/WindowLights';
-import { windowMeta } from '@/features/windows/metadata';
-import styles from '@/features/windows/Window.module.css';
-import { WindowContent } from '@/features/windows/WindowContent';
-import { frontWindow, type DesktopWindow as WindowState } from '@/lib/windows';
+import { useOs } from '@/components/os/OsProvider';
+import { windowMeta } from './metadata';
+import styles from './Window.module.css';
+import { WindowContent } from './WindowContent';
+import { frontWindow, type DesktopWindow as WindowState } from './state';
 import { uiScale } from '@/lib/ui-scale';
 import { useCompactLayout } from '@/hooks/useCompactLayout';
-import { useOs } from './OsProvider';
 import { WindowResize } from './WindowResize';
+import { useWindowActions, useWindows } from './WindowsProvider';
 
 const MENUBAR = 30;
 const CLOSE_MS = 300;
 
 /** Every floating window: project details, README, certificate, game page. */
 export function Desktop() {
-  const { windows, terminalOpen, spotlightOpen } = useOs();
+  const { windows } = useWindows();
+  const { terminalOpen, spotlightOpen } = useOs();
   const top = frontWindow(windows);
   const compact = useCompactLayout();
 
@@ -41,15 +43,7 @@ export function Desktop() {
 }
 
 function DesktopWindow({ window: w, isTop, phone }: { window: WindowState; isTop: boolean; phone: boolean }) {
-  const {
-    closeWindow,
-    removeWindow,
-    focusWindow,
-    minimiseWindow,
-    toggleFullWindow,
-    moveWindow,
-    resizeWindow,
-  } = useOs();
+  const { close, remove, focus, minimise, toggleFull, move, resize } = useWindowActions();
   const ref = useRef<HTMLDivElement>(null);
   const meta = windowMeta(w.key, w.item);
   const imageRatio = meta?.imageRatio;
@@ -66,9 +60,9 @@ function DesktopWindow({ window: w, isTop, phone }: { window: WindowState; isTop
   // remove after the closing animation; a timer, because with reduced motion no animation ever ends
   useEffect(() => {
     if (!w.closing) return;
-    const timer = setTimeout(() => removeWindow(w.id), CLOSE_MS);
+    const timer = setTimeout(() => remove(w.id), CLOSE_MS);
     return () => clearTimeout(timer);
-  }, [w.closing, w.id, removeWindow]);
+  }, [w.closing, w.id, remove]);
 
   const drag = useRef<{ dx: number; dy: number } | null>(null);
   const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
@@ -88,7 +82,7 @@ function DesktopWindow({ window: w, isTop, phone }: { window: WindowState; isTop
     const x = Math.min(innerWidth - 120 * s, Math.max(120 * s - width, e.clientX - d.dx));
     const y = Math.min(innerHeight - 40 * s, Math.max(MENUBAR * s, e.clientY - d.dy));
     if (imageRatio && !imageMoved) setImageMoved(true);
-    moveWindow(w.id, x, y);
+    move(w.id, x, y);
   };
   const endDrag = () => {
     drag.current = null;
@@ -143,7 +137,7 @@ function DesktopWindow({ window: w, isTop, phone }: { window: WindowState; isTop
             : `${toDock.y}px`,
         } as CSSProperties
       }
-      onPointerDownCapture={() => !isTop && focusWindow(w.id)}
+      onPointerDownCapture={() => !isTop && focus(w.id)}
     >
       <div
         className={`tb ${styles.titlebar}`}
@@ -152,7 +146,7 @@ function DesktopWindow({ window: w, isTop, phone }: { window: WindowState; isTop
         onPointerMove={onPointerMove}
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
-        onDoubleClick={() => !phone && !imageRatio && toggleFullWindow(w.id)}
+        onDoubleClick={() => !phone && !imageRatio && toggleFull(w.id)}
       >
         {phone ? (
           <button
@@ -160,15 +154,15 @@ function DesktopWindow({ window: w, isTop, phone }: { window: WindowState; isTop
             className="compact-close"
             aria-label="Back"
             onPointerDown={(e) => e.stopPropagation()}
-            onClick={() => closeWindow(w.id)}
+            onClick={() => close(w.id)}
           >
             ‹ Back
           </button>
         ) : (
           <WindowLights
-            onClose={() => closeWindow(w.id)}
-            onMinimise={() => minimiseWindow(w.id)}
-            onFull={() => toggleFullWindow(w.id)}
+            onClose={() => close(w.id)}
+            onMinimise={() => minimise(w.id)}
+            onFull={() => toggleFull(w.id)}
             showFull={!imageRatio}
             showMinimise={!phone}
           />
@@ -181,7 +175,7 @@ function DesktopWindow({ window: w, isTop, phone }: { window: WindowState; isTop
         <WindowContent windowKey={w.key} item={w.item} />
       </div>
       {!full && (!phone || imageRatio) && !w.minimised && !w.closing && (
-        <WindowResize windowRef={ref} onResize={(rect) => resizeWindow(w.id, rect)} imageRatio={imageRatio} />
+        <WindowResize windowRef={ref} onResize={(rect) => resize(w.id, rect)} imageRatio={imageRatio} />
       )}
     </div>
   );

@@ -1,13 +1,13 @@
 'use client';
 
 import { useRef, useState, type ReactNode } from 'react';
-import { useOs } from '@/components/os/OsProvider';
-import { WindowResize, useEmbeddedWindowSize } from '@/components/os/WindowResize';
 import { SectionPlaceholder } from '@/components/ui/SectionPlaceholder';
 import { StarIcon } from '@/components/ui/StarIcon';
 import { WindowLights } from '@/components/ui/WindowLights';
 import { FEATURED, LEARNING_PROJECTS, MAIN_PROJECTS, PROJECTS, type Project } from '@/content/projects';
 import { windowKeyFor } from '@/features/windows/keys';
+import { WindowResize, useEmbeddedWindowSize } from '@/features/windows/WindowResize';
+import { useWindowActions } from '@/features/windows/WindowsProvider';
 import { useSectionWindow } from '@/hooks/useSectionWindow';
 import styles from './Finder.module.css';
 import { STATUS_COLOR } from './statusColor';
@@ -38,7 +38,7 @@ const FILTERS: { id: Filter; label: ReactNode; dot?: string; group: 'Favourites'
 
 /** macOS Finder-style project browser: tag filters, a list, and a collapsible learning/ folder. */
 export function Finder() {
-  const { openWindow } = useOs();
+  const { open: openWindow } = useWindowActions();
   const { minimised, full, setFull, minimise } = useSectionWindow('finder', TITLE);
   const windowRef = useRef<HTMLDivElement>(null);
   const size = useEmbeddedWindowSize();

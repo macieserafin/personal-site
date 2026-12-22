@@ -18,7 +18,8 @@ import { windowMeta } from '@/features/windows/metadata';
 import { CONTACT } from '@/content/profile';
 import { PROJECTS_BY_ID } from '@/content/projects';
 import { SISYPHUS_DEMO } from '@/content/game';
-import { frontWindow } from '@/lib/windows';
+import { frontWindow } from '@/features/windows/state';
+import { useWindowActions, useWindows } from '@/features/windows/WindowsProvider';
 import { uiScale } from '@/lib/ui-scale';
 import { DockMenu, type DockMenuItem } from './DockMenu';
 import { useLiveData } from './LiveDataProvider';
@@ -144,7 +145,10 @@ type MenuState = { id: string; left: number; items: DockMenuItem[]; trigger: HTM
  */
 export function Dock() {
   const os = useOs();
-  const { toggleTerminal, terminalOpen, windows, minimisedSections, restoreSection } = os;
+  const { toggleTerminal, terminalOpen } = os;
+  const { windows, minimisedSections } = useWindows();
+  const windowActions = useWindowActions();
+  const { restoreSection } = windowActions;
   const { up } = useLiveData();
   const dockRef = useRef<HTMLElement>(null);
   const [active, setActive] = useState('#top');
@@ -301,7 +305,7 @@ export function Dock() {
         return [
           { label: 'Open hourforge.pl ↗', run: () => openUrl(hourforge.href) },
           { label: 'GitHub ↗', run: () => openUrl(hourforge.github) },
-          { label: 'Details', run: () => os.openWindow('hourforge') },
+          { label: 'Details', run: () => windowActions.open('hourforge') },
           go,
           link,
         ];
@@ -309,11 +313,11 @@ export function Dock() {
         return [
           { label: 'Download demo', run: () => openUrl(SISYPHUS_DEMO) },
           { label: 'GitHub ↗', run: () => openUrl(sisyphus.github) },
-          { label: "How it's built", run: () => os.openWindow('sisyphus-game') },
+          { label: "How it's built", run: () => windowActions.open('sisyphus-game') },
           go,
         ];
       case 'About':
-        return [{ label: 'Read the README', run: () => os.openWindow('readme') }, go, link];
+        return [{ label: 'Read the README', run: () => windowActions.open('readme') }, go, link];
       case 'Contact':
         return [
           { label: 'Copy e-mail', run: () => copyText(CONTACT.email, 'email copied') },
@@ -385,18 +389,26 @@ export function Dock() {
         const meta = windowMeta(w.key, w.item);
         const title = meta?.title ?? w.key;
         const onClick = () => {
-          if (w.minimised) os.restoreWindow(w.id);
-          else if (w.id === top?.id) os.minimiseWindow(w.id);
-          else os.focusWindow(w.id);
+          if (w.minimised) windowActions.restore(w.id);
+          else if (w.id === top?.id) windowActions.minimise(w.id);
+          else windowActions.focus(w.id);
         };
         const menuItems = (): DockMenuItem[] => [
           w.minimised || w.id !== top?.id
-            ? { label: 'Show', run: () => (w.minimised ? os.restoreWindow(w.id) : os.focusWindow(w.id)) }
-            : { label: 'Hide', run: () => os.minimiseWindow(w.id) },
+            ? {
+                label: 'Show',
+                run: () => (w.minimised ? windowActions.restore(w.id) : windowActions.focus(w.id)),
+              }
+            : { label: 'Hide', run: () => windowActions.minimise(w.id) },
           ...(meta?.imageRatio
             ? []
-            : [{ label: w.full ? 'Exit full screen' : 'Full screen', run: () => os.toggleFullWindow(w.id) }]),
-          { label: 'Close', run: () => os.closeWindow(w.id) },
+            : [
+                {
+                  label: w.full ? 'Exit full screen' : 'Full screen',
+                  run: () => windowActions.toggleFull(w.id),
+                },
+              ]),
+          { label: 'Close', run: () => windowActions.close(w.id) },
         ];
         return { id: `w${w.id}`, key: w.key, title, minimised: w.minimised, onClick, menuItems };
       }),

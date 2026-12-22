@@ -5,6 +5,7 @@ import { PROJECTS_BY_ID } from '@/content/projects';
 import { copyText } from '@/lib/island';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Menu, type MenuEntry } from '@/components/ui/Menu';
+import { useWindowActions, useWindows } from '@/features/windows/WindowsProvider';
 import { useOs } from './OsProvider';
 
 const SOURCE = PROJECTS_BY_ID['personal-site'].github;
@@ -37,7 +38,8 @@ function keepNativeMenu(e: MouseEvent): boolean {
 /** Right click anywhere on the page: a small macOS-style menu that knows what it was opened on. */
 export function DesktopMenu() {
   const os = useOs();
-  const { windows } = os;
+  const { windows } = useWindows();
+  const windowActions = useWindowActions();
   const [open, setOpen] = useState<Open>(null);
   const ref = useRef<HTMLDivElement>(null);
   const close = useCallback(() => setOpen(null), []);
@@ -83,8 +85,8 @@ export function DesktopMenu() {
   }
   if (windowId !== null) {
     entries.push(
-      { label: 'Close window', hint: 'esc', run: () => os.closeWindow(windowId) },
-      { label: 'Full screen', run: () => os.toggleFullWindow(windowId) },
+      { label: 'Close window', hint: 'esc', run: () => windowActions.close(windowId) },
+      { label: 'Full screen', run: () => windowActions.toggleFull(windowId) },
       'separator',
     );
   } else if (section) {
@@ -104,7 +106,7 @@ export function DesktopMenu() {
   if (liveWindows.length > 0) {
     entries.push('separator', {
       label: 'Close all windows',
-      run: () => liveWindows.forEach((w) => os.closeWindow(w.id)),
+      run: () => liveWindows.forEach((w) => windowActions.close(w.id)),
     });
   }
 

@@ -13,8 +13,8 @@ import {
 import { OpenButton } from '@/components/ui/OpenButton';
 import { SectionPlaceholder } from '@/components/ui/SectionPlaceholder';
 import { WindowLights } from '@/components/ui/WindowLights';
-import { useOs } from '@/components/os/OsProvider';
-import { WindowResize, useEmbeddedWindowSize } from '@/components/os/WindowResize';
+import { WindowResize, useEmbeddedWindowSize } from '@/features/windows/WindowResize';
+import { useWindowActions, useWindows } from '@/features/windows/WindowsProvider';
 import { SERWIO_MMD } from '@/content/serwio-erd';
 import { PROJECTS_BY_ID } from '@/content/projects';
 import { buildDiagram, type TableBox } from '@/lib/erd/geometry';
@@ -76,7 +76,8 @@ export function ErdWindow({ description }: { description: string }) {
   const [selected, setSelected] = useState<string | null>(null);
   const [pin, setPin] = useState<Pin>(null);
   const [full, setFull] = useState(false);
-  const { minimisedSections, minimiseSection } = useOs();
+  const { minimisedSections } = useWindows();
+  const { minimiseSection } = useWindowActions();
   const minimised = minimisedSections.some((s) => s.name === 'erd');
   const [introGroups, setIntroGroups] = useState(0);
   const [linkDraw, setLinkDraw] = useState<LinkDraw>('hidden');
