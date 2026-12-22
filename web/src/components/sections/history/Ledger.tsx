@@ -98,6 +98,7 @@ function Row({
   onToggle: () => void;
 }) {
   const { openWindow } = useOs();
+  const { link } = row;
   const onKey = (e: KeyboardEvent) => {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
@@ -166,16 +167,16 @@ function Row({
             </p>
             <div className={styles.extra}>
               {row.tags && <Chips items={row.tags} />}
-              {row.link &&
-                (row.link.target.startsWith('#') ? (
-                  <a href={row.link.target}>{row.link.label}</a>
+              {link &&
+                ('section' in link ? (
+                  <a href={`#${link.section}`}>{link.label}</a>
                 ) : (
                   <button
                     type="button"
                     className={styles.link}
-                    onClick={(e) => openWindow(row.link!.target, e.currentTarget)}
+                    onClick={(e) => openWindow(link.window, e.currentTarget)}
                   >
-                    {row.link.label}
+                    {link.label}
                   </button>
                 ))}
             </div>

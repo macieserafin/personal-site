@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useOs } from '@/components/os/OsProvider';
 import { projectScreens, type Project } from '@/content/projects';
-import { PROJECT_IMAGE_WINDOW_PREFIX } from '@/features/windows/keys';
+import { projectImageKey } from '@/features/windows/keys';
 import styles from './ProjectScreens.module.css';
 
 export function ProjectScreens({ project }: { project: Project }) {
@@ -19,7 +19,7 @@ export function ProjectScreens({ project }: { project: Project }) {
         className={styles.imageButton}
         aria-haspopup="dialog"
         aria-label={`Enlarge: ${screen.caption}`}
-        onClick={(e) => openWindow(PROJECT_IMAGE_WINDOW_PREFIX + project.id, e.currentTarget, screen.src)}
+        onClick={(e) => openWindow(projectImageKey(project.id), e.currentTarget, screen.src)}
       >
         {/* eslint-disable-next-line @next/next/no-img-element -- screenshots keep their original ratios */}
         <img src={screen.preview ?? screen.src} alt={screen.caption} className={styles.screen} />

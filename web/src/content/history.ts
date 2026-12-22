@@ -21,7 +21,8 @@ export type LedgerRow = {
   /** a bar from start to end (or now), or single milestones */
   span?: { from: number; to?: number };
   milestones?: number[];
-  link?: { label: string; target: string };
+  /** opens a window or jumps to a section of the page */
+  link?: { label: string } & ({ window: 'cert' } | { section: 'club' });
 };
 
 export const LEDGER: LedgerRow[] = [
@@ -76,7 +77,7 @@ export const LEDGER: LedgerRow[] = [
     milestones: [2026.5],
     years: '2026',
     text: 'CCNA: Introduction to Networks, offered by PJATK through the Cisco Networking Academy program. Completed 30 June 2026.',
-    link: { label: 'View certificate →', target: 'cert' },
+    link: { label: 'View certificate →', window: 'cert' },
   },
   {
     title: 'PJATK{AI}',
@@ -86,7 +87,7 @@ export const LEDGER: LedgerRow[] = [
     milestones: [2026.62],
     years: '2026',
     text: 'I wrote the backend of SLLAPP, a sign language learning game, for ScienceCom 2026.',
-    link: { label: 'Jump to the club →', target: '#club' },
+    link: { label: 'Jump to the club →', section: 'club' },
   },
 ];
 
@@ -96,7 +97,8 @@ export type YearItem = {
   label: string;
   title: string;
   text: string;
-  open?: string;
+  /** the window with the proof behind this entry */
+  open?: 'cert';
 };
 
 /** The same story as a vertical log for phones. */

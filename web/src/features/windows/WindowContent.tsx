@@ -9,7 +9,7 @@ import { CertificateWindow } from '@/components/sections/history/CertificateWind
 import { ProjectWindow } from '@/components/sections/projects/ProjectWindow';
 import { findProject } from '@/content/projects';
 import { ImageWindow } from './ImageWindow';
-import { SLLAPP_GALLERY_WINDOW, type SpecialWindow } from './keys';
+import { SLLAPP_GALLERY_WINDOW, type SpecialWindow, type WindowKey } from './keys';
 import { galleryIndex, isSpecialWindow, windowMeta, type WindowMeta } from './metadata';
 
 const picture = (meta: WindowMeta | null) =>
@@ -27,7 +27,7 @@ const SPECIAL: Record<SpecialWindow, ReactNode> = {
 };
 
 /** The body of the window that `windowMeta` describes. */
-export function WindowContent({ windowKey, item }: { windowKey: string; item?: string }) {
+export function WindowContent({ windowKey, item }: { windowKey: WindowKey; item?: string }) {
   if (windowKey === SLLAPP_GALLERY_WINDOW) return <SllappGalleryWindow index={galleryIndex(item)} />;
   if (isSpecialWindow(windowKey)) return SPECIAL[windowKey];
   const project = findProject(windowKey);

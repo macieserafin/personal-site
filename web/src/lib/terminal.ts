@@ -8,7 +8,7 @@ import {
   repoName,
   type ProjectTag,
 } from '@/content/projects';
-import { windowKeyFor } from '@/features/windows/keys';
+import { windowKeyFor, type PlainWindow } from '@/features/windows/keys';
 import { formatAgo } from './format';
 import { githubJson } from './live-data';
 
@@ -20,7 +20,7 @@ export type Block =
   | { kind: 'help' }
   | { kind: 'table'; items: Part[][] }
   | { kind: 'keyValue'; rows: [Part[], Part[]][] };
-export type Effect = { type: 'open'; key: string } | { type: 'close' };
+export type Effect = { type: 'open'; key: PlainWindow } | { type: 'close' };
 export type CommandResult =
   | { kind: 'output'; blocks: Block[]; effect?: Effect }
   | { kind: 'async'; pending: Block; run: () => Promise<Block[]> }

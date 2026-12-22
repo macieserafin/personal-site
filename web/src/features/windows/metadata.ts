@@ -6,6 +6,7 @@ import {
   SLLAPP_GALLERY_WINDOW,
   TOOL_IMAGE_WINDOW,
   type SpecialWindow,
+  type WindowKey,
 } from './keys';
 
 /** What the dock and the menubar know about a window, without rendering it. */
@@ -55,7 +56,7 @@ export const galleryIndex = (item?: string) =>
   );
 
 /** Resolves a window key: special windows first, then projects. Null when there is nothing to show. */
-export function windowMeta(key: string, item?: string): WindowMeta | null {
+export function windowMeta(key: WindowKey, item?: string): WindowMeta | null {
   if (key === SLLAPP_GALLERY_WINDOW) {
     const { width, height } = SLLAPP_MEDIA[galleryIndex(item)]!;
     return { title: 'SLLAPP · gallery', imageRatio: width / height, imageControls: true };

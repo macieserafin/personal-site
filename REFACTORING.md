@@ -141,7 +141,7 @@ Głównym punktem wyjścia jest [`content/pages.tsx`](web/src/content/pages.tsx)
 - [x] Utworzyć moduł `features/windows/` i przenieść tam rejestr oraz logikę rozwiązywania kluczy okien.
 - [x] Wydzielić wspólną prezentację okna projektu i okna obrazu. Widoki dedykowane, np. README, certyfikat czy narzędzia Sisyphus, umieścić w komponencie odpowiadającym za dany widok.
 - [x] Rozdzielić metadane okna potrzebne w docku i menubarze od renderowania jego zawartości.
-- [ ] Wprowadzić typowane identyfikatory okien na podstawie projektów, okien specjalnych i istniejących prefiksów. Uwzględnić dodatkowy argument `item` dla galerii i kolekcji.
+- [x] Wprowadzić typowane identyfikatory okien na podstawie projektów, okien specjalnych i istniejących prefiksów. Uwzględnić dodatkowy argument `item` dla galerii i kolekcji.
 - [ ] Ujednolicić użycie identyfikatorów w `OpenButton`, Docku, terminalu, Spotlight i komponentach sekcji.
 
 **Kryterium ukończenia** – warstwa `content/` ma deklaratywny charakter. Widoki są utrzymywane w modułach prezentacyjnych, a dodanie standardowego projektu wymaga aktualizacji przede wszystkim katalogu projektów. Niepoprawny statyczny klucz okna jest wykrywany przez TypeScript.
