@@ -19,7 +19,7 @@ import { fetchSource, SOURCES, type SourceKey } from '../src/lib/live/sources';
 const TRACKED = new URL('../src/content/snapshot/', import.meta.url);
 const FRESH = new URL('../.snapshot/', import.meta.url);
 
-/** The saved copies of a file, the tracked one first. A missing or broken one is skipped. */
+/** The saved copies of a file, the tracked one first. A missing or unparsable one is skipped. */
 function saved<T>(name: string): T[] {
   return [TRACKED, FRESH].flatMap((dir) => {
     try {

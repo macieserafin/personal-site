@@ -28,6 +28,9 @@ Code imports `@snapshot/live.json` and `@snapshot/activity.json`; the paths in `
 if it exists and the tracked one otherwise. `npm --ignore-scripts run build` builds from whatever is saved, without
 fetching. The snapshot script keeps the newest saved value of every source it cannot fetch.
 
+An old `.snapshot/` hides a newer tracked copy, for example after a pull. Rerun `npm run snapshot` or delete the
+folder.
+
 To refresh the tracked fallback on purpose, run `npm run snapshot`, copy the files over it and commit them:
 
 ```sh
@@ -57,7 +60,8 @@ Content changes go in `src/content/`; components only render it.
 
 - Global CSS is in `src/styles/`: fonts, tokens (custom properties), base (elements and page layers) and the
   classes shared by several modules. Everything else is a CSS Module next to its component. A module class
-  never sets a property that a shared class on the same element sets.
+  never sets a property that a shared class on the same element sets, unless a more specific selector overrides
+  it on purpose.
 - The compact layout starts at `max-width: 1000px`. In TypeScript use `isCompact()` or `useCompactLayout()`
   from `src/hooks/useCompactLayout.ts`.
 - Write px in CSS files: the build turns them into rem (`postcss/px-to-rem.cjs`; 1px and less stays px).

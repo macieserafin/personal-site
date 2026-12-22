@@ -123,7 +123,7 @@
   transform: none;
 }
 
-/* Window chrome (Finder, ERD) */
+/* Window chrome: .win for the in-page windows (Finder, ERD), .tb for every title bar */
 .win {
   position: relative;
   border-radius: 14px;
