@@ -106,7 +106,7 @@ web/
 | Etap | Zakres                                            | Priorytet | Nakład | Zależność | Status                                |
 | ---- | ------------------------------------------------- | --------- | ------ | --------- | ------------------------------------- |
 | 0    | Audyt, uproszczenie testów i przygotowanie bazy   | Wysoki    | Mały   | —         | Ukończony (PR 1, `43cc235`)           |
-| 1    | Centralizacja danych                              | Wysoki    | Średni | 0         | W toku                                |
+| 1    | Centralizacja danych                              | Wysoki    | Średni | 0         | Ukończony                             |
 | 2    | Rejestr i widoki okien                            | Wysoki    | Średni | 1         | Do zrobienia                          |
 | 3    | Podział stanu aplikacji i wspólna obsługa okien   | Wysoki    | Duży   | 2         | Do zrobienia                          |
 | 4    | Nawigacja, terminal i wyszukiwanie                | Średni    | Średni | 1–3       | Do zrobienia                          |
@@ -128,7 +128,7 @@ Główne pliki to [`content/site.ts`](web/src/content/site.ts), [`content/projec
 - [x] Przenieść wspólne fragmenty opisów sekcji i `digest.ts` do deklaratywnych danych. Tam, gdzie JSX wymaga linków lub wyróżnień, zastosować prostą reprezentację umożliwiającą zarówno renderowanie, jak i zapis tekstowy.
 - [x] Ujednolicić rejestr projektów i powiązania z `project-pages.ts`. Uporządkować identyfikatory projektów i statusy oraz typy kluczy powiązanych zasobów.
 - [x] Rozdzielić właściwości danych projektów od kolorów CSS i innych informacji używanych wyłącznie do prezentacji.
-- [ ] W razie wzrostu katalogu projektów podzielić deklaracje na grupy, zachowując jeden publiczny rejestr i istniejące funkcje dostępu.
+- [x] W razie wzrostu katalogu projektów podzielić deklaracje na grupy, zachowując jeden publiczny rejestr i istniejące funkcje dostępu. _Pominięte świadomie, zob. dziennik._
 
 **Kryterium ukończenia** – główna sekcja projektu, okna, terminal, wyszukiwanie, routing oraz generatory SEO czerpią wspólne informacje z jednego modelu. Metadane, sitemap i eksport tekstowy zachowują dotychczasowe adresy i treść.
 
@@ -264,3 +264,6 @@ Największą wartość przyniosą etapy 1–3. Domykają one zidentyfikowane w a
 ### Decyzje i problemy
 
 - PR-y są mergowane lokalnie (`git merge --no-ff`) po przejściu CI, a następnie publikowane. Dzięki temu commity scalające mają właściwego autora i committera, a historia atomowych commitów pozostaje pełna.
+- Etap 1: katalog projektów liczy 17 pozycji i nie urósł, więc podział na pliki dodałby warstwę bez korzyści. Jeden typowany rejestr w `content/projects.ts` zostaje.
+- Etap 1: statusy `completed` (oddany projekt zespołowy) i `complete` (skończony projekt własny) zostają oba, bo są widoczne na stronie i mają różne kolory.
+- Etap 1: terminal pokazuje `linkedin.com/in/maciej-serafin`, a pozostałe linki prowadzą do `maciej-serafin-4b2739174`. Refaktoryzacja nie zmienia treści, dlatego tekst został bez zmian i czeka na decyzję właściciela.
