@@ -19,7 +19,7 @@ CI runs the checks on pull requests, then checks and builds the site before depl
 
 ```
 app/                 layout (providers, desktop chrome), page (sections in order), globals.css (tokens), fonts.css
-src/components/ui/   small shared pieces: Chips, Menu, RichText, Scramble, StarIcon, WindowLights
+src/components/ui/   small presentational pieces: Chips, Menu, RichText, StarIcon, WindowLights
 src/components/sections/  one folder per page section, each with its CSS Module and window views
 src/features/        modules used across sections, each with its state and UI:
                      boot, windows, dock, terminal, spotlight, desktop (menubar, menus, shortcuts, layers),

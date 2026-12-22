@@ -1,5 +1,5 @@
 import { LiveText } from '@/features/live-data/LiveText';
-import { Scramble } from '@/components/ui/Scramble';
+import { Scramble } from '@/features/boot/Scramble';
 import { CONTACT } from '@/content/profile';
 import { CONTACT_TEXT } from '@/content/site';
 import styles from './Contact.module.css';

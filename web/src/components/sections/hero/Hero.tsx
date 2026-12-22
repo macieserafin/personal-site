@@ -3,7 +3,7 @@ import { sectionHref, type SectionId } from '@/content/sections';
 import { HERO_LEAD } from '@/content/site';
 import type { ReactNode } from 'react';
 import { RichText } from '@/components/ui/RichText';
-import { Scramble } from '@/components/ui/Scramble';
+import { Scramble } from '@/features/boot/Scramble';
 import { StarIcon } from '@/components/ui/StarIcon';
 import { TerminalButton } from '@/features/terminal/TerminalButton';
 import { LiveBar } from './LiveBar';

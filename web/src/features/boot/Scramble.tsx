@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { useBoot } from '@/features/boot/BootProvider';
+import { useBoot } from './BootProvider';
 
 const GLYPHS = '!<>-_\\/[]{}=+*^?#01';
 
