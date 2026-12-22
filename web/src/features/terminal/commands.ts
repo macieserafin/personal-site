@@ -34,6 +34,9 @@ type Command = {
   completions: string[];
 };
 
+/** An address as people write it: no protocol, www or closing slash. */
+const shortUrl = (url: string) => url.replace(/^https:\/\/(www\.)?|\/$/g, '');
+
 const out = (...blocks: Block[]): CommandResult => ({ kind: 'output', blocks });
 
 const TAG_TONE: Record<ProjectTag, Tone> = { java: 'r', web: 'p', php: 'v', game: 'u' };
@@ -174,8 +177,8 @@ export const COMMANDS: Command[] = [
         kind: 'keyValue',
         rows: [
           [[p('email', 'w')], [p(CONTACT.email)]],
-          [[p('github', 'w')], [p(CONTACT.github.replace('https://', ''))]],
-          [[p('linkedin', 'w')], [p('linkedin.com/in/maciej-serafin')]],
+          [[p('github', 'w')], [p(shortUrl(CONTACT.github))]],
+          [[p('linkedin', 'w')], [p(shortUrl(CONTACT.linkedin))]],
         ],
       }),
     help: { group: 'get in touch', text: 'email, GitHub, LinkedIn' },
