@@ -54,7 +54,7 @@ export function Club() {
             href={e.href}
             target="_blank"
             rel="noopener"
-            style={{ backgroundImage: `url(${e.image})` }}
+            style={{ backgroundImage: `url(${e.image})`, backgroundPosition: e.position }}
           >
             <span>
               <small>{e.date}</small>

@@ -4,26 +4,59 @@ export const CLUB_LINKS = {
   board: 'https://github.com/orgs/PJATK-AI/projects/1',
 };
 
+/** Posts from the club’s Instagram, newest first: by event date where the graphic gives one, else by post date. */
 export const CLUB_EVENTS = [
   {
-    date: '12 Nov 2026',
-    title: 'Claude Community Trójmiasto #2',
-    image: '/meetup-claude-community.jpg',
-    href: CLUB_LINKS.instagram,
+    date: '4 Dec 2026',
+    title: 'SLLAPP: the sign language game',
+    image: '/club-sllapp.jpg',
+    position: 'top',
+    href: 'https://www.instagram.com/p/Dgh_11bkcFG/',
   },
   {
-    date: '11 Nov 2026',
-    title: 'Trip to PyData Trójmiasto',
-    image: '/pydata-trojmiasto.jpg',
-    href: CLUB_LINKS.instagram,
+    date: '25 Nov 2026',
+    title: 'Responsible AI: talk by Dr Olgun Aydın',
+    image: '/club-responsible-ai.jpg',
+    position: 'top',
+    href: 'https://www.instagram.com/p/DgKQnYaxhot/',
   },
   {
-    date: '10 Nov 2026',
+    date: '23 Nov 2026',
     title: 'The club team for 2026/27',
     image: '/team-2026.jpg',
-    href: CLUB_LINKS.instagram,
+    href: 'https://www.instagram.com/p/DgF0W3MEbln/',
   },
-  { date: '10 Nov 2026', title: 'PJATK{AI} in 6 slides', image: '/welcome.jpg', href: CLUB_LINKS.instagram },
+  {
+    date: '23 Nov 2026',
+    title: 'PJATK{AI} in 6 slides',
+    image: '/welcome.jpg',
+    href: 'https://www.instagram.com/p/DgFzu1IkTvH/',
+  },
+  {
+    date: '18 Nov 2026',
+    title: 'CV through a recruiter’s eyes, workshop',
+    image: '/club-cv-workshop.jpg',
+    href: 'https://www.instagram.com/p/DgKQjbPxATF/',
+  },
+  {
+    date: '12 Nov 2026',
+    title: 'Agents beyond the demo, Trójmiasto AI Meetup #2',
+    image: '/club-ai-meetup.jpg',
+    position: 'top',
+    href: 'https://www.instagram.com/p/DgKP3uFESPx/',
+  },
+  {
+    date: '5 Nov 2026',
+    title: 'Claude Community Trójmiasto #2',
+    image: '/meetup-claude-community.jpg',
+    href: 'https://www.instagram.com/p/DgHfi7QEcTS/',
+  },
+  {
+    date: '28 Oct 2026',
+    title: 'Trip to PyData Trójmiasto',
+    image: '/pydata-trojmiasto.jpg',
+    href: 'https://www.instagram.com/p/DgHfNxXEW_2/',
+  },
 ];
 
 export type SllappMedia = {
