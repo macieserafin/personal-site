@@ -3,7 +3,7 @@
 import { createContext, useContext, useState, type ReactNode } from 'react';
 import type { SourceKey } from '@/lib/live/sources';
 import { fromSnapshot, withCache, type Entries, type Entry } from './entries';
-import { PingProvider, usePing } from './PingProvider';
+import { PingProvider } from './PingProvider';
 import { createRefresher } from './refresher';
 import { useWhileVisible } from './useWhileVisible';
 
@@ -32,17 +32,4 @@ export function LiveDataProvider({ children }: { children: ReactNode }) {
 /** One live source: its value (from the snapshot until the first refresh), when it was fetched, and if it is stale. */
 export function useLive<K extends SourceKey>(key: K): Entry<K> {
   return useContext(LiveContext)[key];
-}
-
-/** Compatibility view used by the menubar, hero live bar and dock badge. */
-export function useLiveData() {
-  const entries = useContext(LiveContext);
-  const ping = usePing();
-  return {
-    up: ping.up,
-    ms: ping.ms,
-    pushedAt: entries['hf.repo'].value?.pushedAt || null,
-    repos: entries['gh.user'].value?.publicRepos ?? null,
-    checkedAt: ping.checkedAt,
-  };
 }

@@ -10,7 +10,7 @@ import { useWindowActions } from '@/features/windows/WindowsProvider';
 import { copyEmail, copyLink, openExternal, openPanel } from '@/features/desktop/actions';
 import { goToSection } from '@/features/desktop/navigation';
 import { LANGUAGE_PANEL, SIGN_IN_PANEL } from '@/features/desktop/panels';
-import { pingHourForge } from '@/lib/live-data';
+import { pingHourForge } from '@/features/live-data/ping';
 
 export type SpotlightItem = {
   title: string;

@@ -1,7 +1,7 @@
 'use client';
 
 import { createContext, useContext, useRef, useState, type ReactNode } from 'react';
-import { pingHourForge } from '@/lib/live-data';
+import { pingHourForge } from './ping';
 import { useWhileVisible } from './useWhileVisible';
 
 const PING_EVERY_MS = 30_000;

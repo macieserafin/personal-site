@@ -2,8 +2,16 @@
 import { GITHUB_LOGIN } from '@/content/profile';
 import { PROJECTS_BY_ID, repoName } from '@/content/projects';
 import { formatAgo } from '@/lib/format';
-import { githubJson } from '@/lib/live-data';
 import { line, p, type Block } from './blocks';
+
+const GITHUB_API = 'https://api.github.com';
+
+/** GET a GitHub REST endpoint; throws on non-2xx (rate limits, offline). */
+async function githubJson<T>(path: string): Promise<T> {
+  const response = await fetch(GITHUB_API + path, { headers: { Accept: 'application/vnd.github+json' } });
+  if (!response.ok) throw new Error(String(response.status));
+  return (await response.json()) as T;
+}
 
 export async function hourforgeStats(): Promise<Block[]> {
   type Repo = {

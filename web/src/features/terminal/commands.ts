@@ -2,14 +2,8 @@
  * The registry of terminal commands: what each one does, its row in `help` and what Tab can complete it to.
  */
 import { CONTACT } from '@/content/profile';
-import {
-  FEATURED,
-  LEARNING_PROJECTS,
-  MAIN_PROJECTS,
-  PROJECTS,
-  PROJECTS_BY_ID,
-  type ProjectTag,
-} from '@/content/projects';
+import { FEATURED, LEARNING_PROJECTS, MAIN_PROJECTS, PROJECTS, type ProjectTag } from '@/content/projects';
+import { timeHourForge } from '@/features/live-data/ping';
 import { windowKeyFor, type PlainWindow } from '@/features/windows/keys';
 import { line, p, type Block, type Part, type Tone } from './blocks';
 import { gitLog, hourforgeStats } from './github';
@@ -65,12 +59,7 @@ function list(tag: string | undefined): CommandResult {
 async function ping(): Promise<Block[]> {
   const times: number[] = [];
   for (let i = 0; i < 3; i++) {
-    const started = performance.now();
-    await fetch(`${PROJECTS_BY_ID.hourforge.href}/?p=${Date.now()}${i}`, {
-      mode: 'no-cors',
-      cache: 'no-store',
-    });
-    times.push(Math.round(performance.now() - started));
+    times.push(await timeHourForge(`p=${Date.now()}${i}`));
   }
   const avg = Math.round(times.reduce((a, b) => a + b) / 3);
   return [

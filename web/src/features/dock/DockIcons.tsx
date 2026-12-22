@@ -1,6 +1,6 @@
 'use client';
 
-import { useLiveData } from '@/features/live-data/LiveDataProvider';
+import { usePing } from '@/features/live-data/PingProvider';
 import { sectionHref } from '@/content/sections';
 import { useTerminal, useTerminalActions } from '@/features/terminal/TerminalProvider';
 import { frontWindow } from '@/features/windows/state';
@@ -27,7 +27,7 @@ function Indicator({ running }: { running: boolean }) {
 export function SectionIcons({ bouncing, menuTriggers }: Props) {
   const { open: terminalOpen } = useTerminal();
   const { toggle: toggleTerminal } = useTerminalActions();
-  const { up } = useLiveData();
+  const { up } = usePing();
   const active = useActiveSection();
   const sectionMenu = useSectionMenu();
 

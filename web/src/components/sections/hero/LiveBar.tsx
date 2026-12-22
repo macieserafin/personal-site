@@ -1,6 +1,7 @@
 'use client';
 
-import { useLiveData } from '@/features/live-data/LiveDataProvider';
+import { useLive } from '@/features/live-data/LiveDataProvider';
+import { usePing } from '@/features/live-data/PingProvider';
 import { ActivityChip } from '@/components/sections/activity/ActivityChip';
 import { StatusDot } from '@/features/live-data/StatusDot';
 import { CONTACT } from '@/content/profile';
@@ -10,7 +11,10 @@ import styles from './Hero.module.css';
 
 /** Real, live facts: is hourforge.pl up and how fast; last push, public repos and recent activity on GitHub. */
 export function LiveBar() {
-  const { up, ms, pushedAt, repos, checkedAt } = useLiveData();
+  // every ping re-renders the bar, which also refreshes "last push N min ago"
+  const { up, ms, checkedAt } = usePing();
+  const pushedAt = useLive('hf.repo').value?.pushedAt || null;
+  const repos = useLive('gh.user').value?.publicRepos ?? null;
   const loaded = checkedAt !== null;
   const value = (text: string) => (loaded ? text : '');
 
