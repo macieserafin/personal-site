@@ -110,7 +110,7 @@ web/
 | 2    | Rejestr i widoki okien                            | Wysoki    | Średni | 1         | Ukończony                             |
 | 3    | Podział stanu aplikacji i wspólna obsługa okien   | Wysoki    | Duży   | 2         | Ukończony                             |
 | 4    | Nawigacja, terminal i wyszukiwanie                | Średni    | Średni | 1–3       | Ukończony                             |
-| 5    | Wydzielenie obsługi danych live                   | Średni    | Średni | 1–3       | Do zrobienia                          |
+| 5    | Wydzielenie obsługi danych live                   | Średni    | Średni | 1–3       | Ukończony                             |
 | 6    | Podział złożonych komponentów i uporządkowanie UI | Średni    | Duży   | 2–5       | Do zrobienia                          |
 | 7    | Style, zasoby i dane generowane                   | Niski     | Średni | 6         | Do zrobienia                          |
 | 8    | Końcowy przegląd i dokumentacja architektury      | Średni    | Mały   | 1–7       | Do zrobienia                          |
@@ -178,12 +178,12 @@ Punkt wyjścia stanowią [`OsProvider.tsx`](https://github.com/macieserafin/pers
 
 **Cel** – uczynić mechanizm danych wspólną usługą aplikacji, niezależną od powłoki desktopowej.
 
-- [ ] Przenieść `LiveDataProvider` wraz z publicznymi hookami do `features/live-data/`.
-- [ ] Wykorzystać istniejące [`lib/live/sources.ts`](https://github.com/macieserafin/personal-site/blob/pre-refactoring/web/src/lib/live/sources.ts) i [`lib/live/store.ts`](https://github.com/macieserafin/personal-site/blob/pre-refactoring/web/src/lib/live/store.ts) jako podstawę mechanizmu pobierania danych, cache, limitów API i świeżości.
-- [ ] Wydzielić z providera podejmowanie decyzji dotyczących odświeżania, obsługi wyników i synchronizacji cache. Provider powinien głównie udostępniać stan oraz zarządzać cyklem życia odświeżania.
-- [ ] Oddzielić stan pomiaru dostępności HourForge od źródeł danych GitHub, jeśli ograniczy to zależności konsumentów kontekstu.
-- [ ] Uprościć publiczne API hooków `useLive`, `usePing` i `useLiveData` oraz uporządkować ich miejsca użycia.
-- [ ] Współdzielić typ snapshotu pomiędzy skryptem budowania, providerem i generatorem `digest.ts`.
+- [x] Przenieść `LiveDataProvider` wraz z publicznymi hookami do `features/live-data/`.
+- [x] Wykorzystać istniejące [`lib/live/sources.ts`](https://github.com/macieserafin/personal-site/blob/pre-refactoring/web/src/lib/live/sources.ts) i [`lib/live/store.ts`](https://github.com/macieserafin/personal-site/blob/pre-refactoring/web/src/lib/live/store.ts) jako podstawę mechanizmu pobierania danych, cache, limitów API i świeżości.
+- [x] Wydzielić z providera podejmowanie decyzji dotyczących odświeżania, obsługi wyników i synchronizacji cache. Provider powinien głównie udostępniać stan oraz zarządzać cyklem życia odświeżania.
+- [x] Oddzielić stan pomiaru dostępności HourForge od źródeł danych GitHub, jeśli ograniczy to zależności konsumentów kontekstu.
+- [x] Uprościć publiczne API hooków `useLive`, `usePing` i `useLiveData` oraz uporządkować ich miejsca użycia.
+- [x] Współdzielić typ snapshotu pomiędzy skryptem budowania, providerem i generatorem `digest.ts`.
 
 **Kryterium ukończenia** – sekcje strony, terminal i powłoka korzystają z uporządkowanego modułu danych live. Zachowane są dotychczasowe zasady cache, limitowanie zapytań, wstrzymywanie odpytywania w ukrytej karcie i używanie ostatnich poprawnych danych przy niedostępności usług.
 
@@ -277,3 +277,7 @@ Największą wartość przyniosą etapy 1–3. Domykają one zidentyfikowane w a
 - Etap 4: komendy terminala mają jeden rejestr (`features/terminal/commands.ts`), z którego powstają pomoc i autouzupełnianie. Dwie zamierzone różnice: `constructor` i podobne nazwy dają „command not found” zamiast błędu JavaScript, a Tab przy pustym polu wypisuje `skills` przed `cat readme`.
 - Zauważone, bez zmian (tak działa wersja sprzed refaktoryzacji): `ls constructor` wypisuje „total 0” zamiast błędu, a okno otwarte mniej niż sekundę przed kolejnym może nie podskoczyć w docku przy następnym przywróceniu.
 - Etap 4: pierwsze powitanie terminala i przywracanie fokusu to dziś dwa osobne efekty, więc zmiana okna w trakcie samoczynnego wpisywania `help` już go nie przerywa.
+- Etap 5: `lib/live/{sources,store,fields,snapshot}.ts` zostają w `lib/`, bo korzystają z nich także skrypt snapshotu i eksport tekstowy. Część przeglądarkowa (odświeżanie, konteksty, liczby i teksty live) jest w `features/live-data/`.
+- Etap 5: pomiar hourforge.pl ma osobny kontekst, więc co 30 s odświeżają się tylko miejsca, które go pokazują. `useLiveData` usunięto na rzecz `useLive(klucz)` i `usePing()`.
+- Etap 5: generator tekstów (`digest.ts`) przeniesiono z `content/` do `components/seo/`, bo jest kodem, a nie treścią.
+- Do decyzji właściciela: w Spotlight opis pozycji „Last CI run” pulsuje jak oczekująca odpowiedź, choć na nic nie czeka. Tak działała wersja sprzed refaktoryzacji.

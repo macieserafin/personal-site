@@ -1,4 +1,4 @@
-import { LiveText } from '@/components/ui/LiveText';
+import { LiveText } from '@/features/live-data/LiveText';
 import { STACK } from '@/content/stack';
 import styles from './Stack.module.css';
 

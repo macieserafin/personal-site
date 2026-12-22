@@ -1,4 +1,4 @@
-import { LiveText } from '@/components/ui/LiveText';
+import { LiveText } from '@/features/live-data/LiveText';
 import { Scramble } from '@/components/ui/Scramble';
 import { CONTACT } from '@/content/profile';
 import { CONTACT_TEXT } from '@/content/site';

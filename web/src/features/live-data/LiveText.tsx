@@ -1,11 +1,11 @@
 'use client';
 
 import { Fragment } from 'react';
-import { useLive } from '@/components/os/LiveDataProvider';
 import { useToday } from '@/hooks/useToday';
-import { LiveNumber } from '@/components/ui/LiveNumber';
 import { DATES, FIELDS, TOKEN, type DateField, type LiveField } from '@/lib/live/fields';
 import type { SourceKey } from '@/lib/live/sources';
+import { useLive } from './LiveDataProvider';
+import { LiveNumber } from './LiveNumber';
 
 function DateValue({ name }: { name: DateField }) {
   return <>{DATES[name](useToday())}</>;

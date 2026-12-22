@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import { siteMarkdown } from '@/content/digest';
+import { siteMarkdown } from './digest';
 
 /**
  * The full text of the site (every section and window, the README included) in plain HTML, kept `hidden`.

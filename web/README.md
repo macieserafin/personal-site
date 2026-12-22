@@ -22,7 +22,8 @@ app/                 layout (providers, desktop chrome), page (sections in order
 src/components/ui/   small shared pieces: Chips, Menu, RichText, Scramble, StarIcon, WindowLights
 src/components/sections/  one folder per page section, each with its CSS Module and window views
 src/features/        modules used across sections, each with its state and UI:
-                     boot, windows, dock, terminal, spotlight, desktop (menubar, menus, shortcuts, layers)
+                     boot, windows, dock, terminal, spotlight, desktop (menubar, menus, shortcuts, layers),
+                     live-data
 src/hooks/           generic hooks: compact layout, today's date
 src/content/         all copy and data (profile, projects, stack, club, history, Serwio ERD source)
 src/lib/             shared logic: ERD parse/layout/geometry, live sources and cache, search, formatting

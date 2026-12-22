@@ -20,8 +20,8 @@ import { PROJECTS_BY_ID } from '@/content/projects';
 import { buildDiagram, type TableBox } from '@/lib/erd/geometry';
 import { GROUPS, groupOf, HEADER_HEIGHT, ROW_HEIGHT } from '@/lib/erd/groups';
 import { parseERD, type ErdRel } from '@/lib/erd/parse';
-import { useLive } from '@/components/os/LiveDataProvider';
-import { LiveNumber } from '@/components/ui/LiveNumber';
+import { useLive } from '@/features/live-data/LiveDataProvider';
+import { LiveNumber } from '@/features/live-data/LiveNumber';
 import styles from './ErdWindow.module.css';
 
 const TITLE = 'serwio · schema.erd';
