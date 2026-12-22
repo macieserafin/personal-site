@@ -1,8 +1,8 @@
 'use client';
 
-import { useLive } from '@/components/os/LiveDataProvider';
-import { LiveNumber } from '@/components/ui/LiveNumber';
-import { LiveStamp } from '@/components/ui/LiveStamp';
+import { useLive } from '@/features/live-data/LiveDataProvider';
+import { LiveNumber } from '@/features/live-data/LiveNumber';
+import { LiveStamp } from '@/features/live-data/LiveStamp';
 import { PROJECTS_BY_ID, repoName } from '@/content/projects';
 import { combine } from '@/lib/live/store';
 import styles from './Club.module.css';

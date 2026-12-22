@@ -1,7 +1,7 @@
 'use client';
 
-import { useLive } from '@/components/os/LiveDataProvider';
-import { LiveNumber } from '@/components/ui/LiveNumber';
+import { useLive } from '@/features/live-data/LiveDataProvider';
+import { LiveNumber } from '@/features/live-data/LiveNumber';
 import styles from './HourForge.module.css';
 
 /** Test counts from the last green CI run on main, read live. */

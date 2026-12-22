@@ -1,4 +1,4 @@
-import { LiveText } from '@/components/ui/LiveText';
+import { LiveText } from '@/features/live-data/LiveText';
 import { OpenButton } from '@/features/windows/OpenButton';
 import styles from './About.module.css';
 import { ABOUT_TEXT, ABOUT_TRAITS } from '@/content/site';

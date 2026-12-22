@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import { LiveText } from '@/components/ui/LiveText';
+import { LiveText } from '@/features/live-data/LiveText';
 import { CONTACT } from '@/content/profile';
 import { README_INTRO, README_SECTIONS, README_TITLE } from '@/content/readme';
 import styles from '@/features/windows/Window.module.css';

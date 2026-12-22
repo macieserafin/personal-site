@@ -6,7 +6,7 @@ import { DesktopMenu } from '@/features/desktop/DesktopMenu';
 import { Dock } from '@/features/dock/Dock';
 import { DotGrid } from '@/features/desktop/DotGrid';
 import { Island } from '@/features/desktop/Island';
-import { LiveDataProvider } from '@/components/os/LiveDataProvider';
+import { LiveDataProvider } from '@/features/live-data/LiveDataProvider';
 import { Menubar } from '@/features/desktop/Menubar';
 import { DesktopProviders } from '@/features/desktop/DesktopProviders';
 import { SectionLinks } from '@/features/desktop/SectionLinks';

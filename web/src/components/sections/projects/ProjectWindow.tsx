@@ -1,5 +1,5 @@
 import { Chips } from '@/components/ui/Chips';
-import { LiveText } from '@/components/ui/LiveText';
+import { LiveText } from '@/features/live-data/LiveText';
 import type { Project } from '@/content/projects';
 import styles from '@/features/windows/Window.module.css';
 import { ProjectScreens } from './ProjectScreens';

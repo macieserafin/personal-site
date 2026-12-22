@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useLive, usePing } from '@/components/os/LiveDataProvider';
+import { useLive, usePing } from '@/features/live-data/LiveDataProvider';
 import { PROJECTS_BY_ID } from '@/content/projects';
 import { formatAgo, formatDuration } from '@/lib/format';
 import type { CiRun } from '@/lib/live/sources';

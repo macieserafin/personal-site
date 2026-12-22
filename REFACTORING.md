@@ -178,7 +178,7 @@ Punkt wyjścia stanowią [`OsProvider.tsx`](https://github.com/macieserafin/pers
 
 **Cel** – uczynić mechanizm danych wspólną usługą aplikacji, niezależną od powłoki desktopowej.
 
-- [ ] Przenieść `LiveDataProvider` wraz z publicznymi hookami do `features/live-data/`.
+- [x] Przenieść `LiveDataProvider` wraz z publicznymi hookami do `features/live-data/`.
 - [ ] Wykorzystać istniejące [`lib/live/sources.ts`](https://github.com/macieserafin/personal-site/blob/pre-refactoring/web/src/lib/live/sources.ts) i [`lib/live/store.ts`](https://github.com/macieserafin/personal-site/blob/pre-refactoring/web/src/lib/live/store.ts) jako podstawę mechanizmu pobierania danych, cache, limitów API i świeżości.
 - [x] Wydzielić z providera podejmowanie decyzji dotyczących odświeżania, obsługi wyników i synchronizacji cache. Provider powinien głównie udostępniać stan oraz zarządzać cyklem życia odświeżania.
 - [ ] Oddzielić stan pomiaru dostępności HourForge od źródeł danych GitHub, jeśli ograniczy to zależności konsumentów kontekstu.

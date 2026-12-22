@@ -1,6 +1,6 @@
 'use client';
 
-import { useLiveData } from '@/components/os/LiveDataProvider';
+import { useLiveData } from '@/features/live-data/LiveDataProvider';
 import { sectionHref } from '@/content/sections';
 import { useTerminal, useTerminalActions } from '@/features/terminal/TerminalProvider';
 import { frontWindow } from '@/features/windows/state';

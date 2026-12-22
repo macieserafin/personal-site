@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { useLive } from '@/components/os/LiveDataProvider';
+import { useLive } from '@/features/live-data/LiveDataProvider';
 import type { Issue } from '@/lib/live/sources';
 import styles from './Club.module.css';
 

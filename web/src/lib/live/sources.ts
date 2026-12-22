@@ -1,6 +1,7 @@
 /**
  * Every live number on the site comes from one of these sources. `select` keeps only what the page needs, so
- * the build-time snapshot stays small. Used both in the browser (LiveProvider) and by `scripts/snapshot.ts`.
+ * the build-time snapshot stays small. Used both in the browser (features/live-data) and by
+ * `scripts/snapshot.ts`.
  */
 
 import { GITHUB_LOGIN as ME } from '@/content/profile';

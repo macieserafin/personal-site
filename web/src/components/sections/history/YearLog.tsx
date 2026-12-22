@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { LiveText } from '@/components/ui/LiveText';
+import { LiveText } from '@/features/live-data/LiveText';
 import { OpenButton } from '@/features/windows/OpenButton';
 import { YEAR_LOG, type YearItem } from '@/content/history';
 import styles from './History.module.css';

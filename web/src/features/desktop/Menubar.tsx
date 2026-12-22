@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { StatusDot } from '@/components/ui/StatusDot';
+import { StatusDot } from '@/features/live-data/StatusDot';
 import { useCompactLayout } from '@/hooks/useCompactLayout';
 import { useSpotlightActions } from '@/features/spotlight/SpotlightProvider';
 import { useTerminalActions } from '@/features/terminal/TerminalProvider';

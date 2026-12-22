@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo } from 'react';
-import { useLive } from '@/components/os/LiveDataProvider';
+import { useLive } from '@/features/live-data/LiveDataProvider';
 import { FEATURED, PROJECTS, type Project } from '@/content/projects';
 import { SECTION_LABELS, type SectionId } from '@/content/sections';
 import { useTerminalActions } from '@/features/terminal/TerminalProvider';

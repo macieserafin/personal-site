@@ -1,6 +1,6 @@
 /**
  * What the browser remembers about each live source between ticks, reloads and tabs, so it only asks GitHub when
- * a value is really due. Pure rules here; LiveDataProvider does the fetching.
+ * a value is really due. Pure rules here; features/live-data does the fetching.
  */
 import type { Resource, SourceKey } from './sources';
 

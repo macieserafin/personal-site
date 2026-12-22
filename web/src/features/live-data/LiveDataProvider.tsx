@@ -1,11 +1,11 @@
 'use client';
 
 import { createContext, useContext, useMemo, useRef, useState, type ReactNode } from 'react';
-import { fromSnapshot, withCache, type Entries, type Entry } from '@/features/live-data/entries';
-import { createRefresher } from '@/features/live-data/refresher';
-import { useWhileVisible } from '@/features/live-data/useWhileVisible';
 import { pingHourForge } from '@/lib/live-data';
 import type { SourceKey } from '@/lib/live/sources';
+import { fromSnapshot, withCache, type Entries, type Entry } from './entries';
+import { createRefresher } from './refresher';
+import { useWhileVisible } from './useWhileVisible';
 
 const PING_EVERY_MS = 30_000;
 /** pings kept for the "this visit" sparkline */

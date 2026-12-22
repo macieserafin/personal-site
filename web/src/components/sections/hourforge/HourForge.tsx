@@ -1,6 +1,6 @@
 import { OpenButton } from '@/features/windows/OpenButton';
 import { RichText } from '@/components/ui/RichText';
-import { StatusDot } from '@/components/ui/StatusDot';
+import { StatusDot } from '@/features/live-data/StatusDot';
 import { BrowserFrame } from './BrowserFrame';
 import { HourForgeNumbers } from './HourForgeNumbers';
 import { HourForgeStatus } from './HourForgeStatus';

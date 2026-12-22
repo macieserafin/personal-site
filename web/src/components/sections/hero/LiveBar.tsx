@@ -1,8 +1,8 @@
 'use client';
 
-import { useLiveData } from '@/components/os/LiveDataProvider';
+import { useLiveData } from '@/features/live-data/LiveDataProvider';
 import { ActivityChip } from '@/components/sections/activity/ActivityChip';
-import { StatusDot } from '@/components/ui/StatusDot';
+import { StatusDot } from '@/features/live-data/StatusDot';
 import { CONTACT } from '@/content/profile';
 import { PROJECTS_BY_ID } from '@/content/projects';
 import { formatAgo, formatTime } from '@/lib/format';

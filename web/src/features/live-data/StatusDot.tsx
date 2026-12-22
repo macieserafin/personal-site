@@ -1,6 +1,6 @@
 'use client';
 
-import { useLiveData } from '@/components/os/LiveDataProvider';
+import { useLiveData } from './LiveDataProvider';
 
 /** Green / red / grey dot showing whether hourforge.pl answered. */
 export function StatusDot() {
