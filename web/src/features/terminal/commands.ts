@@ -1,25 +1,19 @@
-import { CONTACT, GITHUB_LOGIN } from '@/content/profile';
+/**
+ * The registry of terminal commands: what each one does, its row in `help` and what Tab can complete it to.
+ */
+import { CONTACT } from '@/content/profile';
 import {
   FEATURED,
   LEARNING_PROJECTS,
   MAIN_PROJECTS,
   PROJECTS,
   PROJECTS_BY_ID,
-  repoName,
   type ProjectTag,
 } from '@/content/projects';
 import { windowKeyFor, type PlainWindow } from '@/features/windows/keys';
-import { formatAgo } from '@/lib/format';
-import { githubJson } from '@/lib/live-data';
+import { line, p, type Block, type Part, type Tone } from './blocks';
+import { gitLog, hourforgeStats } from './github';
 
-/** Colours of the quake terminal (u = user/green, p = path/blue, m = muted, w = white, y, r, v, o). */
-export type Tone = 'u' | 'p' | 'm' | 'w' | 'y' | 'r' | 'v' | 'o';
-export type Part = { text: string; tone?: Tone; bold?: boolean };
-export type Block =
-  | { kind: 'line'; parts: Part[] }
-  | { kind: 'help' }
-  | { kind: 'table'; items: Part[][] }
-  | { kind: 'keyValue'; rows: [Part[], Part[]][] };
 export type Effect = { type: 'open'; key: PlainWindow } | { type: 'close' };
 export type CommandResult =
   | { kind: 'output'; blocks: Block[]; effect?: Effect }
@@ -27,24 +21,27 @@ export type CommandResult =
   | { kind: 'clear' }
   | { kind: 'exit' };
 
-const p = (text: string, tone?: Tone): Part => ({ text, tone });
-const line = (...parts: Part[]): Block => ({ kind: 'line', parts });
-const out = (...blocks: Block[]): CommandResult => ({ kind: 'output', blocks });
+/** The groups of `help`, in the order it lists them. */
+export const HELP_GROUPS = ['explore', 'live data', 'get in touch', 'system'] as const;
 
-/** Plain text of a block (for tests and Tab completion listings). */
-export function blockText(block: Block): string {
-  const join = (parts: Part[]) => parts.map((x) => x.text).join('');
-  switch (block.kind) {
-    case 'line':
-      return join(block.parts);
-    case 'help':
-      return 'help';
-    case 'table':
-      return block.items.map(join).join(' ');
-    case 'keyValue':
-      return block.rows.map(([k, v]) => `${join(k)} ${join(v)}`).join('\n');
-  }
-}
+export type Command = {
+  name: string;
+  run: (arg: string) => CommandResult;
+  help?: {
+    group: (typeof HELP_GROUPS)[number];
+    /** what to type, where the name alone is not enough */
+    usage?: string;
+    /** a placeholder for what may follow */
+    args?: string;
+    text: string;
+    /** a whole line to try, shown after the text */
+    example?: string;
+  };
+  /** the whole lines Tab offers for it */
+  completions: string[];
+};
+
+const out = (...blocks: Block[]): CommandResult => ({ kind: 'output', blocks });
 
 const TAG_TONE: Record<ProjectTag, Tone> = { java: 'r', web: 'p', php: 'v', game: 'u' };
 
@@ -82,154 +79,149 @@ async function ping(): Promise<Block[]> {
   ];
 }
 
-async function hourforgeStats(): Promise<Block[]> {
-  type Repo = {
-    full_name: string;
-    license: { spdx_id: string } | null;
-    pushed_at: string;
-    created_at: string;
-    stargazers_count: number;
-  };
-  const path = `/repos/${repoName(PROJECTS_BY_ID.hourforge)}`;
-  const repo = await githubJson<Repo>(path);
-  const langs = await githubJson<Record<string, number>>(`${path}/languages`);
-  const total = Object.values(langs).reduce((a, b) => a + b, 0);
-  const languages = Object.entries(langs)
-    .slice(0, 5)
-    .flatMap(([name, bytes], i) => [
-      ...(i ? [p(' · ')] : []),
-      p(`${name} `),
-      p(`${((bytes / total) * 100).toFixed(1)}%`, 'm'),
-    ]);
-  return [
-    {
-      kind: 'keyValue',
-      rows: [
-        [[p('repo', 'm')], [p(repo.full_name, 'w')]],
-        [[p('license', 'm')], [p(repo.license ? repo.license.spdx_id : '-')]],
-        [[p('last push', 'm')], [p(formatAgo(repo.pushed_at))]],
-        [[p('created', 'm')], [p(new Date(repo.created_at).toDateString())]],
-        [[p('stars', 'm')], [p(String(repo.stargazers_count))]],
-        [[p('languages', 'm')], languages],
-      ],
-    },
-    line(p('source: api.github.com, fetched just now', 'm')),
-  ];
-}
-
-async function gitLog(): Promise<Block[]> {
-  type Commit = { sha: string; commit: { message: string; author: { date: string } } };
-  const repos = (
-    await githubJson<{ name: string }[]>(`/users/${GITHUB_LOGIN}/repos?sort=pushed&per_page=3`)
-  ).map((r) => r.name);
-  const commits = (
-    await Promise.all(
-      repos.map((repo) =>
-        githubJson<Commit[]>(`/repos/${GITHUB_LOGIN}/${repo}/commits?per_page=4`).then((list) =>
-          list.map((c) => ({
-            repo,
-            sha: c.sha.slice(0, 7),
-            message: c.commit.message.split('\n')[0] ?? '',
-            date: c.commit.author.date,
-          })),
-        ),
-      ),
-    )
-  )
-    .flat()
-    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-    .slice(0, 8);
-  return commits.map((c) =>
-    line(p(c.sha, 'y'), p(' '), p(c.repo, 'p'), p(` ${c.message} `), p(`(${formatAgo(c.date)})`, 'm')),
-  );
-}
-
-const COMMANDS: Record<string, (arg: string) => CommandResult> = {
-  help: () => out({ kind: 'help' }),
-  whoami: () =>
-    out(
-      line(p('Maciej Serafin', 'w'), p(', software developer, Gdańsk.')),
-      line(p('Java & Spring developer, looking for an internship or first backend role.', 'm')),
-    ),
-  cat: (arg) =>
-    arg === 'readme' || arg === 'README.md'
-      ? {
-          kind: 'output',
-          blocks: [line(p('opening README.md...', 'm'))],
-          effect: { type: 'open', key: 'readme' },
-        }
-      : out(line(p(`cat: ${arg}: no such file`, 'r'))),
-  ls: (arg) => list(arg || undefined),
-  open: (arg) => {
-    const project = PROJECTS.find((x) => x.id === arg) ?? PROJECTS.find((x) => arg && x.id.startsWith(arg));
-    if (!project)
-      return out(line(p(arg ? `open: ${arg}: no such project` : 'usage: open <project>', arg ? 'r' : 'm')));
-    return {
-      kind: 'output',
-      blocks: [line(p(`opening ${project.name}...`, 'm'))],
-      effect: { type: 'open', key: windowKeyFor(project) },
-    };
+/** In the order `help` lists them. */
+export const COMMANDS: Command[] = [
+  {
+    name: 'help',
+    run: () => out({ kind: 'help' }),
+    completions: ['help'],
   },
-  skills: () =>
-    out(
-      line(p('core ', 'r'), p(' java 21 · spring boot · spring security · jpa · oauth2/oidc')),
-      line(p('test ', 'u'), p(' junit 5 · mockito · testcontainers · vitest · playwright')),
-      line(p('web  ', 'p'), p(' react · typescript · vite')),
-      line(p('ops  ', 'o'), p(' docker · github actions · caddy · nginx · linux · prometheus')),
-      line(p('other', 'v'), p(' postgresql · ccna itn · c# · c++ · scrum · jira')),
-    ),
-  ping: (arg) =>
-    arg === 'hourforge.pl' || arg === 'hourforge'
-      ? { kind: 'async', pending: line(p('PING hourforge.pl over HTTPS', 'm')), run: ping }
-      : out(line(p('usage: ping hourforge.pl', 'm'))),
-  hourforge: (arg) =>
-    arg === '--stats'
-      ? { kind: 'async', pending: line(p('fetching from GitHub...', 'm')), run: hourforgeStats }
-      : out(line(p('usage: hourforge --stats', 'm'))),
-  git: (arg) =>
-    arg === 'log'
-      ? { kind: 'async', pending: line(p('fetching latest commits from public repos...', 'm')), run: gitLog }
-      : out(line(p('usage: git log', 'm'))),
-  contact: () =>
-    out({
-      kind: 'keyValue',
-      rows: [
-        [[p('email', 'w')], [p(CONTACT.email)]],
-        [[p('github', 'w')], [p(CONTACT.github.replace('https://', ''))]],
-        [[p('linkedin', 'w')], [p('linkedin.com/in/maciej-serafin')]],
-      ],
-    }),
-  clear: () => ({ kind: 'clear' }),
-  exit: () => ({ kind: 'exit' }),
-};
+  {
+    name: 'whoami',
+    run: () =>
+      out(
+        line(p('Maciej Serafin', 'w'), p(', software developer, Gdańsk.')),
+        line(p('Java & Spring developer, looking for an internship or first backend role.', 'm')),
+      ),
+    help: { group: 'explore', text: 'who I am, in two lines' },
+    completions: ['whoami'],
+  },
+  {
+    name: 'ls',
+    run: (arg) => list(arg || undefined),
+    help: { group: 'explore', args: '[java|web|game|learning]', text: 'list projects, by tag or folder' },
+    completions: ['ls java', 'ls web', 'ls game', 'ls learning'],
+  },
+  {
+    name: 'open',
+    run: (arg) => {
+      const project = PROJECTS.find((x) => x.id === arg) ?? PROJECTS.find((x) => arg && x.id.startsWith(arg));
+      if (!project)
+        return out(line(p(arg ? `open: ${arg}: no such project` : 'usage: open <project>', arg ? 'r' : 'm')));
+      return {
+        kind: 'output',
+        blocks: [line(p(`opening ${project.name}...`, 'm'))],
+        effect: { type: 'open', key: windowKeyFor(project) },
+      };
+    },
+    help: {
+      group: 'explore',
+      args: '<project>',
+      text: 'open a project window, e.g. ',
+      example: 'open hourforge',
+    },
+    completions: PROJECTS.map((x) => `open ${x.id}`),
+  },
+  {
+    name: 'skills',
+    run: () =>
+      out(
+        line(p('core ', 'r'), p(' java 21 · spring boot · spring security · jpa · oauth2/oidc')),
+        line(p('test ', 'u'), p(' junit 5 · mockito · testcontainers · vitest · playwright')),
+        line(p('web  ', 'p'), p(' react · typescript · vite')),
+        line(p('ops  ', 'o'), p(' docker · github actions · caddy · nginx · linux · prometheus')),
+        line(p('other', 'v'), p(' postgresql · ccna itn · c# · c++ · scrum · jira')),
+      ),
+    help: { group: 'explore', text: 'what I work with' },
+    completions: ['skills'],
+  },
+  {
+    name: 'cat',
+    run: (arg) =>
+      arg === 'readme' || arg === 'README.md'
+        ? {
+            kind: 'output',
+            blocks: [line(p('opening README.md...', 'm'))],
+            effect: { type: 'open', key: 'readme' },
+          }
+        : out(line(p(`cat: ${arg}: no such file`, 'r'))),
+    help: { group: 'explore', usage: 'cat readme', text: 'the longer version of me' },
+    completions: ['cat readme'],
+  },
+  {
+    name: 'ping',
+    run: (arg) =>
+      arg === 'hourforge.pl' || arg === 'hourforge'
+        ? { kind: 'async', pending: line(p('PING hourforge.pl over HTTPS', 'm')), run: ping }
+        : out(line(p('usage: ping hourforge.pl', 'm'))),
+    help: { group: 'live data', usage: 'ping hourforge.pl', text: 'real round-trip from your browser' },
+    completions: ['ping hourforge.pl'],
+  },
+  {
+    name: 'hourforge',
+    run: (arg) =>
+      arg === '--stats'
+        ? { kind: 'async', pending: line(p('fetching from GitHub...', 'm')), run: hourforgeStats }
+        : out(line(p('usage: hourforge --stats', 'm'))),
+    help: { group: 'live data', usage: 'hourforge --stats', text: 'repo stats from the GitHub API' },
+    completions: ['hourforge --stats'],
+  },
+  {
+    name: 'git',
+    run: (arg) =>
+      arg === 'log'
+        ? {
+            kind: 'async',
+            pending: line(p('fetching latest commits from public repos...', 'm')),
+            run: gitLog,
+          }
+        : out(line(p('usage: git log', 'm'))),
+    help: { group: 'live data', usage: 'git log', text: 'my latest public commits' },
+    completions: ['git log'],
+  },
+  {
+    name: 'contact',
+    run: () =>
+      out({
+        kind: 'keyValue',
+        rows: [
+          [[p('email', 'w')], [p(CONTACT.email)]],
+          [[p('github', 'w')], [p(CONTACT.github.replace('https://', ''))]],
+          [[p('linkedin', 'w')], [p('linkedin.com/in/maciej-serafin')]],
+        ],
+      }),
+    help: { group: 'get in touch', text: 'email, GitHub, LinkedIn' },
+    completions: ['contact'],
+  },
+  {
+    name: 'clear',
+    run: () => ({ kind: 'clear' }),
+    // one row for the two ways to tidy up
+    help: { group: 'system', usage: 'clear · exit', text: '' },
+    completions: ['clear'],
+  },
+  {
+    name: 'exit',
+    run: () => ({ kind: 'exit' }),
+    completions: ['exit'],
+  },
+];
 
 /** Runs one line typed into the terminal. */
 export function runCommand(input: string): CommandResult {
   const [name = '', ...rest] = input.trim().split(/\s+/);
-  const command = COMMANDS[name];
-  if (command) return command(rest.join(' '));
+  const command = COMMANDS.find((c) => c.name === name);
+  if (command) return command.run(rest.join(' '));
   return out(
     line(p(`zsh: command not found: ${name}`, 'r'), p(' '), p('· try', 'm'), p(' '), p('help', 'w')),
   );
 }
 
+// commands with one form first, then the lists
 const COMPLETIONS = [
-  'help',
-  'whoami',
-  'cat readme',
-  'skills',
-  'ping hourforge.pl',
-  'hourforge --stats',
-  'git log',
-  'contact',
-  'clear',
-  'exit',
-  'ls java',
-  'ls web',
-  'ls game',
-  'ls learning',
-  ...PROJECTS.map((x) => `open ${x.id}`),
-];
+  ...COMMANDS.filter((c) => c.completions.length === 1),
+  ...COMMANDS.filter((c) => c.completions.length > 1),
+].flatMap((c) => c.completions);
 
 /** Tab completion candidates for what has been typed so far. */
 export function complete(prefix: string): string[] {

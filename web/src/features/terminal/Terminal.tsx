@@ -11,7 +11,8 @@ import {
 } from 'react';
 import { useSpotlight } from '@/features/spotlight/SpotlightProvider';
 import { useWindowActions, useWindows } from '@/features/windows/WindowsProvider';
-import { complete, runCommand, type Block, type Part } from './commands';
+import type { Block, Part } from './blocks';
+import { COMMANDS, complete, HELP_GROUPS, runCommand } from './commands';
 import { useTerminal, useTerminalActions } from './TerminalProvider';
 import styles from './Terminal.module.css';
 
@@ -293,47 +294,26 @@ function Blocks({ blocks }: { blocks: Block[] }) {
   );
 }
 
-const HELP: [string, [string, ReactNode, string][]][] = [
-  [
-    'explore',
-    [
-      ['whoami', null, 'who I am, in two lines'],
-      ['ls', <em key="a"> [java|web|game|learning]</em>, 'list projects, by tag or folder'],
-      ['open', <em key="b"> &lt;project&gt;</em>, 'open a project window, e.g. '],
-      ['skills', null, 'what I work with'],
-      ['cat readme', null, 'the longer version of me'],
-    ],
-  ],
-  [
-    'live data',
-    [
-      ['ping hourforge.pl', null, 'real round-trip from your browser'],
-      ['hourforge --stats', null, 'repo stats from the GitHub API'],
-      ['git log', null, 'my latest public commits'],
-    ],
-  ],
-  ['get in touch', [['contact', null, 'email, GitHub, LinkedIn']]],
-  ['system', [['clear · exit', null, '']]],
-];
-
 function Help() {
   return (
     <div className={styles.help}>
-      {HELP.map(([group, rows]) => (
+      {HELP_GROUPS.map((group) => (
         <Fragment key={group}>
           <div className={styles.group}>{group}</div>
-          {rows.map(([name, args, text]) => (
-            <div key={name} className={styles.helpRow}>
-              <b>
-                {name}
-                {args}
-              </b>
-              <span>
-                {text}
-                {name === 'open' && <span className={styles.w}>open hourforge</span>}
-              </span>
-            </div>
-          ))}
+          {COMMANDS.map(({ name, help }) =>
+            help?.group === group ? (
+              <div key={name} className={styles.helpRow}>
+                <b>
+                  {help.usage ?? name}
+                  {help.args && <em> {help.args}</em>}
+                </b>
+                <span>
+                  {help.text}
+                  {help.example && <span className={styles.w}>{help.example}</span>}
+                </span>
+              </div>
+            ) : null,
+          )}
         </Fragment>
       ))}
       <div className={styles.tips}>
