@@ -10,7 +10,7 @@ import {
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from 'react';
-import { goToSection } from '@/lib/goToSection';
+import { goToSection } from '@/features/desktop/navigation';
 import { copyText } from '@/lib/island';
 import { CERTIFICATE } from '@/content/certificate';
 import type { WindowKey } from '@/features/windows/keys';
@@ -27,10 +27,11 @@ import { DockMenu, type DockMenuItem } from './DockMenu';
 import { useLiveData } from './LiveDataProvider';
 import styles from './Dock.module.css';
 
-type DockItem = { label: string; href?: string; icon: ReactNode };
+type DockItem = { label: string; id?: SectionId; href?: string; icon: ReactNode };
 
 const section = (id: SectionId, icon: ReactNode, label: string = SECTION_LABELS[id]): DockItem => ({
   label,
+  id,
   href: sectionHref(id),
   icon,
 });
@@ -115,7 +116,6 @@ const THUMBNAILS: Partial<Record<string, string>> = {
 } satisfies Partial<Record<WindowKey, string>>;
 
 const openUrl = (url: string) => window.open(url, '_blank', 'noopener');
-const goTo = (href: string) => () => goToSection(href);
 const sectionLink = (href: string) => () =>
   copyText(`${location.origin}${location.pathname}${href}`, 'link copied');
 
@@ -282,7 +282,7 @@ export function Dock() {
   /* ---------- context menus ---------- */
   const sectionMenu = (item: DockItem): DockMenuItem[] => {
     const href = item.href ?? '';
-    const go = { label: `Go to ${item.label}`, run: goTo(href) };
+    const go = { label: `Go to ${item.label}`, run: () => item.id && goToSection(item.id) };
     const link = { label: 'Copy link', run: sectionLink(href) };
     switch (item.label) {
       case 'Work':

@@ -5,11 +5,11 @@ import { useLive } from '@/components/os/LiveDataProvider';
 import { LANGUAGE_PANEL, SIGN_IN_PANEL } from '@/components/os/Menubar';
 import { CONTACT } from '@/content/profile';
 import { FEATURED, PROJECTS, type Project } from '@/content/projects';
-import { SECTION_LABELS, sectionHref, type SectionId } from '@/content/sections';
+import { SECTION_LABELS, type SectionId } from '@/content/sections';
 import { useTerminalActions } from '@/features/terminal/TerminalProvider';
 import { windowKeyFor } from '@/features/windows/keys';
 import { useWindowActions } from '@/features/windows/WindowsProvider';
-import { goToSection } from '@/lib/goToSection';
+import { goToSection } from '@/features/desktop/navigation';
 import { copyText } from '@/lib/island';
 import { pingHourForge } from '@/lib/live-data';
 
@@ -31,7 +31,7 @@ const openUrl = (url: string) => () => window.open(url, '_blank', 'noopener');
 const section = (id: SectionId, title: string = SECTION_LABELS[id]): SpotlightItem => ({
   title,
   kind: 'section',
-  run: () => goToSection(sectionHref(id)),
+  run: () => goToSection(id),
 });
 
 const PING: SpotlightItem = {
