@@ -41,7 +41,7 @@ export function HourForge() {
           <a className="btn" href={hourforge.github} target="_blank" rel="noopener">
             GitHub ↗
           </a>
-          <OpenButton modalKey="hourforge">Details →</OpenButton>
+          <OpenButton window="hourforge">Details →</OpenButton>
         </div>
       </div>
       <div className={`${styles.stage} rv`}>

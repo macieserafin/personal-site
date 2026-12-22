@@ -13,6 +13,7 @@ import {
 import { goToSection } from '@/lib/goToSection';
 import { copyText } from '@/lib/island';
 import { CERTIFICATE } from '@/content/certificate';
+import type { WindowKey } from '@/features/windows/keys';
 import { windowMeta } from '@/features/windows/metadata';
 import { CONTACT } from '@/content/profile';
 import { PROJECTS_BY_ID } from '@/content/projects';
@@ -119,12 +120,13 @@ const BOUNCE_MS = 1000;
 const { hourforge, 'sisyphus-the-mushroom': sisyphus } = PROJECTS_BY_ID;
 
 /** Thumbnails for windows that have a picture; the rest get a glyph with their first letter. */
-const THUMBNAILS: Record<string, string> = {
+const THUMBNAILS: Partial<Record<string, string>> = {
   hourforge: hourforge.cover,
   'sisyphus-game': sisyphus.image,
   cert: CERTIFICATE.image,
   readme: '/photo.webp',
-};
+  // looked up by any dock icon (also minimised sections), but only window keys can be listed
+} satisfies Partial<Record<WindowKey, string>>;
 
 const openUrl = (url: string) => window.open(url, '_blank', 'noopener');
 const goTo = (href: string) => () => goToSection(href);

@@ -46,7 +46,7 @@ export function SisyphusWindow() {
         <a className="btn" href={sisyphus.github} target="_blank" rel="noopener">
           GitHub ↗
         </a>
-        <OpenButton modalKey="sisyphus-tools">Developer tools →</OpenButton>
+        <OpenButton window="sisyphus-tools">Developer tools →</OpenButton>
       </div>
     </>
   );

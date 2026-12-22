@@ -13,7 +13,10 @@ export type SpecialWindow =
 
 export const PROJECT_IMAGE_WINDOW_PREFIX = 'project-image:';
 
-/** Windows that show one `item` of a collection, so they cannot open without it. */
+/**
+ * Windows that show one `item` of a collection, so they cannot open without it: a gallery media id,
+ * or the src of the screenshot shown large.
+ */
 export type CollectionWindow =
   'sllapp-gallery' | 'sisyphus-tool-image' | `${typeof PROJECT_IMAGE_WINDOW_PREFIX}${ProjectId}`;
 
@@ -26,9 +29,3 @@ export type WindowKey = PlainWindow | CollectionWindow;
 export const windowKeyFor = (p: Project): PlainWindow => (p.game ? 'sisyphus-game' : p.id);
 
 export const projectImageKey = (id: ProjectId): CollectionWindow => `${PROJECT_IMAGE_WINDOW_PREFIX}${id}`;
-
-export const SLLAPP_GALLERY_WINDOW = 'sllapp-gallery';
-export const SLLAPP_WALKTHROUGH_WINDOW = 'sllapp-walkthrough';
-
-/** The window that shows one tool screenshot large; the screenshot's src is the window item. */
-export const TOOL_IMAGE_WINDOW = 'sisyphus-tool-image';

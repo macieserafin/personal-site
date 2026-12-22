@@ -3,7 +3,6 @@ import { StarIcon } from '@/components/ui/StarIcon';
 import { RichText } from '@/components/ui/RichText';
 import { CLUB_TEXT, SLLAPP_TEAM, SLLAPP_TEXT } from '@/content/site';
 import { CLUB_EVENTS, CLUB_LINKS } from '@/content/club';
-import { SLLAPP_WALKTHROUGH_WINDOW } from '@/features/windows/keys';
 import { PROJECTS_BY_ID } from '@/content/projects';
 import { Kanban } from './Kanban';
 import { Pipeline } from './Pipeline';
@@ -97,7 +96,7 @@ export function Club() {
               <a className="btn" href={CLUB_LINKS.board} target="_blank" rel="noopener">
                 Project board ↗
               </a>
-              <OpenButton modalKey="sllapp-sign-language-learning-game">My part →</OpenButton>
+              <OpenButton window="sllapp-sign-language-learning-game">My part →</OpenButton>
             </div>
           </div>
           <div>
@@ -113,7 +112,7 @@ export function Club() {
         <SllappStats />
 
         <div className={styles.walkthrough}>
-          <OpenButton modalKey={SLLAPP_WALKTHROUGH_WINDOW} className={styles.walkthroughButton}>
+          <OpenButton window="sllapp-walkthrough" className={styles.walkthroughButton}>
             <span>
               <strong>How a sign becomes a point</strong>
               <small>Camera → recognition → score</small>

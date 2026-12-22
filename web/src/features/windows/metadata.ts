@@ -1,13 +1,7 @@
 import { SLLAPP_MEDIA } from '@/content/club';
 import { TOOLS } from '@/content/game';
 import { findProject, projectScreens } from '@/content/projects';
-import {
-  PROJECT_IMAGE_WINDOW_PREFIX,
-  SLLAPP_GALLERY_WINDOW,
-  TOOL_IMAGE_WINDOW,
-  type SpecialWindow,
-  type WindowKey,
-} from './keys';
+import { PROJECT_IMAGE_WINDOW_PREFIX, type SpecialWindow, type WindowKey } from './keys';
 
 /** What the dock and the menubar know about a window, without rendering it. */
 export type WindowMeta = {
@@ -57,11 +51,11 @@ export const galleryIndex = (item?: string) =>
 
 /** Resolves a window key: special windows first, then projects. Null when there is nothing to show. */
 export function windowMeta(key: WindowKey, item?: string): WindowMeta | null {
-  if (key === SLLAPP_GALLERY_WINDOW) {
+  if (key === 'sllapp-gallery') {
     const { width, height } = SLLAPP_MEDIA[galleryIndex(item)]!;
     return { title: 'SLLAPP · gallery', imageRatio: width / height, imageControls: true };
   }
-  if (key === TOOL_IMAGE_WINDOW) {
+  if (key === 'sisyphus-tool-image') {
     const tool = TOOLS.find((t) => t.src === item);
     return tool
       ? imageWindow(tool.src, `Sisyphus the Mushroom · ${tool.name}`, tool.pixel, tool.width / tool.height)
