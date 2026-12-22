@@ -1,6 +1,8 @@
 import { SLLAPP_MEDIA } from '@/content/club';
 import { TOOLS } from '@/content/game';
 import { findProject, projectScreens } from '@/content/projects';
+import { PROFILE } from '@/content/profile';
+import { MONTHS } from '@/lib/activity';
 import { PROJECT_IMAGE_WINDOW_PREFIX, type SpecialWindow, type WindowKey } from './keys';
 
 /** What the dock and the menubar know about a window, without rendering it. */
@@ -30,10 +32,10 @@ function imageWindow(src: string, title: string, pixelated = false, ratio?: numb
 }
 
 const SPECIAL: Record<SpecialWindow, WindowMeta> = {
-  activity: { title: 'activity · last 3 months' },
+  activity: { title: `activity · last ${MONTHS} months` },
   'sllapp-walkthrough': { title: 'SLLAPP · How a sign becomes a point' },
   'sisyphus-title': imageWindow('/title.webp', 'Sisyphus the Mushroom', true),
-  'about-photo': imageWindow('/photo.webp', 'Maciej Serafin'),
+  'about-photo': imageWindow('/photo.webp', PROFILE.name),
   'sisyphus-game': { title: "Sisyphus the Mushroom · how it's built" },
   'sisyphus-tools': { title: 'Sisyphus the Mushroom · developer tools' },
   readme: { title: 'README.md · maciej' },

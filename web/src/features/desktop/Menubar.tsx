@@ -3,6 +3,7 @@
 import { StatusDot } from '@/features/live-data/StatusDot';
 import { useSpotlightActions } from '@/features/spotlight/SpotlightProvider';
 import { useTerminalActions } from '@/features/terminal/TerminalProvider';
+import { PROFILE } from '@/content/profile';
 import { PROJECTS_BY_ID } from '@/content/projects';
 import { SECTION_LABELS, sectionHref } from '@/content/sections';
 import { LANGUAGE_PANEL, SIGN_IN_PANEL } from '@/features/desktop/panels';
@@ -20,9 +21,9 @@ export function Menubar() {
     <>
       <header className={styles.menubar} data-testid="menubar">
         <nav className={styles.left} aria-label="Sections">
-          <b className={styles.desktopName}>Maciej Serafin</b>
+          <b className={styles.desktopName}>{PROFILE.name}</b>
           <a className={styles.home} href={sectionHref('top')}>
-            Maciej Serafin
+            {PROFILE.name}
           </a>
           {MENU.map((id) => (
             <a key={id} href={sectionHref(id)}>
