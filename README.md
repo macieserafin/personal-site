@@ -92,10 +92,10 @@ npm run dev      # local preview on http://localhost:3000
 | Command | What it does |
 | --- | --- |
 | `npm run check` | types, lint, formatting and unit tests |
-| `npm run e2e` | a small browser smoke test |
+| `npm test` | unit tests for live data, ERD and fuzzy search |
 | `npm run build` | takes the data snapshot and writes the static site to `web/out` |
 
-Every push to `master` builds `web/` and publishes `web/out` to GitHub Pages ([`deploy.yml`](.github/workflows/deploy.yml)).
+Pull requests to `master` run `npm run check`. Every push to `master` checks and builds `web/` and publishes `web/out` to GitHub Pages ([`deploy.yml`](.github/workflows/deploy.yml)).
 
 <br>
 
