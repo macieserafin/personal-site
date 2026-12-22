@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import { useOs } from '@/components/os/OsProvider';
-import { PROJECT_IMAGE_WINDOW_PREFIX, projectScreens, type Project } from '@/content/projects';
+import { projectScreens, type Project } from '@/content/projects';
+import { PROJECT_IMAGE_WINDOW_PREFIX } from '@/features/windows/keys';
 import styles from './ProjectScreens.module.css';
 
 export function ProjectScreens({ project }: { project: Project }) {

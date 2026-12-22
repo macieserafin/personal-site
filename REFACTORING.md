@@ -138,7 +138,7 @@ Główne pliki to [`content/site.ts`](web/src/content/site.ts), [`content/projec
 
 Głównym punktem wyjścia jest [`content/pages.tsx`](web/src/content/pages.tsx). Moduł zawiera `PAGES`, `projectPage()`, `imageWindow()` i `resolveWindow()`, a jego funkcje są wykorzystywane przez Desktop, Dock i Menubar.
 
-- [ ] Utworzyć moduł `features/windows/` i przenieść tam rejestr oraz logikę rozwiązywania kluczy okien.
+- [x] Utworzyć moduł `features/windows/` i przenieść tam rejestr oraz logikę rozwiązywania kluczy okien.
 - [ ] Wydzielić wspólną prezentację okna projektu i okna obrazu. Widoki dedykowane, np. README, certyfikat czy narzędzia Sisyphus, umieścić w komponencie odpowiadającym za dany widok.
 - [ ] Rozdzielić metadane okna potrzebne w docku i menubarze od renderowania jego zawartości.
 - [ ] Wprowadzić typowane identyfikatory okien na podstawie projektów, okien specjalnych i istniejących prefiksów. Uwzględnić dodatkowy argument `item` dla galerii i kolekcji.

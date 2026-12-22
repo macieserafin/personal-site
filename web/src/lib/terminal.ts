@@ -6,9 +6,9 @@ import {
   PROJECTS,
   PROJECTS_BY_ID,
   repoName,
-  windowKeyFor,
   type ProjectTag,
 } from '@/content/projects';
+import { windowKeyFor } from '@/features/windows/keys';
 import { formatAgo } from './format';
 import { githubJson } from './live-data';
 

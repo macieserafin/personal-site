@@ -1,5 +1,4 @@
 import { Fragment, type ReactNode } from 'react';
-import styles from '@/components/os/Window.module.css';
 import { ActivityPanel } from '@/components/sections/activity/ActivityPanel';
 import { ProjectScreens } from '@/components/sections/projects/ProjectScreens';
 import { STATUS_COLOR } from '@/components/sections/projects/statusColor';
@@ -9,24 +8,24 @@ import { SisyphusTools } from '@/components/sections/game/SisyphusTools';
 import { LiveText } from '@/components/ui/LiveText';
 import { OpenButton } from '@/components/ui/OpenButton';
 import { CONTACT } from '@/content/profile';
-import { SLLAPP_GALLERY_WINDOW, SLLAPP_MEDIA, SLLAPP_WALKTHROUGH_WINDOW } from './club';
+import { SLLAPP_MEDIA } from '@/content/club';
 import {
   CERT_TEXT,
   SISYPHUS_CHIPS,
   SISYPHUS_DEMO,
   SISYPHUS_FEATURES,
   SISYPHUS_INTRO,
-  TOOL_IMAGE_WINDOW,
   TOOLS,
-} from './game';
-import { README_INTRO, README_SECTIONS, README_TITLE } from './readme';
+} from '@/content/game';
+import { README_INTRO, README_SECTIONS, README_TITLE } from '@/content/readme';
+import { findProject, PROJECTS_BY_ID, projectScreens, type Project } from '@/content/projects';
 import {
-  findProject,
   PROJECT_IMAGE_WINDOW_PREFIX,
-  PROJECTS_BY_ID,
-  projectScreens,
-  type Project,
-} from './projects';
+  SLLAPP_GALLERY_WINDOW,
+  SLLAPP_WALKTHROUGH_WINDOW,
+  TOOL_IMAGE_WINDOW,
+} from './keys';
+import styles from './Window.module.css';
 
 export type WindowPage = { title: string; body: ReactNode; imageRatio?: number; imageControls?: boolean };
 

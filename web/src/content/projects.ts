@@ -552,11 +552,6 @@ export const findProject = (id: string): Project | undefined => PROJECTS.find((p
 /** "owner/name" of the project's repository, for API paths. */
 export const repoName = (p: Project) => p.github.replace('https://github.com/', '');
 
-/** The window key a project opens (the game has its own page). */
-export const windowKeyFor = (p: Project) => (p.game ? 'sisyphus-game' : p.id);
-
-export const PROJECT_IMAGE_WINDOW_PREFIX = 'project-image:';
-
 export function projectScreens(project: Project): { src: string; caption: string; preview?: string }[] {
   return [
     { src: project.image, caption: project.imageCaption, preview: project.imagePreview },

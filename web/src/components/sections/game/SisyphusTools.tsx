@@ -1,7 +1,8 @@
 'use client';
 
 import { useOs } from '@/components/os/OsProvider';
-import { TOOLS, TOOLS_INTRO, TOOLS_NOTE, TOOL_IMAGE_WINDOW } from '@/content/game';
+import { TOOLS, TOOLS_INTRO, TOOLS_NOTE } from '@/content/game';
+import { TOOL_IMAGE_WINDOW } from '@/features/windows/keys';
 import styles from './SisyphusTools.module.css';
 
 /** The private tools behind Sisyphus the Mushroom, with real screenshots. */

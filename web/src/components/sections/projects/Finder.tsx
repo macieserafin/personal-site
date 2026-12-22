@@ -6,14 +6,8 @@ import { WindowResize, useEmbeddedWindowSize } from '@/components/os/WindowResiz
 import { SectionPlaceholder } from '@/components/ui/SectionPlaceholder';
 import { StarIcon } from '@/components/ui/StarIcon';
 import { WindowLights } from '@/components/ui/WindowLights';
-import {
-  FEATURED,
-  LEARNING_PROJECTS,
-  MAIN_PROJECTS,
-  PROJECTS,
-  windowKeyFor,
-  type Project,
-} from '@/content/projects';
+import { FEATURED, LEARNING_PROJECTS, MAIN_PROJECTS, PROJECTS, type Project } from '@/content/projects';
+import { windowKeyFor } from '@/features/windows/keys';
 import { useSectionWindow } from '@/hooks/useSectionWindow';
 import styles from './Finder.module.css';
 import { STATUS_COLOR } from './statusColor';

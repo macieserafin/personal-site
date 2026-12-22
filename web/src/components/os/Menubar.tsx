@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { StatusDot } from '@/components/ui/StatusDot';
 import { useCompactLayout } from '@/hooks/useCompactLayout';
-import { resolveWindow } from '@/content/pages';
+import { resolveWindow } from '@/features/windows/registry';
 import { PROJECTS_BY_ID } from '@/content/projects';
 import { monthWeeks } from '@/lib/calendar';
 import { useOs } from './OsProvider';

@@ -3,13 +3,13 @@
 import Image from 'next/image';
 import { useOs } from '@/components/os/OsProvider';
 import {
-  SLLAPP_GALLERY_WINDOW,
   SLLAPP_BOOTH,
   SLLAPP_MEDIA,
   SLLAPP_LAB_PHOTOS,
   SLLAPP_SCREENS,
   type SllappMedia,
 } from '@/content/club';
+import { SLLAPP_GALLERY_WINDOW } from '@/features/windows/keys';
 import styles from './SllappGallery.module.css';
 
 function Thumbnails({ images }: { images: readonly SllappMedia[] }) {

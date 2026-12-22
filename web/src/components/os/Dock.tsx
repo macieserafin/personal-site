@@ -12,7 +12,7 @@ import {
 } from 'react';
 import { goToSection } from '@/lib/goToSection';
 import { copyText } from '@/lib/island';
-import { resolveWindow } from '@/content/pages';
+import { resolveWindow } from '@/features/windows/registry';
 import { CONTACT } from '@/content/profile';
 import { PROJECTS_BY_ID } from '@/content/projects';
 import { SISYPHUS_DEMO } from '@/content/game';

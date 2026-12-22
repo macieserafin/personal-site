@@ -8,13 +8,13 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from 'react';
 import { WindowLights } from '@/components/ui/WindowLights';
-import { resolveWindow } from '@/content/pages';
+import { resolveWindow } from '@/features/windows/registry';
+import styles from '@/features/windows/Window.module.css';
 import { frontWindow, type DesktopWindow as WindowState } from '@/lib/windows';
 import { uiScale } from '@/lib/ui-scale';
 import { useCompactLayout } from '@/hooks/useCompactLayout';
 import { useOs } from './OsProvider';
 import { WindowResize } from './WindowResize';
-import styles from './Window.module.css';
 
 const MENUBAR = 30;
 const CLOSE_MS = 300;
