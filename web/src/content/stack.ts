@@ -55,11 +55,11 @@ export const STACK: StackTile[] = [
   { label: '[6] net', note: 'CCNA ITN', title: 'Networks', tags: ['TCP/IP', 'IPv4/IPv6', 'subnetting'] },
   { label: '[7] cs', title: 'CS basics', tags: ['algorithms', 'C#', 'C++', 'ASM'] },
   { label: '[8] tools', title: 'Tooling', tags: ['Git', 'Maven', 'Gradle', 'IntelliJ', 'OpenAPI'] },
-  { label: '[9] ai', title: 'AI workflow', tags: ['Claude', 'Codex', 'agents'] },
+  { label: '[9] ai', title: 'AI workflow', tags: ['Claude', 'Codex', 'Copilot', 'agents'] },
   {
     label: '[10] people',
     title: 'Team & process',
     size: 'wide',
-    tags: ['Scrum', 'Jira', 'team coordination', 'English B2'],
+    tags: ['Jira', 'team coordination'],
   },
 ];
