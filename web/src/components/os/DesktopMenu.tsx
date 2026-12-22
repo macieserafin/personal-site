@@ -38,7 +38,7 @@ function keepNativeMenu(e: MouseEvent): boolean {
 
 /** Right click anywhere on the page: a small macOS-style menu that knows what it was opened on. */
 export function DesktopMenu() {
-  const { windows } = useWindows();
+  const windows = useWindows();
   const windowActions = useWindowActions();
   const { toggle: toggleTerminal } = useTerminalActions();
   const { setOpen: setSpotlightOpen } = useSpotlightActions();

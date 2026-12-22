@@ -25,7 +25,7 @@ export function Terminal() {
   const { open: terminalOpen, pendingCommand } = useTerminal();
   const { toggle: toggleTerminal, clearPendingCommand } = useTerminalActions();
   const { open: spotlightOpen } = useSpotlight();
-  const { windows } = useWindows();
+  const windows = useWindows();
   const { open: openWindow } = useWindowActions();
   const [entries, setEntries] = useState<Entry[]>([]);
   const [input, setInput] = useState('');

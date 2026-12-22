@@ -20,7 +20,7 @@ import { PROJECTS_BY_ID } from '@/content/projects';
 import { SISYPHUS_DEMO } from '@/content/game';
 import { useTerminal, useTerminalActions } from '@/features/terminal/TerminalProvider';
 import { frontWindow } from '@/features/windows/state';
-import { useWindowActions, useWindows } from '@/features/windows/WindowsProvider';
+import { useMinimisedSections, useWindowActions, useWindows } from '@/features/windows/WindowsProvider';
 import { uiScale } from '@/lib/ui-scale';
 import { DockMenu, type DockMenuItem } from './DockMenu';
 import { useLiveData } from './LiveDataProvider';
@@ -146,7 +146,8 @@ type MenuState = { id: string; left: number; items: DockMenuItem[]; trigger: HTM
 export function Dock() {
   const { open: terminalOpen } = useTerminal();
   const { toggle: toggleTerminal, runCommand } = useTerminalActions();
-  const { windows, minimisedSections } = useWindows();
+  const windows = useWindows();
+  const minimisedSections = useMinimisedSections();
   const windowActions = useWindowActions();
   const { restoreSection } = windowActions;
   const { up } = useLiveData();

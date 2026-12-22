@@ -25,7 +25,7 @@ const CLOSE_MS = 300;
 
 /** Every floating window: project details, README, certificate, game page. */
 export function Desktop() {
-  const { windows } = useWindows();
+  const windows = useWindows();
   const { open: terminalOpen } = useTerminal();
   const { open: spotlightOpen } = useSpotlight();
   const top = frontWindow(windows);

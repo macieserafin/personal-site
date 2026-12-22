@@ -12,8 +12,6 @@ import {
 } from './state';
 import { useFocusReturn } from './useFocusReturn';
 
-type Windows = { windows: DesktopWindow[]; minimisedSections: MinimisedSection[] };
-
 type WindowActions = {
   /** opens (or brings back) the window for `key`; it grows out of `origin` */
   open: {
@@ -35,11 +33,12 @@ type WindowActions = {
   restoreSection: (name: string) => void;
 };
 
-const WindowsContext = createContext<Windows | null>(null);
+const WindowsContext = createContext<DesktopWindow[] | null>(null);
 const WindowActionsContext = createContext<WindowActions | null>(null);
 const MinimisedSectionsContext = createContext<MinimisedSection[] | null>(null);
 
-export function useWindows(): Windows {
+/** The floating windows. */
+export function useWindows(): DesktopWindow[] {
   const windows = useContext(WindowsContext);
   if (!windows) throw new Error('useWindows must be used inside <WindowsProvider>');
   return windows;
@@ -95,12 +94,11 @@ export function WindowsProvider({ children }: { children: ReactNode }) {
     }),
     [noteOpener],
   );
-  const state = useMemo<Windows>(() => ({ windows, minimisedSections }), [windows, minimisedSections]);
 
   return (
     <WindowActionsContext.Provider value={actions}>
       <MinimisedSectionsContext.Provider value={minimisedSections}>
-        <WindowsContext.Provider value={state}>{children}</WindowsContext.Provider>
+        <WindowsContext.Provider value={windows}>{children}</WindowsContext.Provider>
       </MinimisedSectionsContext.Provider>
     </WindowActionsContext.Provider>
   );

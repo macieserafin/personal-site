@@ -83,7 +83,7 @@ export function Menubar() {
 function MobileNav() {
   const { toggle: toggleTerminal } = useTerminalActions();
   const { setOpen: setSpotlightOpen } = useSpotlightActions();
-  const { windows } = useWindows();
+  const windows = useWindows();
   const { restore } = useWindowActions();
   const menu = useRef<HTMLDivElement>(null);
   const compact = useCompactLayout();
