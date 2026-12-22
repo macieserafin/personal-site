@@ -5,15 +5,15 @@ The Mono OS portfolio, ported 1:1 from `../prototype/index.html` to Next.js. The
 
 ## Commands
 
-|                 |                                                                        |
-| --------------- | ---------------------------------------------------------------------- |
-| `npm run dev`   | dev server on http://localhost:3000                                    |
-| `npm run build` | static export to `out/`                                                |
-| `npm run check` | typecheck, lint, format check, unit tests: seconds, run after a change |
-| `npm test`      | unit tests (Vitest): live data rules, live ERD, calendar               |
-| `npm run e2e`   | four browser smoke tests on the export; run before publishing          |
+|                 |                                                |
+| --------------- | ---------------------------------------------- |
+| `npm run dev`   | dev server on http://localhost:3000            |
+| `npm run build` | live-data snapshot and static export to `out/` |
+| `npm run check` | typecheck, lint, formatting and unit tests     |
+| `npm test`      | unit tests for live data, ERD and fuzzy search |
 
-Tests stay minimal on purpose (see `../CLAUDE.md`): only logic that cannot be checked by looking at the page.
+Unit tests cover live-data caching and API responses, ERD parsing and layout, and fuzzy search.
+CI runs the checks on pull requests, then checks and builds the site before deployment.
 
 ## Layout
 
@@ -24,7 +24,7 @@ src/components/ui/   small shared pieces: CountUp, Scramble, StarIcon, OpenButto
 src/components/sections/  one folder per page section, each with its CSS Module
 src/content/         all copy and data (projects, window pages, stack, club, history, Serwio ERD source)
 src/lib/             pure logic: ERD parse/layout/geometry, terminal commands, live data, formatting
-tests/unit · tests/e2e · tests/fixtures
+tests/unit           focused unit tests
 ```
 
 Content changes go in `src/content/`; components only render it.

@@ -1,8 +1,10 @@
-# Builds the Next.js site in web/ as static files and publishes them to GitHub Pages (macieserafin.pl).
-name: Deploy site to Pages
+# Checks the Next.js site and publishes static files to GitHub Pages (macieserafin.pl).
+name: Check and deploy site to Pages
 
 on:
   push:
+    branches: ['master']
+  pull_request:
     branches: ['master']
   workflow_dispatch:
   # rebuild daily so the build-time numbers (tests, commits, activity) stay fresh
@@ -15,8 +17,8 @@ permissions:
   id-token: write
 
 concurrency:
-  group: 'pages'
-  cancel-in-progress: false
+  group: ${{ github.event_name == 'pull_request' && format('pages-pr-{0}', github.event.pull_request.number) || 'pages' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
@@ -35,14 +37,18 @@ jobs:
       - run: npm run check
       # prebuild takes the live-data snapshot; the token lifts GitHub's rate limit
       - run: npm run build
+        if: github.event_name != 'pull_request'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/configure-pages@v5
+        if: github.event_name != 'pull_request'
       - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
         with:
           path: web/out
 
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     environment:
