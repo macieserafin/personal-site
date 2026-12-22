@@ -1,4 +1,4 @@
-import { OpenButton } from '@/components/ui/OpenButton';
+import { OpenButton } from '@/features/windows/OpenButton';
 import { StarIcon } from '@/components/ui/StarIcon';
 import { RichText } from '@/components/ui/RichText';
 import { CLUB_TEXT, SLLAPP_TEAM, SLLAPP_TEXT } from '@/content/site';

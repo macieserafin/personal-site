@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { RichText } from '@/components/ui/RichText';
 import { Scramble } from '@/components/ui/Scramble';
 import { StarIcon } from '@/components/ui/StarIcon';
-import { TerminalButton } from '@/components/ui/TerminalButton';
+import { TerminalButton } from '@/features/terminal/TerminalButton';
 import { LiveBar } from './LiveBar';
 import { Portrait } from './Portrait';
 import styles from './Hero.module.css';

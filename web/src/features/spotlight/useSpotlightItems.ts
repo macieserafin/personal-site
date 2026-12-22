@@ -1,15 +1,16 @@
 'use client';
 
 import { useMemo } from 'react';
+import { useLive } from '@/components/os/LiveDataProvider';
+import { LANGUAGE_PANEL, SIGN_IN_PANEL } from '@/components/os/Menubar';
 import { CONTACT } from '@/content/profile';
 import { FEATURED, PROJECTS, type Project } from '@/content/projects';
+import { useTerminalActions } from '@/features/terminal/TerminalProvider';
 import { windowKeyFor } from '@/features/windows/keys';
+import { useWindowActions } from '@/features/windows/WindowsProvider';
 import { goToSection } from '@/lib/goToSection';
 import { copyText } from '@/lib/island';
 import { pingHourForge } from '@/lib/live-data';
-import { useLive } from './LiveDataProvider';
-import { LANGUAGE_PANEL, SIGN_IN_PANEL } from './Menubar';
-import { useOs } from './OsProvider';
 
 export type SpotlightItem = {
   title: string;
@@ -42,7 +43,8 @@ const PING: SpotlightItem = {
 
 /** Everything Spotlight can find; each project has its own page of actions. */
 export function useSpotlightItems(): SpotlightItem[] {
-  const { openWindow, toggleTerminal } = useOs();
+  const { open: openWindow } = useWindowActions();
+  const { toggle: toggleTerminal } = useTerminalActions();
   const ci = useLive('hf.ci').value;
 
   return useMemo(() => {

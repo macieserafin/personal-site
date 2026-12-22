@@ -1,11 +1,11 @@
 'use client';
 
-import { useOs } from '@/components/os/OsProvider';
 import styles from './SectionPlaceholder.module.css';
+import { useWindowActions } from './WindowsProvider';
 
 /** What stays in the page while an in-page window (Finder, ERD) sits minimised in the dock. */
 export function SectionPlaceholder({ name, title }: { name: string; title: string }) {
-  const { restoreSection } = useOs();
+  const { restoreSection } = useWindowActions();
   return (
     <div className={styles.placeholder} data-testid="section-placeholder">
       <span>{title} · minimised</span>

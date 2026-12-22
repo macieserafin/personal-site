@@ -1,8 +1,9 @@
 'use client';
 
 import { useRef, useState, type CSSProperties, type KeyboardEvent, type RefObject } from 'react';
-import { resizeImageWindow, resizeWindowRect, type ResizeEdge, type WindowRect } from '@/lib/windows';
 import { uiScale } from '@/lib/ui-scale';
+import { resizeImageWindow, resizeWindowRect, type ResizeEdge } from './resize';
+import type { WindowRect } from './state';
 import styles from './WindowResize.module.css';
 
 const EDGES: ResizeEdge[] = ['n', 'ne', 'e', 'se', 's', 'sw', 'w', 'nw'];

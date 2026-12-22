@@ -1,11 +1,11 @@
 'use client';
 
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
-import { useOs } from '@/components/os/OsProvider';
 import { useToday } from '@/components/os/useToday';
 import { Chips } from '@/components/ui/Chips';
 import { LiveText } from '@/components/ui/LiveText';
 import { AFTER_NOW, FIRST_YEAR, LEDGER, type LedgerRow } from '@/content/history';
+import { useWindowActions } from '@/features/windows/WindowsProvider';
 import { yearFraction } from '@/lib/calendar';
 import styles from './History.module.css';
 import { KIND_COLOR } from './kindColor';
@@ -97,7 +97,7 @@ function Row({
   open: boolean;
   onToggle: () => void;
 }) {
-  const { openWindow } = useOs();
+  const { open: openWindow } = useWindowActions();
   const { link } = row;
   const onKey = (e: KeyboardEvent) => {
     if (e.key === 'Enter' || e.key === ' ') {

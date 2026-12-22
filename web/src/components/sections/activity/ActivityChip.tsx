@@ -1,7 +1,7 @@
 'use client';
 
-import { useOs } from '@/components/os/OsProvider';
 import { MONTHS } from '@/lib/activity';
+import { useWindowActions } from '@/features/windows/WindowsProvider';
 import { plural, stats, weeks } from './data';
 import styles from './Activity.module.css';
 
@@ -9,7 +9,7 @@ const BUSIEST = Math.max(1, ...weeks);
 
 /** The hero's glimpse of recent work: one bar per week. Opens the terrain in a window. */
 export function ActivityChip() {
-  const { openWindow } = useOs();
+  const { open: openWindow } = useWindowActions();
   return (
     <button
       type="button"

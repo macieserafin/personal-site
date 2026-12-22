@@ -2,7 +2,7 @@ import { Fragment } from 'react';
 import { ProjectScreens } from '@/components/sections/projects/ProjectScreens';
 import { STATUS_COLOR } from '@/components/sections/projects/statusColor';
 import { Chips } from '@/components/ui/Chips';
-import { OpenButton } from '@/components/ui/OpenButton';
+import { OpenButton } from '@/features/windows/OpenButton';
 import { SISYPHUS_CHIPS, SISYPHUS_DEMO, SISYPHUS_FEATURES, SISYPHUS_INTRO } from '@/content/game';
 import { PROJECTS_BY_ID } from '@/content/projects';
 import styles from '@/features/windows/Window.module.css';

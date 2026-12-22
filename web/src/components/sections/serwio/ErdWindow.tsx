@@ -10,11 +10,11 @@ import {
   type CSSProperties,
   type PointerEvent as ReactPointerEvent,
 } from 'react';
-import { OpenButton } from '@/components/ui/OpenButton';
-import { SectionPlaceholder } from '@/components/ui/SectionPlaceholder';
+import { OpenButton } from '@/features/windows/OpenButton';
+import { SectionPlaceholder } from '@/features/windows/SectionPlaceholder';
 import { WindowLights } from '@/components/ui/WindowLights';
-import { useOs } from '@/components/os/OsProvider';
-import { WindowResize, useEmbeddedWindowSize } from '@/components/os/WindowResize';
+import { WindowResize, useEmbeddedWindowSize } from '@/features/windows/WindowResize';
+import { useSectionWindow } from '@/features/windows/useSectionWindow';
 import { SERWIO_MMD } from '@/content/serwio-erd';
 import { PROJECTS_BY_ID } from '@/content/projects';
 import { buildDiagram, type TableBox } from '@/lib/erd/geometry';
@@ -75,9 +75,7 @@ export function ErdWindow({ description }: { description: string }) {
   const [hover, setHover] = useState<string[] | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
   const [pin, setPin] = useState<Pin>(null);
-  const [full, setFull] = useState(false);
-  const { minimisedSections, minimiseSection } = useOs();
-  const minimised = minimisedSections.some((s) => s.name === 'erd');
+  const { minimised, full, setFull, minimise: minimiseToDock } = useSectionWindow('erd', TITLE);
   const [introGroups, setIntroGroups] = useState(0);
   const [linkDraw, setLinkDraw] = useState<LinkDraw>('hidden');
   const commits = useLive('serwio.commits').value;
@@ -288,17 +286,12 @@ export function ErdWindow({ description }: { description: string }) {
 
   /* ---------- full screen (phones) ---------- */
 
+  // the canvas changes size with full screen
   useEffect(() => {
     requestAnimationFrame(fit);
-    if (!full) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && !e.defaultPrevented && !document.querySelector('[data-os-layer]'))
-        setFull(false);
-    };
-    addEventListener('keydown', onKey);
-    return () => removeEventListener('keydown', onKey);
   }, [full, fit]);
 
+  // leaving by a button or minimising also drops the selection; Escape (see useSectionWindow) keeps it
   const closeFull = () => {
     setFull(false);
     setSelected(null);
@@ -307,8 +300,8 @@ export function ErdWindow({ description }: { description: string }) {
   const selectedTable = selected ? diagram.tables.find((t) => t.name === selected) : undefined;
 
   const minimise = () => {
-    closeFull();
-    minimiseSection({ name: 'erd', title: TITLE });
+    setSelected(null);
+    minimiseToDock();
   };
 
   return (

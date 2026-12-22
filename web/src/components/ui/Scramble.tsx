@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { useOs } from '@/components/os/OsProvider';
+import { useBoot } from '@/features/boot/BootProvider';
 
 const GLYPHS = '!<>-_\\/[]{}=+*^?#01';
 
@@ -37,7 +37,7 @@ function scramble(el: HTMLElement, text: string): () => void {
  */
 export function Scramble({ text, delay }: { text: string; delay?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const { ready } = useOs();
+  const { ready } = useBoot();
 
   useEffect(() => {
     const el = ref.current;

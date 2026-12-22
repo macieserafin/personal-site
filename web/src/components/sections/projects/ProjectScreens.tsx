@@ -1,14 +1,14 @@
 'use client';
 
 import { useState } from 'react';
-import { useOs } from '@/components/os/OsProvider';
 import { projectScreens, type Project } from '@/content/projects';
 import { projectImageKey } from '@/features/windows/keys';
+import { useWindowActions } from '@/features/windows/WindowsProvider';
 import styles from './ProjectScreens.module.css';
 
 export function ProjectScreens({ project }: { project: Project }) {
   const [selected, setSelected] = useState(0);
-  const { openWindow } = useOs();
+  const { open: openWindow } = useWindowActions();
   const screens = projectScreens(project);
   const screen = screens[selected]!;
 

@@ -108,7 +108,7 @@ web/
 | 0    | Audyt, uproszczenie testów i przygotowanie bazy   | Wysoki    | Mały   | —         | Ukończony (PR 1, `43cc235`)           |
 | 1    | Centralizacja danych                              | Wysoki    | Średni | 0         | Ukończony                             |
 | 2    | Rejestr i widoki okien                            | Wysoki    | Średni | 1         | Ukończony                             |
-| 3    | Podział stanu aplikacji i wspólna obsługa okien   | Wysoki    | Duży   | 2         | Do zrobienia                          |
+| 3    | Podział stanu aplikacji i wspólna obsługa okien   | Wysoki    | Duży   | 2         | Ukończony                             |
 | 4    | Nawigacja, terminal i wyszukiwanie                | Średni    | Średni | 1–3       | Do zrobienia                          |
 | 5    | Wydzielenie obsługi danych live                   | Średni    | Średni | 1–3       | Do zrobienia                          |
 | 6    | Podział złożonych komponentów i uporządkowanie UI | Średni    | Duży   | 2–5       | Do zrobienia                          |
@@ -152,12 +152,12 @@ Głównym punktem wyjścia jest [`content/pages.tsx`](https://github.com/maciese
 
 Punkt wyjścia stanowią [`OsProvider.tsx`](https://github.com/macieserafin/personal-site/blob/pre-refactoring/web/src/components/os/OsProvider.tsx), [`lib/windows.ts`](https://github.com/macieserafin/personal-site/blob/pre-refactoring/web/src/lib/windows.ts), [`Desktop.tsx`](https://github.com/macieserafin/personal-site/blob/pre-refactoring/web/src/components/os/Desktop.tsx), [`WindowResize.tsx`](https://github.com/macieserafin/personal-site/blob/pre-refactoring/web/src/components/os/WindowResize.tsx) oraz [`useSectionWindow.ts`](https://github.com/macieserafin/personal-site/blob/pre-refactoring/web/src/hooks/useSectionWindow.ts).
 
-- [ ] Wydzielić stan okien, opierając się na istniejącym `windowsReducer`, oraz logicznie pogrupowane akcje zarządzania oknami.
-- [ ] Wydzielić stan uruchomienia strony i efekty związane z bootowaniem oraz obserwacją elementów podczas przewijania.
-- [ ] Ograniczyć stan terminala i Spotlight do modułów za nie odpowiedzialnych, zachowując wspólne reguły koordynacji aktywnej warstwy.
-- [ ] Przenieść obsługę globalnych skrótów, focusu, `inert` i viewportu do hooków o jasno określonej odpowiedzialności. Zachować jedną regułę pierwszeństwa aktywnych warstw i obsługi Escape.
-- [ ] Ustabilizować współdzielone akcje stanu i ograniczyć aktualizacje konsumentów do potrzebnych im obszarów.
-- [ ] Ujednolicić minimalizację i pełny ekran `Finder` oraz `ErdWindow` przy użyciu wspólnego `useSectionWindow`. Zachować dodatkowe kroki po zmianie trybu ERD, np. dopasowanie diagramu i czyszczenie zaznaczenia.
+- [x] Wydzielić stan okien, opierając się na istniejącym `windowsReducer`, oraz logicznie pogrupowane akcje zarządzania oknami.
+- [x] Wydzielić stan uruchomienia strony i efekty związane z bootowaniem oraz obserwacją elementów podczas przewijania.
+- [x] Ograniczyć stan terminala i Spotlight do modułów za nie odpowiedzialnych, zachowując wspólne reguły koordynacji aktywnej warstwy.
+- [x] Przenieść obsługę globalnych skrótów, focusu, `inert` i viewportu do hooków o jasno określonej odpowiedzialności. Zachować jedną regułę pierwszeństwa aktywnych warstw i obsługi Escape.
+- [x] Ustabilizować współdzielone akcje stanu i ograniczyć aktualizacje konsumentów do potrzebnych im obszarów.
+- [x] Ujednolicić minimalizację i pełny ekran `Finder` oraz `ErdWindow` przy użyciu wspólnego `useSectionWindow`. Zachować dodatkowe kroki po zmianie trybu ERD, np. dopasowanie diagramu i czyszczenie zaznaczenia.
 
 **Kryterium ukończenia** – stan bootowania, okien oraz paneli interfejsu ma odrębne granice, a wspólne zachowania okien są implementowane w jednym miejscu. Otwieranie, zamykanie, przeciąganie, zmiana rozmiaru, minimalizowanie, przywracanie i skróty klawiaturowe działają tak samo jak przed zmianą.
 
@@ -272,3 +272,5 @@ Największą wartość przyniosą etapy 1–3. Domykają one zidentyfikowane w a
 - Etap 2: `openWindow` rozróżnia okna otwierane samym kluczem od kolekcji, które wymagają argumentu `item`.
 - Etap 2, regresja wykryta i naprawiona: przeniesienie `Window.module.css` zmieniło kolejność arkuszy w buildzie, a kilka deklaracji w CSS Modules miało tę samą wagę co klasy globalne (`.p`, `.tb`, `.btn`, `.rv`), więc o wyniku decydowała kolejność. Usunięto deklaracje, które na opublikowanej stronie i tak przegrywały. Żadna reguła nie zależy już od kolejności arkuszy.
 - Do decyzji właściciela: przycisk „Explore schema” w oknie ERD na desktopie jest niewidoczny (ucięty przez ramkę), ale nadal dostępny z klawiatury. Tak działa opublikowana strona, więc refaktoryzacja tego nie zmienia.
+- Etap 3: `OsProvider` zastąpiły `BootProvider`, `WindowsProvider`, `TerminalProvider` i `SpotlightProvider`, złożone w `features/desktop/DesktopProviders.tsx`. Stan i akcje mają osobne konteksty, więc przyciski otwierające okna lub terminal nie renderują się przy zmianach stanu.
+- Etap 3: kolejność warstw (Spotlight, terminal, okno) jest zapisana w jednym miejscu, `useActiveLayer.ts`, i korzystają z niej skróty, `inert` oraz viewport.

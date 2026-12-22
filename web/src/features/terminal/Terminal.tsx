@@ -9,8 +9,10 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from 'react';
-import { complete, runCommand, type Block, type Part } from '@/lib/terminal';
-import { useOs } from './OsProvider';
+import { useSpotlight } from '@/features/spotlight/SpotlightProvider';
+import { useWindowActions, useWindows } from '@/features/windows/WindowsProvider';
+import { complete, runCommand, type Block, type Part } from './commands';
+import { useTerminal, useTerminalActions } from './TerminalProvider';
 import styles from './Terminal.module.css';
 
 type Entry = { id: number; content: ReactNode };
@@ -20,8 +22,11 @@ const AUTO_TYPE = 'help';
 
 /** Drop-down "quake" terminal with real commands, history (↑ ↓) and Tab completion. */
 export function Terminal() {
-  const { terminalOpen, spotlightOpen, toggleTerminal, openWindow, pendingCommand, clearPendingCommand } =
-    useOs();
+  const { open: terminalOpen, pendingCommand } = useTerminal();
+  const { toggle: toggleTerminal, clearPendingCommand } = useTerminalActions();
+  const { open: spotlightOpen } = useSpotlight();
+  const windows = useWindows();
+  const { open: openWindow } = useWindowActions();
   const [entries, setEntries] = useState<Entry[]>([]);
   const [input, setInput] = useState('');
   const [history, setHistory] = useState<string[]>([]);
@@ -72,7 +77,8 @@ export function Terminal() {
     [openWindow, print, toggleTerminal],
   );
 
-  // first open: greet, then type "help" by itself
+  // first open: greet, then type "help" by itself; any change among the windows also brings focus back to the
+  // prompt, hence `windows` in the dependencies
   useEffect(() => {
     if (!terminalOpen) return;
     const focus = setTimeout(() => inputRef.current?.focus({ preventScroll: true }), 60);
@@ -103,7 +109,7 @@ export function Terminal() {
       clearTimeout(focus);
       clearTimeout(timer);
     };
-  }, [terminalOpen, print, run]);
+  }, [terminalOpen, print, run, windows]);
 
   // run a command queued by the dock once the prompt exists
   useEffect(() => {

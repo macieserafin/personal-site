@@ -1,7 +1,7 @@
 'use client';
 
 import { Fragment, useEffect, useState, type ReactNode } from 'react';
-import { useOs } from './OsProvider';
+import { useBoot } from './BootProvider';
 import styles from './BootScreen.module.css';
 
 const ok = (
@@ -27,7 +27,7 @@ const HOLD_MS = 350;
  * before first paint by the inline script in the layout (`html[data-booted]`), so it never flashes.
  */
 export function BootScreen() {
-  const { ready, finishBoot } = useOs();
+  const { ready, finishBoot } = useBoot();
   const [shown, setShown] = useState(0);
 
   useEffect(() => {

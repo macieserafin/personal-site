@@ -1,47 +1,6 @@
-import type { WindowKey } from '@/features/windows/keys';
+import type { WindowKey } from './keys';
 
 export type WindowRect = { x: number; y: number; width: number; height: number };
-
-export type ResizeEdge = 'n' | 'ne' | 'e' | 'se' | 's' | 'sw' | 'w' | 'nw';
-
-export function resizeWindowRect(
-  rect: WindowRect,
-  edge: ResizeEdge,
-  dx: number,
-  dy: number,
-  min: { width: number; height: number },
-  bounds: { left: number; top: number; right: number; bottom: number },
-): WindowRect {
-  const right = rect.x + rect.width;
-  const bottom = rect.y + rect.height;
-  const left = edge.includes('w') ? Math.min(right - min.width, Math.max(bounds.left, rect.x + dx)) : rect.x;
-  const top = edge.includes('n') ? Math.min(bottom - min.height, Math.max(bounds.top, rect.y + dy)) : rect.y;
-  return {
-    x: left,
-    y: top,
-    width: edge.includes('e') ? Math.max(min.width, Math.min(bounds.right, right + dx) - left) : right - left,
-    height: edge.includes('s')
-      ? Math.max(min.height, Math.min(bounds.bottom, bottom + dy) - top)
-      : bottom - top,
-  };
-}
-
-export function resizeImageWindow(
-  rect: WindowRect,
-  ratio: number,
-  dx: number,
-  dy: number,
-  minWidth: number,
-  available: { width: number; height: number },
-): WindowRect {
-  const chrome = Math.max(0, rect.height - rect.width / ratio);
-  const maxWidth = Math.min(available.width, (available.height - chrome) * ratio);
-  // Project the drag onto the diagonal that preserves the image's proportions.
-  const slope = 1 / ratio;
-  const delta = (dx + dy * slope) / (1 + slope * slope);
-  const width = Math.min(maxWidth, Math.max(Math.min(minWidth, maxWidth), rect.width + delta));
-  return { ...rect, width, height: width / ratio + chrome };
-}
 
 /** A floating window on the desktop (project details, README, certificate, game page). */
 export type DesktopWindow = {
@@ -66,8 +25,18 @@ export type DesktopWindow = {
 
 export type WindowsState = { windows: DesktopWindow[]; nextId: number; nextZ: number };
 
+/** An in-page window (Finder, ERD) minimised to the dock. */
+export type MinimisedSection = { name: string; title: string };
+
 export type WindowAction =
-  | { type: 'open'; key: WindowKey; item?: string; x: number; y: number; origin: DesktopWindow['origin'] }
+  | {
+      type: 'open';
+      key: WindowKey;
+      item?: string;
+      /** viewport size and UI scale at the time of opening, to place a new window */
+      viewport: { width: number; height: number; scale: number };
+      origin: DesktopWindow['origin'];
+    }
   | { type: 'focus' | 'close' | 'remove' | 'minimise' | 'restore' | 'toggleFull'; id: number }
   | { type: 'move'; id: number; x: number; y: number }
   | { type: 'resize'; id: number; rect: WindowRect }
@@ -76,7 +45,7 @@ export type WindowAction =
 export const INITIAL_WINDOWS: WindowsState = { windows: [], nextId: 1, nextZ: 1 };
 
 /** Offset between windows opened one after another. */
-export const CASCADE = 28;
+const CASCADE = 28;
 
 const update = (state: WindowsState, id: number, patch: Partial<DesktopWindow>): WindowsState => ({
   ...state,
@@ -102,12 +71,15 @@ export function windowsReducer(state: WindowsState, action: WindowAction): Windo
       const existing = state.windows.find((w) => w.key === action.key && !w.closing);
       if (existing)
         return raise(state, existing.id, { minimised: false, item: action.item ?? existing.item });
+      // centred, each new window a step down and right of those already open
+      const { width, height, scale } = action.viewport;
+      const offset = state.windows.filter((w) => !w.closing).length * CASCADE * scale;
       const window: DesktopWindow = {
         id: state.nextId,
         key: action.key,
         item: action.item,
-        x: action.x,
-        y: action.y,
+        x: (width - Math.min(980 * scale, width * 0.92)) / 2 + offset,
+        y: Math.max(46 * scale, height * 0.07) + offset,
         z: state.nextZ,
         minimised: false,
         full: false,
